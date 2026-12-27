@@ -1286,6 +1286,10 @@ def dependency_paths(lib):
     return [p / ".lake/build/lib/lean" for p in dirs]
 
 
+def weight_modules():
+    return sorted("Weights." + f.stem for f in (ROOT / "Research" / "Weights").glob("W*.lean"))
+
+
 def sources(target):
     files, deps = {}, {}
     roots = (ROOT, ROOT / "Deps", ROOT / "Research")
@@ -1442,7 +1446,7 @@ def main():
                                      "FourDoubleSplit", "FourDoubleCriterion", "FourCrownProbe", "FourCrownMod",
                                      "FourCrownCheck", "FourCrownNine", "FourCrownSeries",
                                      "FourHighestInner", "FourCrownCriterion", "FourClosedDefect", "FourEdgeVanishing", "FourClosedBalance", "FourWordCanonical", "FourTripleSpecial", "FourDoubleBoundary", "FourDoubleEdge", "FourDoubleReading", "FourDoubleRepeat", "FourGraphSymmetry", "FourGraphCriterion", "FourEvenCriterion", "FourInteriorLimits", "FourAltFirstRow", "FourPlaneCrease", "FourReadingSplit", "FourBandRadius", "FourGapDecomposition", "FourSquareBottomLaw", "FourSquareFixed", "FourSeparateEnd", "FourJointNear", "FourHeadThreeEighths", "FourStageWeight", "FourEndPeak", "FourLastLetter", "FourBendLeading", "FourFaceAlternative", "FourHeadNode", "FourPlaneEquivalence", "FourWordSystem", "FourThirdFaces", "FourThirdFailure", "FourGridNear", "FourConstantFace", "FourSeriesTable", "FourPrefixRow", "FourPrefixPeaks", "FourClosedShear", "FourCurvature", "FourSideBounds", "FourCornerRank", "FourRimRank", "FourJointZero", "FourRecordRank", "FourGapRank", "FourStrictRank", "FourMaxSwap", "FourLayerEnds",
-                                     *sorted("Weights."+f.stem for f in (ROOT/"Weights").glob("W*.lean"))],
+                                     "FourTrimCertificate", *weight_modules()],
                    default="FourIsoAudit")
     p.add_argument("--resume", action="store_true", help="reuse matching modules from this build")
     p.add_argument("--fresh", action="store_true", help="also run leanchecker --fresh on the final target")

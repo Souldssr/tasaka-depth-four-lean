@@ -163,6 +163,8 @@ python.exe -B review/reproduce.py --out (Join-Path $work 'witnesses')
 
 [工作流](.github/workflows/verify.yml)默认检查文件、声明索引、算术及 149 个核心模块。手动触发时 `full` 选择完整构建，`replay` 增加内核重放。每次提交的远端结果见 [GitHub Actions](https://github.com/Souldssr/tasaka-depth-four-lean/actions/workflows/verify.yml)，本地复验记录见 [verification.txt](verification.txt)。
 
-GitHub 全库检查使用 `--jobs 3 --isolate-weights`。普通模块最多并行三个，41 个权重证书逐个独占运行。工作流根据临时虚拟机的磁盘余量分配最多 32 GiB 交换空间，每分钟记录内存使用情况。本地运行 `verify.py` 时也可选择 `--isolate-weights`，脚本本身不修改系统的交换空间。
+GitHub 全库检查使用 `--jobs 3 --isolate-weights`。普通模块最多并行三个，41 个权重证书逐个独占运行。每个任务从新目录开始，先编译 176 个公共依赖，再分别检查 `Weights.W108` 和 `Weights.W094`，随后完成 `FourChecked` 和 `FourIsoAudit`。同一任务的后续步骤用 `--resume` 复核并沿用前面步骤生成的对象。最后的审计核对全部 868 个模块的源码、对象哈希和公理日志，并检查调用示例。
 
-Ordinary pushes and pull requests check the 149-module build. The full job uses up to three workers and runs each weight certificate alone. It reserves up to 32 GiB of temporary swap on the hosted runner and reports memory use every minute. The optional Nanoda core replay runs locally. The repository does not bundle toolchains, precompiled objects, or the large export streams.
+工作流根据临时虚拟机的磁盘余量分配最多 32 GiB 交换空间，支持时启用 zswap 和 cgroup v2。后者将编译进程组的内存限制在 12 GiB，为运行器服务留出空间。每分钟记录内存使用情况。本地运行 `verify.py` 时也可选择 `--isolate-weights`，脚本本身不修改系统的内存设置。
+
+Ordinary pushes and pull requests check the 149-module build. Each full job starts in a new directory. The stages share only the outputs of that job through `--resume`, with separate steps for weights 108 and 94. A final audit checks all 868 modules. The build runs each weight certificate alone and reserves up to 32 GiB of temporary swap on the hosted runner. Where available it uses zswap and a 12 GiB cgroup memory limit for the build processes. The optional Nanoda core replay runs locally. The repository does not bundle toolchains, precompiled objects, or the large export streams.

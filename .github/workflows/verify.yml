@@ -62,7 +62,7 @@ jobs:
             lake env leanchecker -v --fresh FourAudit
             lake env leanchecker -v FourIntersection
           fi
-      - name: Reserve swap for the full build on the temporary runner
+      - name: Reserve memory for the runner and swap for kernel reductions
         if: env.FULL == 'true'
         shell: bash
         run: |
@@ -81,20 +81,52 @@ jobs:
             sudo mkswap "$swap"
             sudo swapon "$swap"
           fi
+          if [[ -e /sys/module/zswap/parameters/enabled ]]; then
+            echo 1 | sudo tee /sys/module/zswap/parameters/enabled
+          fi
+          # Limit only the build subprocesses. Keep the runner and its network
+          # connection outside the memory pressure of a large kernel check.
+          if grep -qw memory /sys/fs/cgroup/cgroup.subtree_control; then
+            sudo mkdir /sys/fs/cgroup/tasaka
+            echo $((12 * 1024 * 1024 * 1024)) | sudo tee /sys/fs/cgroup/tasaka/memory.max
+          fi
           df -h "$dir" "$RUNNER_TEMP"
           free -h
-      - name: Compile and audit all 868 modules
+
+          cat > "$RUNNER_TEMP/tasaka-build" <<'BUILD'
+          set -euo pipefail
+          (while sleep 60; do free -m; done) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          (
+            if [[ -f /sys/fs/cgroup/tasaka/memory.max ]]; then
+              pid=$BASHPID
+              echo "$pid" | sudo tee /sys/fs/cgroup/tasaka/cgroup.procs
+            fi
+            exec nice -n 5 python3 -B verify.py --jobs 3 --isolate-weights \
+              --lean-bin "$(lean --print-prefix)/bin" --mathlib .lake/packages/mathlib \
+              --out "$RUNNER_TEMP/tasaka-clean" --module "$@"
+          )
+          free -h
+          BUILD
+      - name: Build the 176 shared dependencies in a new directory
+        if: env.FULL == 'true'
+        run: bash "$RUNNER_TEMP/tasaka-build" FourTrimCertificate
+      - name: Check the four blocks at weight 108
+        if: env.FULL == 'true'
+        run: bash "$RUNNER_TEMP/tasaka-build" Weights.W108 --resume
+      - name: Check the largest single-block certificate at weight 94
+        if: env.FULL == 'true'
+        run: bash "$RUNNER_TEMP/tasaka-build" Weights.W094 --resume
+      - name: Complete all 41 weight certificates and FourChecked
+        if: env.FULL == 'true'
+        run: bash "$RUNNER_TEMP/tasaka-build" FourChecked --resume
+      - name: Complete FourIsoAudit and audit all 868 modules
         if: env.FULL == 'true'
         shell: bash
         run: |
           out="$RUNNER_TEMP/tasaka-clean"
           extra=()
           if [[ "$REPLAY" == true ]]; then extra+=(--fresh); fi
-          # Log remaining resources during the longest kernel reductions.
-          (while sleep 60; do free -m; done) &
-          monitor=$!
-          trap 'kill "$monitor" 2>/dev/null || true' EXIT
-          python3 -B verify.py --module FourIsoAudit --jobs 3 --isolate-weights \
-            --lean-bin "$(lean --print-prefix)/bin" --mathlib .lake/packages/mathlib \
-            --out "$out" "${extra[@]}"
+          bash "$RUNNER_TEMP/tasaka-build" FourIsoAudit --resume "${extra[@]}"
           lake env bash -c 'export LEAN_PATH="$1/build:$LEAN_PATH"; python3 -B review/audit.py --module FourIsoAudit --build-run "$1"' _ "$out"

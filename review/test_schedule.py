@@ -32,6 +32,20 @@ class DependencyPathTests(unittest.TestCase):
 
 
 class ScheduleTests(unittest.TestCase):
+    def test_full_build_stages(self):
+        expected = [f"Weights.W{w:03d}" for w in range(28, 109, 2)]
+        self.assertEqual(verify.weight_modules(), expected)
+        full = verify.sources("FourIsoAudit")[0]
+        checked = verify.sources("FourChecked")[0]
+        self.assertEqual(set(checked).intersection(expected), set(expected))
+        self.assertLessEqual(set(checked), set(full))
+        base = set(verify.sources("FourTrimCertificate")[0])
+        self.assertTrue(base.isdisjoint(expected))
+        for name in ("Weights.W108", "Weights.W094"):
+            group = set(verify.sources(name)[0])
+            self.assertEqual(group - base, {name})
+            self.assertLessEqual(group, set(checked))
+
     def test_mixed_keys(self):
         # Regression: a depth-200 task and a weight used to share a primary
         # priority, followed by incomparable string and integer keys.
