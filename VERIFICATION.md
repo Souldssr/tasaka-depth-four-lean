@@ -31,7 +31,7 @@ python3 -B scripts/crown.py
 - [files.py](review/files.py) 读取 [SHA256SUMS](SHA256SUMS)。在 Linux 上还可使用 `sha256sum --check --quiet SHA256SUMS`。文本采用 LF 换行。核对时请保留检出的原始字节。
 - [test_audit.py](review/test_audit.py) 在内存中构造缺项、重复、额外公理等情形，检查审计程序会拒绝不合格的报告。
 - [audit.py](review/audit.py) 的 `--inventory-only` 选项核对模块、公理与声明索引，并将 Nanoda 核心清单与源码和归档日志比对。此命令不启动证明项重放。
-- [test_schedule.py](review/test_schedule.py) simulates the complete dependency graph with four worker configurations and checks that the largest reductions have exclusive use of the queue.
+- [test_schedule.py](review/test_schedule.py) checks both Lake package layouts, simulates the complete dependency graph with four worker configurations and checks that the largest reductions have exclusive use of the queue.
 - [small.py](review/small.py) 直接展开周期方程和插入作用，用整数行消元计算小权重下的有理秩和原像。它同时检验左核包含、像的独立性与维数。
 - [quickcheck.py](quickcheck.py) 检查权重 18 的算例、61 个余弦区间、2,460 个核函数区间对和 216,000 组相对角度。
 - [crown.py](scripts/crown.py) 复算 $`k=0,\ldots,24`$ 共 25 个偶次数的 141 个证书矩阵。
@@ -55,6 +55,8 @@ The default build covers the 149-module core. The audit reads the inventory of t
 ## 3. 隔离构建 · Isolated build of all 868 modules
 
 固定 Lean 4.35.0-rc3，提交 `470d5ce1400764999581fd26d5d72b00d990b0f4`。mathlib 提交为 `c55e6e786f49471c72fbddbec5415808896aec1e`。已有这套依赖的完整编译缓存时可以离线运行。若从零准备外部依赖，先执行 `lake exe cache get`。构建输出必须位于仓库外，首次运行时目录不存在。
+
+从本仓库运行 Lake 时，mathlib 和其他依赖平放在 `.lake/packages` 下。使用单独检出的 mathlib 时，依赖通常位于其内部的 `.lake/packages`。编译、复验和核心导出共用同一套路径规则，并按锁定清单选择依赖。
 
 The following commands use the cached **external** dependencies only. The driver stages a new source tree, supplies an explicit Lean search path, treats warnings as errors and audits each module's reported axioms. It rejects an existing output directory unless `--resume` is supplied. A resumed run is incremental. Use a new directory for a clean result. Weights 62 through 80 run at most one weight certificate at a time. Weights from 82 upward run alone, after independent work has drained. Use `--weight-jobs 1` to serialize the smaller certificates as well. Avoid running other heavy jobs alongside the highest weights.
 
@@ -159,6 +161,6 @@ python.exe -B review/reproduce.py --out (Join-Path $work 'witnesses')
 
 ## 6. 持续集成 · CI
 
-[GitHub Actions](.github/workflows/verify.yml) 默认检查文件、声明索引、算术及 149 个核心模块。手动触发时 `full` 选择完整构建，`replay` 增加内核重放。仓库中记录的本地复验与远端工作流分开报告。
+[工作流](.github/workflows/verify.yml)默认检查文件、声明索引、算术及 149 个核心模块。手动触发时 `full` 选择完整构建，`replay` 增加内核重放。每次提交的远端结果见 [GitHub Actions](https://github.com/Souldssr/tasaka-depth-four-lean/actions/workflows/verify.yml)，本地复验记录见 [verification.txt](verification.txt)。
 
 Ordinary pushes and pull requests check the 149-module build. For long jobs prefer the isolated local run if runner time or memory is insufficient. The optional Nanoda core replay runs locally. The repository does not bundle toolchains, precompiled objects, or the large export streams.

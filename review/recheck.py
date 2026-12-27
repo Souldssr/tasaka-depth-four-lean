@@ -7,6 +7,8 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import verify
 
 
 def main():
@@ -18,8 +20,7 @@ def main():
     p.add_argument("--kernel", action="store_true", help="replay the target and all imports from an empty environment")
     a = p.parse_args()
     tools, lib, run = [x.resolve(strict=True) for x in (a.lean_bin, a.mathlib, a.build_run)]
-    paths = [run / "build", lib / ".lake/build/lib/lean"]
-    paths.extend(d / ".lake/build/lib/lean" for d in (lib / ".lake/packages").iterdir() if d.is_dir())
+    paths = [run / "build", *verify.dependency_paths(lib)]
     if not (paths[0] / (a.module + ".olean")).is_file():
         p.error("missing target in the selected build")
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths)), LEAN_NUM_THREADS="1",

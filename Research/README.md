@@ -24,4 +24,8 @@ This directory is the source root of the `TasakaFourIso` library. Import `FourIs
 
 There are 41 weight files. The first covers even weights from 12 through 28. Each subsequent file handles one even weight through 108. To inspect the verification logic, start with [FourLieCertificate](FourLieCertificate.lean), [FourBlockCertificate](FourBlockCertificate.lean) and [FourTrimCertificate](FourTrimCertificate.lean). Large witness files can be regenerated outside the checkout by [reproduce.py](../review/reproduce.py).
 
+**查看大文件 / Viewing large files**　GitHub 网页暂不预览从 `W084.lean` 到 `W108.lean` 的 13 份偶权重证书。打开对应文件后选择 **Raw** 即可查看原文，也可下载或克隆仓库。
+
+GitHub limits the inline preview of these 13 certificates. Use **Raw** on the file page or open a local checkout. [View the raw weight-108 certificate](https://raw.githubusercontent.com/Souldssr/tasaka-depth-four-lean/main/Research/Weights/W108.lean).
+
 [中文摘要](../Status.zh.md) · [完整研究笔记](../Progress.zh.md) · [全部模块索引](../verification/modules.tsv) · [声明索引](../verification/declarations.tsv)

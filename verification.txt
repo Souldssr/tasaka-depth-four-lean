@@ -68,6 +68,6 @@ Verification of the depth-four library
 
 复现实验
   复验命令见 VERIFICATION.md，各项证据说明见 review/README.md。
-  这些结果来自本地自动化运行，未对本发布目录执行 GitHub 远端 CI。
+  以上结果来自本地运行。远端验证结果按提交显示在 GitHub Actions 中。
   打包时重新核对了 868 份模块日志、对应源码的哈希、全部查询位置与核心导出清单。
   SHA256SUMS 覆盖发行目录内清单自身以外的文件。

@@ -2,10 +2,33 @@
 import random
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import verify
+
+
+class DependencyPathTests(unittest.TestCase):
+    def test_workspace_packages(self):
+        with TemporaryDirectory() as tmp:
+            packages = Path(tmp) / ".lake/packages"
+            lib = packages / "mathlib"
+            for name in ("mathlib", "batteries", "aesop", "unrelated"):
+                (packages / name).mkdir(parents=True)
+            (lib / ".lake/packages").mkdir(parents=True)
+            paths = verify.dependency_paths(lib)
+            self.assertEqual(paths[0], lib / ".lake/build/lib/lean")
+            self.assertCountEqual(paths[1:], [packages / name / ".lake/build/lib/lean"
+                                             for name in ("aesop", "batteries")])
+
+    def test_standalone_mathlib(self):
+        with TemporaryDirectory() as tmp:
+            lib = Path(tmp) / "standalone"
+            dep = lib / ".lake/packages/batteries"
+            dep.mkdir(parents=True)
+            self.assertEqual(verify.dependency_paths(lib),
+                             [lib / ".lake/build/lib/lean", dep / ".lake/build/lib/lean"])
 
 
 class ScheduleTests(unittest.TestCase):

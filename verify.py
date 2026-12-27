@@ -1270,6 +1270,22 @@ REPORT = re.compile(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not de
 FLAGS = ["-j", "1", "-s", "32768", "-DwarningAsError=true"]
 
 
+def dependency_paths(lib):
+    """Find mathlib's compiled dependencies in either supported Lake layout."""
+    manifest = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))
+    names = [p["name"] for p in manifest["packages"] if p["name"] != "mathlib"]
+    # A project checkout shares one packages directory. A standalone mathlib
+    # checkout stores its dependencies under its own .lake directory.
+    packages = lib / ".lake/packages"
+    if lib.parent.name == "packages" and lib.parent.parent.name == ".lake":
+        if any((lib.parent / name).is_dir() for name in names):
+            packages = lib.parent
+    if not packages.is_dir():
+        raise FileNotFoundError(f"Cannot locate Lake dependencies for {lib}")
+    dirs = [lib] + [packages / name for name in names if (packages / name).is_dir()]
+    return [p / ".lake/build/lib/lean" for p in dirs]
+
+
 def sources(target):
     files, deps = {}, {}
     roots = (ROOT, ROOT / "Deps", ROOT / "Research")
@@ -1421,8 +1437,7 @@ def main():
     build, src, logs = base / "build", base / "src", base / "logs"
     for d in (build, src, logs):
         d.mkdir(exist_ok=True)
-    paths = [build, lib / ".lake/build/lib/lean"]
-    paths += [q / ".lake/build/lib/lean" for q in (lib / ".lake/packages").iterdir() if q.is_dir()]
+    paths = [build, *dependency_paths(lib)]
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_ABORT_ON_PANIC="1",
                LEAN_PATH=os.pathsep.join(map(str, paths)),
                PATH=str(tools) + os.pathsep + os.environ["PATH"],

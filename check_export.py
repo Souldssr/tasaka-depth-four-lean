@@ -91,8 +91,7 @@ def main():
     if not (a.build / (a.module + ".olean")).is_file():
         p.error("missing compiled module in --build")
     base.mkdir(exist_ok=False, parents=True)
-    roots = [a.build.resolve(strict=True), lib / ".lake/build/lib/lean"]
-    roots += [q / ".lake/build/lib/lean" for q in (lib / ".lake/packages").iterdir() if q.is_dir()]
+    roots = [a.build.resolve(strict=True), *verify.dependency_paths(lib)]
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_ABORT_ON_PANIC="1",
                LEAN_PATH=os.pathsep.join(map(str, roots)),
                RAYON_NUM_THREADS=str(a.jobs), RUST_MIN_STACK="16777216",
