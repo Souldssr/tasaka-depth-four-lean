@@ -1,0 +1,47 @@
+def TasakaSpec.W : ℕ → Set Poly :=
+fun N =>
+  {P |
+    (∃ c, P = ∑ u, (MvPolynomial.monomial (powers u)) (c u)) ∧
+      P =
+        (MvPolynomial.bind₁
+              ![MvPolynomial.X 1 - MvPolynomial.X 0, MvPolynomial.X 1, MvPolynomial.X 2, MvPolynomial.X 3])
+            P -
+          (MvPolynomial.bind₁
+              ![MvPolynomial.X 1 - MvPolynomial.X 0, MvPolynomial.X 0, MvPolynomial.X 2, MvPolynomial.X 3])
+            P}
+def TasakaSpec.ihara : {N : ℕ} → S N → Poly :=
+fun {N} u =>
+  MvPolynomial.X 0 ^ (powers u) 0 * tail u (MvPolynomial.X ∘ Fin.succ) +
+    ∑ i,
+      ((MvPolynomial.X i.succ - MvPolynomial.X i.castSucc) ^ (powers u) 0 * tail u (MvPolynomial.X ∘ i.succ.succAbove) -
+        (MvPolynomial.X i.castSucc - MvPolynomial.X i.succ) ^ (powers u) 0 *
+          tail u (MvPolynomial.X ∘ i.castSucc.succAbove))
+def TasakaSpec.E : (N : ℕ) → Matrix (S N) (S N) ℚ :=
+fun N => Matrix.of fun u v => (ihara u).coeff (powers v)
+def TasakaSpec.imageRow : (N : ℕ) → Poly → S N → ℚ :=
+fun N P => Matrix.vecMul (coeffs P) (E N - 1)
+def TasakaSpec.Claim : Prop :=
+∀ (N : ℕ), (∀ P ∈ W N, Matrix.vecMul (imageRow N P) (E N) = 0) ∧ Set.InjOn (imageRow N) (W N)
+TasakaSpec.solved : Claim
+TasakaFour.tasaka_all_weights (N : ℕ) (p q : OddQuad N → ℚ)
+  (hp : ∀ (x y z w : ℂ), oddForm p x y z w = oddForm p (y - x) y z w - oddForm p (y - x) x z w)
+  (hq : ∀ (x y z w : ℂ), oddForm q x y z w = oddForm q (y - x) y z w - oddForm q (y - x) x z w)
+  (he : (E₄ N - 1).vecMulLinear p = (E₄ N - 1).vecMulLinear q) : p = q
+TasakaFour.tasakaMap_injective (N : ℕ) : Function.Injective ⇑(tasakaMap N)
+'TasakaFour.Finite.all_checked' does not depend on any axioms
+'TasakaFour.Finite.kernel_checked' does not depend on any axioms
+'TasakaFour.Finite.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.middle_joint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.tasaka_four_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.tasaka_all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.maps_to_left_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.tasakaMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.tasakaMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.ker_tasakaMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.dim_le_left_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.imageRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.well_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.solved' depends on axioms: [propext, Classical.choice, Quot.sound]

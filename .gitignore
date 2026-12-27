@@ -1,0 +1,13 @@
+.lake/
+__pycache__/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.c.tmp
+.venv/
+*.py[cod]
+*.ndjson
+*.tar.zst
+.DS_Store
+Thumbs.db

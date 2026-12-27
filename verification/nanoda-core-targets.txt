@@ -1,0 +1,17 @@
+TasakaFour.Finite.all_checked
+TasakaFour.Finite.kernel_checked
+TasakaFour.Finite.vanish
+TasakaFour.middle_joint_zero
+TasakaFour.tasaka_four_kernel
+TasakaFour.tasaka_all_weights
+TasakaFour.maps_to_left_kernel
+TasakaFour.tasakaMap_apply
+TasakaFour.tasakaMap_injective
+TasakaFour.ker_tasakaMap
+TasakaFour.dim_le_left_kernel
+TasakaSpec.entry
+TasakaSpec.period
+TasakaSpec.imageRow_eq
+TasakaSpec.well_defined
+TasakaSpec.injective
+TasakaSpec.solved

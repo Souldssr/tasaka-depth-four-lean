@@ -1,0 +1,108 @@
+lake --packages=local.json build
+ℹ [2946/3003] Replayed TasakaThree
+info: Deps/TasakaThree.lean:375:0: 'BrownThree.Tasaka.ker_W_le_range_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:376:0: 'BrownThree.Tasaka.ker_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:377:0: 'BrownThree.Tasaka.xi_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:378:0: 'BrownThree.Tasaka.tasakaMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:379:0: 'BrownThree.Tasaka.tasakaMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:380:0: 'BrownThree.Tasaka.ker_W_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:381:0: 'BrownThree.Tasaka.tasaka_depth_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:382:0: 'BrownThree.Tasaka.tasaka_all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2949/3003] Replayed FourEdge
+info: FourEdge.lean:176:0: 'TasakaFour.reduce_to_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2951/3003] Replayed FourLocal
+info: FourLocal.lean:184:0: 'TasakaFour.Cluster.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2955/3003] Replayed FourAngle
+info: FourAngle.lean:214:0: 'TasakaFour.turn_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2958/3003] Replayed FourEntries
+info: FourEntries.lean:152:0: 'TasakaSpec.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2960/3003] Replayed FourTrig
+info: FourTrig.lean:176:0: 'TasakaFour.Finite.cos_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3106/3119] Replayed FourCells
+info: FourCells.lean:67:0: 'TasakaFour.Finite.all_checked' does not depend on any axioms
+ℹ [3108/3119] Replayed FourImage
+info: FourImage.lean:101:0: 'TasakaFour.Front.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3110/3119] Replayed FourAverage
+info: FourAverage.lean:310:0: 'TasakaFour.Finite.short_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3114/3119] Replayed FourVanish
+info: FourVanish.lean:121:0: 'TasakaFour.Finite.injective_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3115/3119] Replayed FourInjective
+info: FourInjective.lean:45:0: 'TasakaFour.middle_joint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourInjective.lean:46:0: 'TasakaFour.tasaka_four_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourInjective.lean:47:0: 'TasakaFour.tasaka_four_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourInjective.lean:48:0: 'TasakaFour.tasaka_all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3116/3119] Replayed TasakaFour
+info: TasakaFour.lean:50:0: def TasakaFour.tasakaMap : (N : ℕ) → ↥(W₄ N) →ₗ[ℚ] ↥(E₄ N).vecMulLinear.ker :=
+fun N => codRestrict (E₄ N).vecMulLinear.ker ((E₄ N - 1).vecMulLinear.domRestrict (W₄ N)) ⋯
+info: TasakaFour.lean:51:0: TasakaFour.tasaka_all_weights (N : ℕ) (p q : OddQuad N → ℚ)
+  (hp : ∀ (x y z w : ℂ), oddForm p x y z w = oddForm p (y - x) y z w - oddForm p (y - x) x z w)
+  (hq : ∀ (x y z w : ℂ), oddForm q x y z w = oddForm q (y - x) y z w - oddForm q (y - x) x z w)
+  (he : (E₄ N - 1).vecMulLinear p = (E₄ N - 1).vecMulLinear q) : p = q
+info: TasakaFour.lean:52:0: TasakaFour.tasakaMap_injective (N : ℕ) : Function.Injective ⇑(tasakaMap N)
+info: TasakaFour.lean:53:0: 'TasakaFour.Finite.all_checked' does not depend on any axioms
+info: TasakaFour.lean:54:0: 'TasakaFour.maps_to_left_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TasakaFour.lean:55:0: 'TasakaFour.tasakaMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TasakaFour.lean:56:0: 'TasakaFour.tasakaMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TasakaFour.lean:57:0: 'TasakaFour.ker_tasakaMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TasakaFour.lean:58:0: 'TasakaFour.dim_le_left_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3117/3119] Replayed FourAudit
+info: FourAudit.lean:48:0: def TasakaSpec.W : ℕ → Set Poly :=
+fun N =>
+  {P |
+    (∃ c, P = ∑ u, (MvPolynomial.monomial (powers u)) (c u)) ∧
+      P =
+        (MvPolynomial.bind₁
+              ![MvPolynomial.X 1 - MvPolynomial.X 0, MvPolynomial.X 1, MvPolynomial.X 2, MvPolynomial.X 3])
+            P -
+          (MvPolynomial.bind₁
+              ![MvPolynomial.X 1 - MvPolynomial.X 0, MvPolynomial.X 0, MvPolynomial.X 2, MvPolynomial.X 3])
+            P}
+info: FourAudit.lean:49:0: def TasakaSpec.ihara : {N : ℕ} → S N → Poly :=
+fun {N} u =>
+  MvPolynomial.X 0 ^ (powers u) 0 * tail u (MvPolynomial.X ∘ Fin.succ) +
+    ∑ i,
+      ((MvPolynomial.X i.succ - MvPolynomial.X i.castSucc) ^ (powers u) 0 * tail u (MvPolynomial.X ∘ i.succ.succAbove) -
+        (MvPolynomial.X i.castSucc - MvPolynomial.X i.succ) ^ (powers u) 0 *
+          tail u (MvPolynomial.X ∘ i.castSucc.succAbove))
+info: FourAudit.lean:50:0: def TasakaSpec.E : (N : ℕ) → Matrix (S N) (S N) ℚ :=
+fun N => Matrix.of fun u v => (ihara u).coeff (powers v)
+info: FourAudit.lean:51:0: def TasakaSpec.imageRow : (N : ℕ) → Poly → S N → ℚ :=
+fun N P => Matrix.vecMul (coeffs P) (E N - 1)
+info: FourAudit.lean:52:0: def TasakaSpec.Claim : Prop :=
+∀ (N : ℕ), (∀ P ∈ W N, Matrix.vecMul (imageRow N P) (E N) = 0) ∧ Set.InjOn (imageRow N) (W N)
+info: FourAudit.lean:53:0: TasakaSpec.solved : Claim
+info: FourAudit.lean:54:0: TasakaFour.tasaka_all_weights (N : ℕ) (p q : OddQuad N → ℚ)
+  (hp : ∀ (x y z w : ℂ), oddForm p x y z w = oddForm p (y - x) y z w - oddForm p (y - x) x z w)
+  (hq : ∀ (x y z w : ℂ), oddForm q x y z w = oddForm q (y - x) y z w - oddForm q (y - x) x z w)
+  (he : (E₄ N - 1).vecMulLinear p = (E₄ N - 1).vecMulLinear q) : p = q
+info: FourAudit.lean:55:0: TasakaFour.tasakaMap_injective (N : ℕ) : Function.Injective ⇑(tasakaMap N)
+info: FourAudit.lean:56:0: 'TasakaFour.Finite.all_checked' does not depend on any axioms
+info: FourAudit.lean:57:0: 'TasakaFour.Finite.kernel_checked' does not depend on any axioms
+info: FourAudit.lean:58:0: 'TasakaFour.Finite.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:59:0: 'TasakaFour.middle_joint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:60:0: 'TasakaFour.tasaka_four_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:61:0: 'TasakaFour.tasaka_all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:62:0: 'TasakaFour.maps_to_left_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:63:0: 'TasakaFour.tasakaMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:64:0: 'TasakaFour.tasakaMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:65:0: 'TasakaFour.ker_tasakaMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:66:0: 'TasakaFour.dim_le_left_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:67:0: 'TasakaSpec.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:68:0: 'TasakaSpec.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:69:0: 'TasakaSpec.imageRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:70:0: 'TasakaSpec.well_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:71:0: 'TasakaSpec.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:72:0: 'TasakaSpec.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3118/3119] Replayed FourIntersection
+info: FourIntersection.lean:98:0: 'TasakaFour.middle_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3119 jobs).
+Lake exit 0, elapsed 10.7s
+lake --packages=local.json env python -B review/audit.py
+Lake targets match the source graph: 58 + 91 + 719 = 868 modules.
+Found 3004 #print axioms directives for 1615 distinct declarations.
+Passed FourAudit with 17 axiom reports.
+Passed FourIntersection with 1 axiom reports.
+Passed examples/Nonzero with 4 axiom reports.
+Passed review/Check with 4 axiom reports.
+Consumer tests passed. Main reports match the archived axiom sets.
+Lake exit 0, elapsed 115.0s

@@ -1,0 +1,62 @@
+"""Exercise the full dependency graph without invoking Lean or reading old objects."""
+import random
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import verify
+
+
+class ScheduleTests(unittest.TestCase):
+    def test_mixed_keys(self):
+        # Regression: a depth-200 task and a weight used to share a primary
+        # priority, followed by incomparable string and integer keys.
+        depth = {"ordinary": 200, "FourData": 1}
+        names = ["ordinary", "Weights.W070", "CellBatches.B10", "Weights.W094", "FourData"]
+        self.assertEqual(sorted(names, key=lambda n: verify.priority(n, depth)),
+                         ["FourData", "Weights.W070", "ordinary", "CellBatches.B10", "Weights.W094"])
+
+    def test_exclusion_in_both_directions(self):
+        for w in range(82, 109, 2):
+            heavy = f"Weights.W{w:03d}"
+            for other in ("FourStatement", "Weights.W028", "Weights.W082", "Weights.W108"):
+                self.assertFalse(verify.can_start(heavy, [other], 4))
+                self.assertFalse(verify.can_start(other, [heavy], 4))
+            self.assertTrue(verify.can_start(heavy, [], 1))
+
+    def test_complete_graph(self):
+        _, deps = verify.sources("FourIsoAudit")
+        # Make each task sortable even when multiple layers are ready at once.
+        depth = {}
+        def visit(task, level):
+            if depth.get(task, -1) >= level:
+                return
+            depth[task] = level
+            for dep in deps[task]:
+                visit(dep, level + 1)
+        visit("FourIsoAudit", 0)
+        self.assertEqual(len(depth), 868)
+        order = sorted(deps, key=lambda n: verify.priority(n, depth))
+        for workers, cap in ((1, None), (4, 1), (5, 2), (8, None)):
+            rng = random.Random(workers)
+            waiting, active, done = set(order), [], set()
+            while waiting or active:
+                for n in order:
+                    if len(active) >= workers:
+                        break
+                    if n in waiting and done.issuperset(deps[n]) and verify.can_start(n, active, cap):
+                        waiting.remove(n)
+                        active.append(n)
+                self.assertTrue(active, "dependency deadlock")
+                if any(verify.exclusive(n) for n in active):
+                    self.assertEqual(len(active), 1)
+                weights = [n for n in active if n.startswith("Weights.")]
+                if weights:
+                    self.assertLessEqual(len(weights), 1 if max(weights) >= "Weights.W062" else cap or 2)
+                done.add(active.pop(rng.randrange(len(active))))
+            self.assertEqual(set(deps), done)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

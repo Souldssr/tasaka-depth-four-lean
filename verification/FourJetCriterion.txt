@@ -1,0 +1,5 @@
+'TasakaFour.EvenRows.Graph.noResidue_iff_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_of_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.jet_of_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.iso_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.exclude_jet' depends on axioms: [propext, Classical.choice, Quot.sound]

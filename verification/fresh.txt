@@ -1,0 +1,3 @@
+Empty-kernel replay for FourIsoAudit
+replaying FourIsoAudit with --fresh
+Kernel replay passed in 12339.2s.

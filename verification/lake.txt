@@ -1,0 +1,243 @@
+lake --packages=local.json build
+✔ [2883/2962] Built FourStatement (17s)
+✔ [2884/2962] Built BrownPoly (19s)
+✔ [2887/2962] Built FourData (13s)
+✔ [2888/2962] Built FourChord (16s)
+✔ [2889/2962] Built BrownCircle (20s)
+✔ [2890/2962] Built BrownHom (19s)
+✔ [2891/2962] Built BrownRoots (18s)
+✔ [2892/2962] Built BrownRest (16s)
+✔ [2893/2962] Built BrownSymmetry (15s)
+✔ [2895/2962] Built BrownFactor (15s)
+✔ [2896/2962] Built FourCheck (2.6s)
+✔ [2897/2962] Built BrownArrange (14s)
+✔ [2898/2962] Built BrownDifference (15s)
+✔ [2900/2962] Built BrownBoundary (15s)
+✔ [2901/2962] Built BrownAverage (15s)
+✔ [2903/2967] Built FourKernel (4.5s)
+✔ [2904/2967] Built BrownIntegrate (19s)
+✔ [2906/2967] Built BrownSign (23s)
+✔ [2908/2970] Built BrownQuad (22s)
+✔ [2911/2972] Built BrownTorus (26s)
+✔ [2914/2972] Built BrownClosed (24s)
+✔ [2918/2972] Built BrownProjection (24s)
+✔ [2920/2995] Built BrownDecompose (25s)
+✔ [2988/3119] Built FourBatch (8.6s)
+✔ [2989/3119] Built BrownDouble (30s)
+✔ [2990/3119] Built CellBatches.B59 (14s)
+✔ [2991/3119] Built CellBatches.B58 (13s)
+✔ [2992/3119] Built CellBatches.B57 (15s)
+✔ [2993/3119] Built CellBatches.B56 (14s)
+✔ [2994/3119] Built CellBatches.B55 (15s)
+✔ [2995/3119] Built CellBatches.B54 (19s)
+✔ [2996/3119] Built CellBatches.B53 (17s)
+✔ [2997/3119] Built CellBatches.B52 (14s)
+✔ [2998/3119] Built CellBatches.B51 (13s)
+✔ [2999/3119] Built CellBatches.B50 (12s)
+✔ [3000/3119] Built CellBatches.B49 (14s)
+✔ [3001/3119] Built CellBatches.B48 (15s)
+✔ [3002/3119] Built CellBatches.B47 (14s)
+✔ [3003/3119] Built CellBatches.B46 (15s)
+✔ [3004/3119] Built CellBatches.B45 (16s)
+✔ [3005/3119] Built CellBatches.B44 (16s)
+✔ [3006/3119] Built CellBatches.B43 (15s)
+✔ [3007/3119] Built CellBatches.B42 (15s)
+✔ [3008/3119] Built CellBatches.B41 (14s)
+✔ [3009/3119] Built CellBatches.B40 (12s)
+✔ [3010/3119] Built CellBatches.B39 (8.0s)
+✔ [3011/3119] Built CellBatches.B38 (7.4s)
+✔ [3012/3119] Built CellBatches.B37 (6.6s)
+✔ [3013/3119] Built CellBatches.B36 (6.8s)
+✔ [3014/3119] Built CellBatches.B35 (6.8s)
+✔ [3015/3119] Built CellBatches.B34 (6.6s)
+✔ [3016/3119] Built CellBatches.B33 (6.4s)
+✔ [3017/3119] Built CellBatches.B32 (6.3s)
+✔ [3018/3119] Built CellBatches.B31 (6.3s)
+✔ [3019/3119] Built CellBatches.B30 (45s)
+✔ [3020/3119] Built CellBatches.B29 (85s)
+✔ [3021/3119] Built CellBatches.B28 (84s)
+✔ [3022/3119] Built CellBatches.B27 (76s)
+✔ [3023/3119] Built CellBatches.B26 (75s)
+✔ [3024/3119] Built CellBatches.B25 (82s)
+✔ [3025/3119] Built CellBatches.B24 (86s)
+✔ [3026/3119] Built CellBatches.B23 (84s)
+✔ [3027/3119] Built CellBatches.B22 (81s)
+✔ [3028/3119] Built CellBatches.B21 (80s)
+✔ [3029/3119] Built CellBatches.B20 (89s)
+✔ [3030/3119] Built CellBatches.B19 (97s)
+✔ [3031/3119] Built CellBatches.B18 (111s)
+✔ [3032/3119] Built CellBatches.B17 (103s)
+✔ [3033/3119] Built CellBatches.B16 (91s)
+✔ [3034/3119] Built CellBatches.B15 (86s)
+✔ [3035/3119] Built CellBatches.B14 (87s)
+✔ [3036/3119] Built CellBatches.B13 (87s)
+✔ [3037/3119] Built CellBatches.B12 (92s)
+✔ [3038/3119] Built CellBatches.B11 (84s)
+✔ [3039/3119] Built CellBatches.B10 (83s)
+✔ [3040/3119] Built CellBatches.B09 (80s)
+✔ [3041/3119] Built CellBatches.B08 (64s)
+✔ [3042/3119] Built CellBatches.B07 (58s)
+✔ [3043/3119] Built CellBatches.B06 (47s)
+✔ [3044/3119] Built CellBatches.B05 (40s)
+✔ [3045/3119] Built CellBatches.B04 (38s)
+✔ [3046/3119] Built CellBatches.B03 (38s)
+✔ [3047/3119] Built CellBatches.B02 (38s)
+✔ [3049/3119] Built CellBatches.B01 (37s)
+✔ [3051/3119] Built CellBatches.B00 (20s)
+ℹ [3055/3119] Built FourCells (2.0s)
+info: FourCells.lean:67:0: 'TasakaFour.Finite.all_checked' does not depend on any axioms
+✔ [3056/3119] Built BrownTriple (17s)
+✔ [3057/3119] Built FourLog (19s)
+✔ [3058/3119] Built BrownBinomial (16s)
+✔ [3059/3119] Built BrownInsertion (16s)
+✔ [3060/3119] Built BrownIndex (16s)
+✔ [3061/3119] Built BrownRows (16s)
+✔ [3062/3119] Built BrownRank (22s)
+✔ [3063/3119] Built BrownSplit (23s)
+✔ [3064/3119] Built BrownMaximum (25s)
+✔ [3065/3119] Built BrownDimension (17s)
+✔ [3066/3119] Built BrownContract (19s)
+✔ [3067/3119] Built BrownWeights (17s)
+✔ [3068/3119] Built BrownCount (17s)
+✔ [3069/3119] Built BrownIhara (16s)
+✔ [3070/3119] Built BrownSeries (17s)
+✔ [3071/3119] Built BrownOrbit (21s)
+✔ [3072/3119] Built BrownGenerating (22s)
+✔ [3073/3119] Built BrownMultinomial (19s)
+✔ [3074/3119] Built BrownAlternate (18s)
+✔ [3075/3119] Built BrownPolar (19s)
+✔ [3076/3119] Built BrownTest (19s)
+✔ [3077/3119] Built BrownDetect (16s)
+✔ [3078/3119] Built BrownEval (16s)
+✔ [3079/3119] Built BrownRepresent (19s)
+✔ [3080/3119] Built BrownSort (27s)
+✔ [3081/3119] Built BrownBound (26s)
+✔ [3082/3119] Built BrownLie (30s)
+✔ [3083/3119] Built BrownSlice (20s)
+✔ [3084/3119] Built BrownLower (15s)
+✔ [3085/3119] Built BrownInclude (16s)
+✔ [3086/3119] Built BrownSqueeze (16s)
+✔ [3087/3119] Built BrownTranslate (16s)
+✔ [3088/3119] Built BrownEquations (17s)
+✔ [3089/3119] Built BrownCoefficients (18s)
+✔ [3090/3119] Built BrownOriginal (19s)
+✔ [3091/3119] Built BrownInjection (24s)
+✔ [3092/3119] Built BrownNested (24s)
+✔ [3093/3119] Built BrownDepth (44s)
+✔ [3094/3119] Built BrownComplete (21s)
+ℹ [3095/3119] Built TasakaThree (28s)
+info: Deps/TasakaThree.lean:375:0: 'BrownThree.Tasaka.ker_W_le_range_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:376:0: 'BrownThree.Tasaka.ker_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:377:0: 'BrownThree.Tasaka.xi_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:378:0: 'BrownThree.Tasaka.tasakaMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:379:0: 'BrownThree.Tasaka.tasakaMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:380:0: 'BrownThree.Tasaka.ker_W_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:381:0: 'BrownThree.Tasaka.tasaka_depth_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deps/TasakaThree.lean:382:0: 'BrownThree.Tasaka.tasaka_all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3096/3119] Built FourIndex (33s)
+✔ [3097/3119] Built FourRelation (26s)
+ℹ [3098/3119] Built FourEdge (19s)
+info: FourEdge.lean:176:0: 'TasakaFour.reduce_to_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3099/3119] Built FourOdd (20s)
+✔ [3100/3119] Built FourSlots (19s)
+✔ [3101/3119] Built FourNorm (23s)
+✔ [3102/3119] Built FourMatch (24s)
+ℹ [3103/3119] Built FourImage (22s)
+info: FourImage.lean:101:0: 'TasakaFour.Front.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3104/3119] Built FourLocal (26s)
+info: FourLocal.lean:184:0: 'TasakaFour.Cluster.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3105/3119] Built FourEntries (26s)
+info: FourEntries.lean:152:0: 'TasakaSpec.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3106/3119] Built FourAngle (29s)
+info: FourAngle.lean:214:0: 'TasakaFour.turn_cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3107/3119] Built FourTrig (31s)
+info: FourTrig.lean:176:0: 'TasakaFour.Finite.cos_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3108/3119] Built FourBounds (25s)
+✔ [3109/3119] Built FourPole (32s)
+ℹ [3110/3119] Built FourAverage (23s)
+info: FourAverage.lean:310:0: 'TasakaFour.Finite.short_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3111/3119] Built FourSector (15s)
+✔ [3112/3119] Built FourLines (16s)
+✔ [3113/3119] Built FourRules (20s)
+ℹ [3114/3119] Built FourVanish (14s)
+info: FourVanish.lean:121:0: 'TasakaFour.Finite.injective_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3115/3119] Built FourInjective (14s)
+info: FourInjective.lean:45:0: 'TasakaFour.middle_joint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourInjective.lean:46:0: 'TasakaFour.tasaka_four_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourInjective.lean:47:0: 'TasakaFour.tasaka_four_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourInjective.lean:48:0: 'TasakaFour.tasaka_all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3116/3119] Built TasakaFour (14s)
+info: TasakaFour.lean:50:0: def TasakaFour.tasakaMap : (N : ℕ) → ↥(W₄ N) →ₗ[ℚ] ↥(E₄ N).vecMulLinear.ker :=
+fun N => codRestrict (E₄ N).vecMulLinear.ker ((E₄ N - 1).vecMulLinear.domRestrict (W₄ N)) ⋯
+info: TasakaFour.lean:51:0: TasakaFour.tasaka_all_weights (N : ℕ) (p q : OddQuad N → ℚ)
+  (hp : ∀ (x y z w : ℂ), oddForm p x y z w = oddForm p (y - x) y z w - oddForm p (y - x) x z w)
+  (hq : ∀ (x y z w : ℂ), oddForm q x y z w = oddForm q (y - x) y z w - oddForm q (y - x) x z w)
+  (he : (E₄ N - 1).vecMulLinear p = (E₄ N - 1).vecMulLinear q) : p = q
+info: TasakaFour.lean:52:0: TasakaFour.tasakaMap_injective (N : ℕ) : Function.Injective ⇑(tasakaMap N)
+info: TasakaFour.lean:53:0: 'TasakaFour.Finite.all_checked' does not depend on any axioms
+info: TasakaFour.lean:54:0: 'TasakaFour.maps_to_left_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TasakaFour.lean:55:0: 'TasakaFour.tasakaMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TasakaFour.lean:56:0: 'TasakaFour.tasakaMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TasakaFour.lean:57:0: 'TasakaFour.ker_tasakaMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TasakaFour.lean:58:0: 'TasakaFour.dim_le_left_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3117/3119] Built FourIntersection (15s)
+info: FourIntersection.lean:98:0: 'TasakaFour.middle_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3118/3119] Built FourAudit (13s)
+info: FourAudit.lean:48:0: def TasakaSpec.W : ℕ → Set Poly :=
+fun N =>
+  {P |
+    (∃ c, P = ∑ u, (MvPolynomial.monomial (powers u)) (c u)) ∧
+      P =
+        (MvPolynomial.bind₁
+              ![MvPolynomial.X 1 - MvPolynomial.X 0, MvPolynomial.X 1, MvPolynomial.X 2, MvPolynomial.X 3])
+            P -
+          (MvPolynomial.bind₁
+              ![MvPolynomial.X 1 - MvPolynomial.X 0, MvPolynomial.X 0, MvPolynomial.X 2, MvPolynomial.X 3])
+            P}
+info: FourAudit.lean:49:0: def TasakaSpec.ihara : {N : ℕ} → S N → Poly :=
+fun {N} u =>
+  MvPolynomial.X 0 ^ (powers u) 0 * tail u (MvPolynomial.X ∘ Fin.succ) +
+    ∑ i,
+      ((MvPolynomial.X i.succ - MvPolynomial.X i.castSucc) ^ (powers u) 0 * tail u (MvPolynomial.X ∘ i.succ.succAbove) -
+        (MvPolynomial.X i.castSucc - MvPolynomial.X i.succ) ^ (powers u) 0 *
+          tail u (MvPolynomial.X ∘ i.castSucc.succAbove))
+info: FourAudit.lean:50:0: def TasakaSpec.E : (N : ℕ) → Matrix (S N) (S N) ℚ :=
+fun N => Matrix.of fun u v => (ihara u).coeff (powers v)
+info: FourAudit.lean:51:0: def TasakaSpec.imageRow : (N : ℕ) → Poly → S N → ℚ :=
+fun N P => Matrix.vecMul (coeffs P) (E N - 1)
+info: FourAudit.lean:52:0: def TasakaSpec.Claim : Prop :=
+∀ (N : ℕ), (∀ P ∈ W N, Matrix.vecMul (imageRow N P) (E N) = 0) ∧ Set.InjOn (imageRow N) (W N)
+info: FourAudit.lean:53:0: TasakaSpec.solved : Claim
+info: FourAudit.lean:54:0: TasakaFour.tasaka_all_weights (N : ℕ) (p q : OddQuad N → ℚ)
+  (hp : ∀ (x y z w : ℂ), oddForm p x y z w = oddForm p (y - x) y z w - oddForm p (y - x) x z w)
+  (hq : ∀ (x y z w : ℂ), oddForm q x y z w = oddForm q (y - x) y z w - oddForm q (y - x) x z w)
+  (he : (E₄ N - 1).vecMulLinear p = (E₄ N - 1).vecMulLinear q) : p = q
+info: FourAudit.lean:55:0: TasakaFour.tasakaMap_injective (N : ℕ) : Function.Injective ⇑(tasakaMap N)
+info: FourAudit.lean:56:0: 'TasakaFour.Finite.all_checked' does not depend on any axioms
+info: FourAudit.lean:57:0: 'TasakaFour.Finite.kernel_checked' does not depend on any axioms
+info: FourAudit.lean:58:0: 'TasakaFour.Finite.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:59:0: 'TasakaFour.middle_joint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:60:0: 'TasakaFour.tasaka_four_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:61:0: 'TasakaFour.tasaka_all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:62:0: 'TasakaFour.maps_to_left_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:63:0: 'TasakaFour.tasakaMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:64:0: 'TasakaFour.tasakaMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:65:0: 'TasakaFour.ker_tasakaMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:66:0: 'TasakaFour.dim_le_left_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:67:0: 'TasakaSpec.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:68:0: 'TasakaSpec.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:69:0: 'TasakaSpec.imageRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:70:0: 'TasakaSpec.well_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:71:0: 'TasakaSpec.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourAudit.lean:72:0: 'TasakaSpec.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3119 jobs).
+Lake exit 0, elapsed 2525.1s
+lake --packages=local.json env python -B review/audit.py
+Lake targets match the source graph: 58 + 91 + 719 = 868 modules.
+Found 3004 #print axioms directives for 1615 distinct declarations.
+Passed FourAudit with 17 axiom reports.
+Passed FourIntersection with 1 axiom reports.
+Passed examples/Nonzero with 4 axiom reports.
+Passed review/Check with 4 axiom reports.
+Consumer tests passed. Main reports match the archived axiom sets.
+Lake exit 0, elapsed 70.4s

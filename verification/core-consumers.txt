@@ -1,0 +1,8 @@
+Lake targets match the source graph: 58 + 91 + 719 = 868 modules.
+Found 3004 #print axioms directives for 1615 distinct declarations.
+Matched 149 source snapshots, compiled object hashes and module logs.
+Passed FourAudit with 17 axiom reports.
+Passed FourIntersection with 1 axiom reports.
+Passed examples/Nonzero with 4 axiom reports.
+Passed review/Check with 4 axiom reports.
+Consumer tests passed. Main reports match the archived axiom sets.

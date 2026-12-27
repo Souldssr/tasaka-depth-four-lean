@@ -1,0 +1,73 @@
+Tasaka 深度四  |  Lean 本地复验记录
+Verification of the depth-four library
+
+结论和边界
+  TasakaSpec.solved 给出所有权重的良定义性与单射性。
+  TasakaSpec.checked 给出 N ≤ 109 或 N 为奇数时的同构。
+  权重 110 是首个未覆盖的情形。尚无全权重满射性和精确秩证明。
+  所有含前提的归约均按 Lean 中的类型理解。公理审计不会消除这些前提。
+  Injectivity holds at every weight. The isomorphism proof covers weights
+  through 109 and all odd weights. Surjectivity in general remains open.
+
+复验环境
+  Lean 4.35.0-rc3  470d5ce1400764999581fd26d5d72b00d990b0f4
+  mathlib         c55e6e786f49471c72fbddbec5415808896aec1e
+  依赖版本见 lean-toolchain 和 lake-manifest.json。使用已编译的外部依赖。
+  导出格式 3.1.0，独立类型检查器 nanoda_bin 0.4.17。
+  核心构建与全库构建分别使用独立的项目输出目录。
+  许可证为 Apache-2.0。57 个 Brown 文件与上游对应文件逐字节一致。
+  Brown 提交为 8b25e30492a972ffb4e55a508ea86581831b00d2。
+
+1　从空目录编译
+  FourIsoAudit 覆盖 58 个依赖模块、91 个核心模块和 719 个研究模块。
+  完整构建日期为 2026-12-26 UTC。使用全新的项目构建目录。
+  868 个模块全部通过，复用项目编译产物 0 个，用时 12,016.9 秒。
+  启用 warningAsError，4 个编译任务槽，权重证书并发上限为 1。
+  早期试跑暴露了内存争用和任务排序问题。修正调度后从新目录完整重跑。
+  所有源码快照、编译对象散列值和模块日志经第二次读取核对。
+  见 verification/build.txt、modules.tsv 和 consumers.txt。
+
+2　核心构建与库外调用
+  另在新目录用 Lake 编译 149 个核心模块，用时 2,525.1 秒。
+  Lake 通过本地包映射使用锁定版本的依赖。整理研究目录后，复用该独立构建的
+  核心对象再检查默认入口和调用测试。声明验证、非零例子以及核心和完整入口的
+  库外调用测试均通过。见 verification/lake.txt、lake-layout.txt、
+  core-consumers.txt 和 consumers.txt。
+
+3　公理与声明
+  FourAudit 查询 17 个名称，FourIsoAudit 查询 1,412 个名称。
+  全部 3,004 处查询共覆盖 1,615 个不同声明，来自不同入口的重复报告一致。
+  1,603 个声明使用 propext、Classical.choice、Quot.sound 三项公理。
+  7 个仅使用 propext 和 Quot.sound，2 个仅使用 propext，3 个不依赖公理。
+  其中 all_checked 与 kernel_checked 两项计算证明均不依赖公理。
+  见 verification/axioms.tsv、declarations.tsv 与各入口的同名文本。
+
+4　从空内核环境重放
+  leanchecker -v --fresh FourIsoAudit
+  Lean 内核成功重放整个导入闭包，用时 12,339.2 秒。
+  见 verification/fresh.txt。
+
+5　Nanoda 核心独立复验
+  以 FourAudit 中的 17 个核心声明为起点，连同传递依赖共检查 62,439 个声明。
+  全部通过，导出和复验合计 1,065.8 秒。
+  导出 412,363,393 字节，SHA-256 为 f4eb6a4317668907366e4280eb23a8b24d0770de48490ad14989b2afde5b7432。
+  使用三个工作线程。核对了目标清单、允许的公理和复验前后的导出文件散列值。
+  目标清单见 verification/nanoda-core-targets.txt，日志见 verification/nanoda-core.txt。
+
+  全库 Nanoda 试跑因内存压力中止。全库复验依据见第 1 至 4 项。
+  导出文件和编译缓存均未收入发布包。
+  The independent Nanoda check passed for the 17 core targets and their dependencies.
+  Lean's own kernel replay covered the full import closure. The library's 3,004
+  axiom queries refer to 1,615 distinct declarations. A full Nanoda run did not complete.
+
+6　算术与证书
+  在有理数上直接复算小权重矩阵的秩和像。另核对 61 个余弦区间、
+  2,460 对角度区间、216,000 个相对位置及 25 个次数的 141 个矩阵。
+  重新生成角度表和 41 份权重文件，逐字节相同。
+  见 verification/arithmetic.txt 和 regeneration.txt。
+
+复现实验
+  复验命令见 VERIFICATION.md，各项证据说明见 review/README.md。
+  这些结果来自本地自动化运行，未对本发布目录执行 GitHub 远端 CI。
+  打包时重新核对了 868 份模块日志、对应源码的哈希、全部查询位置与核心导出清单。
+  SHA256SUMS 覆盖发行目录内清单自身以外的文件。

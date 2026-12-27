@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the commit or release you used."
+type: software
+title: "Tasaka's period-polynomial map in depth four: Lean proofs and certificates"
+authors:
+  - name: "Souldssr"
+    website: "https://github.com/Souldssr"
+license: Apache-2.0
+abstract: >-
+  Lean 4 proofs of injectivity at every weight, isomorphism at weights up to
+  109 and at odd weights, and reductions for the remaining surjectivity
+  problem. Includes arithmetic certificates and independent verification tools.
+keywords:
+  - Lean 4
+  - multiple zeta values
+  - period polynomials
+  - formal verification

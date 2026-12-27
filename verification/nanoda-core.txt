@@ -1,0 +1,16 @@
+Exporting FourAudit 17 declarations
+List SHA256 0a9a09761c8c048c574ef0fb2b6e555078b9290c114767950d97384ea9caab66
+Export metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '470d5ce1400764999581fd26d5d72b00d990b0f4', 'version': '4.35.0-rc3'}}
+Targets present 17 of 17
+Exported axioms ['Classical.choice', 'Quot.sound', 'propext']
+NDJSON bytes 412363393
+NDJSON SHA256 f4eb6a4317668907366e4280eb23a8b24d0770de48490ad14989b2afde5b7432
+Replaying with nanoda, workers 3
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 62439 declarations with no errors
+nanoda passed. Total export and replay time 1065.8s.

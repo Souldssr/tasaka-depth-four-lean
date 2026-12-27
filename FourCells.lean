@@ -1,0 +1,69 @@
+import FourBatch
+import CellBatches.B00
+import CellBatches.B01
+import CellBatches.B02
+import CellBatches.B03
+import CellBatches.B04
+import CellBatches.B05
+import CellBatches.B06
+import CellBatches.B07
+import CellBatches.B08
+import CellBatches.B09
+import CellBatches.B10
+import CellBatches.B11
+import CellBatches.B12
+import CellBatches.B13
+import CellBatches.B14
+import CellBatches.B15
+import CellBatches.B16
+import CellBatches.B17
+import CellBatches.B18
+import CellBatches.B19
+import CellBatches.B20
+import CellBatches.B21
+import CellBatches.B22
+import CellBatches.B23
+import CellBatches.B24
+import CellBatches.B25
+import CellBatches.B26
+import CellBatches.B27
+import CellBatches.B28
+import CellBatches.B29
+import CellBatches.B30
+import CellBatches.B31
+import CellBatches.B32
+import CellBatches.B33
+import CellBatches.B34
+import CellBatches.B35
+import CellBatches.B36
+import CellBatches.B37
+import CellBatches.B38
+import CellBatches.B39
+import CellBatches.B40
+import CellBatches.B41
+import CellBatches.B42
+import CellBatches.B43
+import CellBatches.B44
+import CellBatches.B45
+import CellBatches.B46
+import CellBatches.B47
+import CellBatches.B48
+import CellBatches.B49
+import CellBatches.B50
+import CellBatches.B51
+import CellBatches.B52
+import CellBatches.B53
+import CellBatches.B54
+import CellBatches.B55
+import CellBatches.B56
+import CellBatches.B57
+import CellBatches.B58
+import CellBatches.B59
+
+/-! Every block was proved in Lean, with no external proof oracle. -/
+namespace TasakaFour.Finite
+set_option maxRecDepth 8192
+collect_blocks
+#print axioms TasakaFour.Finite.all_checked
+
+end TasakaFour.Finite

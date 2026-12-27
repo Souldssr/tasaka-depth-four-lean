@@ -1,0 +1,12 @@
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.split12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.mixed12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.iff_mixed12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.origin_or_more' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

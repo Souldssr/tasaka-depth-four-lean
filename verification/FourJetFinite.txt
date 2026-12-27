@@ -1,0 +1,9 @@
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.network_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.finite_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.necessary_samples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

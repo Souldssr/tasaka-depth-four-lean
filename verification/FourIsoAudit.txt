@@ -1,0 +1,2094 @@
+'TasakaSpec.linear_iff_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+def TasakaSpec.IsomorphismAt : ℕ → Prop :=
+fun N =>
+  (∀ P ∈ W N, Matrix.vecMul (imageRow N P) (E N) = 0) ∧
+    ∀ (v : S N → ℚ), Matrix.vecMul v (E N) = 0 → ∃! P, P ∈ W N ∧ imageRow N P = v
+def TasakaSpec.LinearClaim : Prop :=
+∀ (N : ℕ), ∃ e, ∀ (P : ↥(periodSpace N)), ↑(e P) = imageRow N ↑P
+TasakaSpec.checked (N : ℕ) (h : N ≤ 109 ∨ N % 2 = 1) : IsomorphismAt N
+TasakaSpec.checkedEquiv (N : ℕ) (h : N ≤ 109 ∨ N % 2 = 1) : ↥(periodSpace N) ≃ₗ[ℚ] ↥(leftKernel N)
+TasakaSpec.checked_surjective {N : ℕ} (h : N ≤ 109 ∨ N % 2 = 1) : Function.Surjective ⇑(tasakaMap N)
+TasakaFour.rank_defect (n : ℕ) :
+  4 * (Z n).rank + 2 * (countSqr n + countDiag n) = 4 * lieRank n + 3 * (n + 3).choose 3 + countPal n
+TasakaSpec.linear_iff_remaining : LinearClaim ↔ ∀ (n : ℕ), 49 ≤ n → LieLower n
+'TasakaSpec.well_defined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.iso_iff_brown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.global_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.isomorphism_iff_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.middle_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.onto_iff_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.ThreePair.row_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.sym_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Sym.triple_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Sym.rank_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Sym.binary_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.at_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.at_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.bound_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.bound_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.last_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Moments.beta_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Pascal.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.bounded_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.tail_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.front_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.last_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.second_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.third_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.window_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.residual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.window_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.iso_of_window_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.thin_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.edge_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.edge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.one_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.late_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.late_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.sparse_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.jump_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.second_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.recover_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.face_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.comm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.Separated.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.Separated.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.separated_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.top_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.half_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.thin_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastLayer.large_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.swap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.bounded_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.edge_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.low_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.layer_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.used_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.layer_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.layer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.lift_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.layer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.Compatible.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.Compatible.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.compatibleL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.compatibleR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.two_farL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.two_farR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.far_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.far_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.central_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.top_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Grid.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Grid.row_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Grid.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Grid.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Grid.third_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.two_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Band.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Band.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.jump_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.Narrow.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.Closed.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Fringe.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Fringe.third_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Fringe.second_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Fringe.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.kill_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastLayer.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.SumGrid.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.SumGrid.coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.third_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.top_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.terminal_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.terminal_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.three_below_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.bracket_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.bracket_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.third_from_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.last_from_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastLayer.bracket_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastLayer.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.lie_low_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.lieLayerRank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.lie_layer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.PairTensor.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.PairTensor.extract_weave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.lie_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.reflect_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.doubleDiff_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.flat_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.dynkin_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.flat_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.bracket_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.iso_iff_bracketImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.pair_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.panel_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastBracket.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastBracket.lt_of_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastBracket.preceding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastBracket.far_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.bracket_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastLayer.sharp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Period.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Period.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastBracket.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastBracket.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastBracket.nonzero_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.dynkin_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.brown_bracket_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.move_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.move_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.move_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.small_brown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.small_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.small_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Balanced.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.outer_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.outer_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.half_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.half_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.card_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.order_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.tailOrder_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.last_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.TailOrder.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.TailOrder.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.TailOrder.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.SkipLast.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.SkipLast.next_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.SkipLast.ordered_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.SkipLast.next_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.two_outer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.two_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.two_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.two_symmetric_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.Full.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.Full.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.maximal_last_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.maximal_first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastLayer.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Peaks.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Peaks.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.Skew.edge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.Skew.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.both_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.lift_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.row_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.model_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Mixed.detect_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.middle_from_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.last_sym_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.last_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.top_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.jump_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Packed.Block.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Packed.Block.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Packed.Trim.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.rest_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.vanish_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.vanish_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.first_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.next_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.of_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastLayer.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastLayer.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.leading_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastLayer.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.SliceForm.highest_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.SliceForm.highest_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.SliceForm.highest_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.SliceForm.Match.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.SliceForm.joint_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.top_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.TopSystem.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FaceConditions.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastLayer.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.end_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.LastLayer.end_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.end_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.end_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.end_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.max_swap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.rebuild_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.toDiff_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.recovery_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.comm_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.alt_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.alt_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.alt_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.last_triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.face_comm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.sorted_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.three_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.no_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.read_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.strict_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.TriJac.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.TriJac.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.small_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.short_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.short_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.before_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.before_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.gap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.view_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.gap_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.rim_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.corner_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.core_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.stamp_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.packet_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.record_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.record_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.record_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.record_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.third_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.record_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.RecordLimits.last_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.record_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.record_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.first_middle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FrontZero.two_eqn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.FrontZero.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.joint_iff_lie_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.joint_iff_weave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.box_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.Isolated.last_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.Isolated.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.rim_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.rim_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.RimLimits.last_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.rim_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.rim_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.corner_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.TiedTop.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.top_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.corner_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.corner_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.CornerLimits.last_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.skew_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.corner_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.corner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.pure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.side_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.side_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.corner_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.side_from_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.comm_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.SidePeak.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.SidePeak.side_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.SidePeak.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.SidePeak.first_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.SidePeak.panel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.SidePeak.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.SidePeak.row_nonsymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.SidePeak.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.CornerLimits.side_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.CornerLimits.side_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.last_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.cross_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.bianchi_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.order_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.period_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.sorted_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.flag_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.grid_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.free_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.grid_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Written.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.grid_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.grid_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.shear_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.first_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.output_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.output_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Witness.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.two_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.mix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.input_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.system_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Head.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Head.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.extend_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.extend_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Split.rest_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.face_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.middle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.head_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.binary_iff_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.gradient_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.interior_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.interior_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.BinaryLeft.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.BinaryLeft.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.BinaryLeft.eqn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.BinaryLeft.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.BinaryLeft.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.FloorAt.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.FloorAt.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.FloorAt.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.FloorAt.lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.FloorAt.ascend_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.FloorAt.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.prefix_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.binary_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.split_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.first_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.period_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.rise_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.Chain.head_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.Chain.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.lower_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.diag_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.weight_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.extract_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.interior_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.extra_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.twice_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.source_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.diag_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.diag_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.window_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.row_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.interior_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.gradient_of_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SymMom.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SymMom.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.final_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.constant_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.high_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.pattern_eqn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Initial.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Initial.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Initial.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.model_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Initial.axis_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.axis_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.final_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.PrefixSym.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.FrontBound.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.FrontBound.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Witness.no_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.near_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.before_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.third_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.tests_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.observe_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.observeTop_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.third_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.upper_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.grid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.tests_fit_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.tests_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.tests_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.third_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.top_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.side_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.upper_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.middle_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.sharp_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.ThirdWitness.last_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.ThirdWitness.no_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.tail_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.ThirdWitness.near_front' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.ThirdWitness.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.ThirdWitness.far_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.ThirdWitness.far_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.jac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.three_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.three_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.nested_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.closed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.word_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.word_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.adjust_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.shear_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.tri_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.split_iff_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.spin_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.curve_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.power_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.divide_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.curve_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.Lift.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.curvature_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.wedge_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.spread_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.system_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.curve_plane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.closed_iff_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.head_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.boundary_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.boundary_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.two_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Split.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Head.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Head.shear_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Head.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Head.of_marked_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.ray_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.ray_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Mode.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Pure.rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.read_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.read_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.orbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.pure_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.diff_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.diff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Compatible.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Compatible.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Compatible.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.extra_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Reflection.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Reflection.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Compatible.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Initial.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.product_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Reflection.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Compatible.unscaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Compatible.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Difference.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Jet.Difference.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Node.hollow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Node.axis_or_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.strict_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.strict_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.strict_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.marked_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.face_node_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.face_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.transit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.third_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.fourth_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.observeFace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.face_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.read_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.top_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.simple_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.simple_of_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.two_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SimpleFace.without_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SimpleFace.stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.excluded_of_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.link_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.MarkRead.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.binary_iff_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.MarkRead.last_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.MarkRead.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.marked_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.mark_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.mark_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.MarkWitness.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.all_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.sideSkew_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.balanced_iff_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.all_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.bend_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.TailBound.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.TailBound.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.TailBound.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Pascal.reflect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Pascal.cube_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.small_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.small_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Small.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Small.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Small.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.last_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.System.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.MarkWitness.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Lacuna.three_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Lacuna.simple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Series.wedge_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.LowThird.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Small.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Small.sparse_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Small.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Pascal.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Small.subblock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Small.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.EndPeak.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.EndPeak.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.System.grid_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Jacobi.reconstruct_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Jacobi.reconstruct_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.comm_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.comm_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.stage_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.LowThird.stage_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.EndPeak.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Above.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.stage_wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.System.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SplitTable.pas_undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SplitTable.twoRows_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SplitTable.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SplitTable.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SplitTable.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SplitTable.Balanced.from_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SplitTable.of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SplitTable.rigid_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.separate_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.tri_period_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Hollow.tri_of_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Node.point_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Split.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Split.gaps_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Split.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Split.box_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.strict_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Split.short_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.head_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.strict_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.tail_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.local_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.local_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.joint_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.joint_failure_of_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointRead.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointRead.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointRead.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointCost.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointCost.head_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointCost.head_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointCost.row_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointCost.bill_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointCost.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointCost.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.joint_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.joint_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointRead.last_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointRead.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.joint_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.JointCost.initial_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Head.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.above_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.raised_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.raised_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.joint_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.two_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.separate_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SeparateRead.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SeparateRead.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SeparateRead.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SeparateRead.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SeparateRead.top_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SeparateRead.far_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.SeparateRead.terminal_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.tensor_wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.bianchi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.mix_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.trace_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.mix_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.trace_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.mono_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.mono_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.pile_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.trace_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.trace_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.band_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.four_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.mix_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.four_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.four_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.law.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.frame_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.frame_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.frame_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.frame_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.on_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.plane_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.plane_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.symmetric_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.plane_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.determine_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.split_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.split_vand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.square_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.tangent_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.branch_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.branch_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.strip_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.plane_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.low_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.bottom_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Square.excessive_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.transport_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.corrected_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.corrected_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.StartsBelow.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.StartsBelow.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.corrected_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.run_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.first_at_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.carried_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.HighThird.first_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.topRows_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.bounded_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.lowProject_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.end_bands_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.BothFit.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.radius_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.radius_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.radius_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.Along.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.Invisible.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.Edge.of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.Edge.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.four_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.Masked.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.visible_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.shift_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.eval_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.joint_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.planeSum.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.joint_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.joint_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.shift_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.crease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Pentagon.Blank.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.two_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.two_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.NoAlt.first_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.NoAlt.middle_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Triple.NoAlt.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Recovery.LocalPeaks.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Hollow.low_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Hollow.upper_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Hollow.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.peak_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.peak_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Hollow.crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Hollow.sixfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Node.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.drop_axes_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Hollow.last_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Hollow.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Node.last_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.three_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.step_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.form_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.recover_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.extend_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.mean_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.extend_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.last_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.brown_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.mean_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.iso_iff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.global_iff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.face_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.face_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.face_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.face_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.right_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.dynkin_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.whole_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.whole_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.whole_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.faces_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.whole_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.edge_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.walk_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.Laws.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.Laws.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.symmetric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_perimeter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.triangle_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.section_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.loop_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.read_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.read_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.tri_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.tri_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.remove_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.tri_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.joint_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.joint_restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.area_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.equal_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.repeat_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.repeat_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.face_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.nest_thrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.whole_thrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.triple_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.triple_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.triple_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.triple_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.end_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.zero_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.closed_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.intoTest_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.lift_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.act_brown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.act_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.nil_brown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.Potential.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.System.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.WordSystem.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.meter_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.slope_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Regular.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Regular.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.first_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.scale_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.lowest_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.panel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.drift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Order.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Correspondence.oddLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.OddLayer.forward_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Correspondence.odd_order' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.parallel_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.order_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.shrink_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.edge_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.edge_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.back_bracket_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.cross_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.cross_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.closed_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Column.Curvature.iso_iff_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Regular.choose_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.reflected_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.TopAt.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.TopAt.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.thin_top_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.crown_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.raw_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.hybrid_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.lead_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.crown_leader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.leader_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.double_of_leader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.DivBy.addT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Frame.triangle_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Frame.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.shell_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.shell_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Leader.ridge_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.leader_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.shell_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.shell_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.frame_dress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.leader_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Residue.ridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Residue.zoomed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Residue.sample_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Residue.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Residue.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Residue.no_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Residue.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Residue.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Residue.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Residue.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.double_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.both_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.tail_iff_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.matched_of_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.matched_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.iso_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.iso_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.test_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.cast_entry' depends on axioms: [propext, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D5.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.series_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D0.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D1.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D2.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D3.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D4.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.dropT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.dropV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Grade.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Grade.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.part_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.some_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Covers.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Certified.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Certified.kill_series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.certified_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.angular_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.parts_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.no_low_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.noResidue_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.high_of_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_of_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.iso_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.rate_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.sphere_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Fixed.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D6.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D7.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D8.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D9.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D10.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.noResidue_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.parts_through_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_of_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.rate_tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.excursion_of_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.sphere_of_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.iso_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Example.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Example.ridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Example.rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Example.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Example.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Example.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Example.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D11.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Joint.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D12.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D13.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D14.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D15.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D16.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D17.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D18.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Joint.join' depends on axioms: [propext]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Joint.bands' depends on axioms: [propext]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D19.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D20.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.sample231' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.sample132' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.sample124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Drift.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Drift.eight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Drift.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Drift.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Drift.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Drift.cube_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Drift.ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Drift.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Drift.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Drift.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.simultaneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.ridge_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.weighted_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.sign_change' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Network.cone_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.restrict_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.six_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.noResidue_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.parts_through_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.order_forty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_of_twenty_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.network_of_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.network_of_double_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.iso_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_failure_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D21.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D22.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D23.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.D24.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Perimeter.dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Perimeter.exists_peak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Perimeter.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Perimeter.four_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Perimeter.eight_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Perimeter.rest_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Perimeter.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Perimeter.contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Perimeter.eventually_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.exists_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.Sector.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.noResidue_twentyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.order_fifty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_of_twenty_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.wall_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.boundary_of_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.boundary_of_double_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.iso_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.response_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.even_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.recover_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.recover_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.small_response' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.center_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.center_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.local_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.cross_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.cross_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.response_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.recover_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.diagonal_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.triangle_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Wall.triangle_signal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.noResidue_iff_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_of_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.center_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.triangle_of_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.iso_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_failure_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_failure_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_of_tail_and_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Row.raise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.shifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.middle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.interpolate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.slice_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.four_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.decompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.front_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.mid_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.near_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.width_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.polynomial_width' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.reciprocal_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.paired_axes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.three_roots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.low_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.plane_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.order_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.remove_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.no_high_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.vanishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.transpose_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.has_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.shifted_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.leading_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.binary_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.transverse_tip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.transverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.ninth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.no_high_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.vanishingV' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.pair_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.weighted_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.unweight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.diagonal_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.other_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.count_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.four_lines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.paired_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.mirror_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.readV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.lowV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.separate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.detect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.determined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.noResidue_iff_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_of_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.reflection_of_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.iso_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.exclude_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_failure_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_of_tail_and_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_of_tail_and_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.lift_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.filtered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Head.mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.hMode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.mono_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.band_mode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.unavailable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.layer_head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.dressed_head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.identify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.laws' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.pair_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.gain_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.read_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.gap_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.outer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.pivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.balance_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.strip_lines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.fan_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.fan_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.t_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.x_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.inside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.at_layer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.restore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.sparse_detect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.sparse_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.sub_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.rem_head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.first_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.base_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.next_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.choose_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.read_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.next_head' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.shifted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.pair_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.sample_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.first_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.constant_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.slope_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.scan_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.slope_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.propagate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.lower_diff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.diff_poly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.weighted_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.weights_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.certify_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve00' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve01' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve02' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve03' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve22' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve30' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.curve33' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.obstruct_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.invert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.plain_grade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.plain_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.match_plain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.kill_deep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.plain_signal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.project' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.four_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.mixed_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.combined_detect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.earliest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.mixed_detect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.mixed_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.tu_mixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.no_TU' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.interval_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.level_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.radius_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.level_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.ridge_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.nearby' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.variation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.joint_variation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.axis_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.gain_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.profile_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.profile_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.profile_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.profile_sym' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.profile_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.rigid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.uneven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.profile_fail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.rule12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.strict_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.strict_layer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.strong_outer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.noResidue_iff_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.noResidue_iff_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.noResidue_iff_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.no_TU_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_of_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.layer_of_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.iso_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.exclude_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_failure_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_of_tail_and_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_of_tail_and_local_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.Slope_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.scan_sixteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.term' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.slope_probe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.even_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.Pack.mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.Pack.pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.unpack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.digit_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.wave_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.source_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.probe_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.read_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.certify_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.limits' depends on axioms: [propext, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.size' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ok15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.dot_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.matrix_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.interpret' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pivot14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ready' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.eliminate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.vanish_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.represent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.read_series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.layer_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.before_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.zero_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.vanishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.locate' depends on axioms: [propext, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.distinct' depends on axioms: [propext, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.split_term' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.split_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.mixed_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.eight_layers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.late_detect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.detect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.no_thin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.short_detect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.unit_arc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ang_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.arc_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.chart_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.cut_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.thin_of_rectangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.on_arc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.local_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.bend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.local_bend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.source_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.source_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.face_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.edge_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.trim_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.small_trim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.seven_layers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.origin16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.iff16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.noResidue_iff_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.double_of_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.jet_of_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.iso_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.exclude_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_failure_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_of_tail_and_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_of_tail_and_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.spare_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.spare_pos' does not depend on any axioms
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.spare_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.factor_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.amend_obs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.operator_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.fill_rest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.complete_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.mode_grade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.series_grade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.reading_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.row_zero_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pass_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.recover12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.free_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pass_unequal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.free12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ridge_cubic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.move_mode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.high_push' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.high_ridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ridge_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.barrier_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.barrier_grade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.lines_hit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.lines_miss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.bump_grade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.bump_before' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.change_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.interpolate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.adjust' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.differs12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.bend_of_wide' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.local_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.rays_sep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ridge_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ridge_origin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ray_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.fail_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.ray_joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.pass_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.fit_pattern' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.window_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.insufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.solution_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.no_partial_implication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.mono_times' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.unit_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.correct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.unit_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.count_pts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.off_sample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.screen_grade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.screen_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.screen_off' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.screen_ridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.shift_early' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.shift_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.perturb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.screen_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.realize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.same_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.any_samples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.network_tests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.finite_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.necessary_samples' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.split12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.mixed12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.iff_mixed12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaFour.EvenRows.Graph.EdgeOrder.Probe.Elimination.Layer.Jet.origin_or_more' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TasakaSpec.linear_iff_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_of_tail_and_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_failure_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.rank_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.global_iff_lie_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaFour.Packed.certifiedLie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.checkedEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.checked_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TasakaSpec.linear_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
