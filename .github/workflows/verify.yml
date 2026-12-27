@@ -62,6 +62,27 @@ jobs:
             lake env leanchecker -v --fresh FourAudit
             lake env leanchecker -v FourIntersection
           fi
+      - name: Reserve swap for the full build on the temporary runner
+        if: env.FULL == 'true'
+        shell: bash
+        run: |
+          # Leave room for Lean objects and logs. The hosted VM is discarded after this job.
+          dir=/var/tmp
+          free_mib() { df -Pm "$1" | awk 'END {print $4}'; }
+          if [[ -d /mnt ]] && (( $(free_mib /mnt) >= $(free_mib "$dir") )); then
+            dir=/mnt
+          fi
+          available=$(free_mib "$dir")
+          size=$((available - 6144))
+          if (( size > 32768 )); then size=32768; fi
+          if (( size > 0 )); then
+            swap=$(sudo mktemp "$dir/tasaka-swap.XXXXXXXX")
+            sudo fallocate -l "${size}M" "$swap"
+            sudo mkswap "$swap"
+            sudo swapon "$swap"
+          fi
+          df -h "$dir" "$RUNNER_TEMP"
+          free -h
       - name: Compile and audit all 868 modules
         if: env.FULL == 'true'
         shell: bash
@@ -69,7 +90,11 @@ jobs:
           out="$RUNNER_TEMP/tasaka-clean"
           extra=()
           if [[ "$REPLAY" == true ]]; then extra+=(--fresh); fi
-          python3 -B verify.py --module FourIsoAudit --jobs 3 --weight-jobs 1 \
+          # Log remaining resources during the longest kernel reductions.
+          (while sleep 60; do free -m; done) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          python3 -B verify.py --module FourIsoAudit --jobs 3 --isolate-weights \
             --lean-bin "$(lean --print-prefix)/bin" --mathlib .lake/packages/mathlib \
             --out "$out" "${extra[@]}"
           lake env bash -c 'export LEAN_PATH="$1/build:$LEAN_PATH"; python3 -B review/audit.py --module FourIsoAudit --build-run "$1"' _ "$out"

@@ -31,7 +31,7 @@ python3 -B scripts/crown.py
 - [files.py](review/files.py) 读取 [SHA256SUMS](SHA256SUMS)。在 Linux 上还可使用 `sha256sum --check --quiet SHA256SUMS`。文本采用 LF 换行。核对时请保留检出的原始字节。
 - [test_audit.py](review/test_audit.py) 在内存中构造缺项、重复、额外公理等情形，检查审计程序会拒绝不合格的报告。
 - [audit.py](review/audit.py) 的 `--inventory-only` 选项核对模块、公理与声明索引，并将 Nanoda 核心清单与源码和归档日志比对。此命令不启动证明项重放。
-- [test_schedule.py](review/test_schedule.py) checks both Lake package layouts, simulates the complete dependency graph with four worker configurations and checks that the largest reductions have exclusive use of the queue.
+- [test_schedule.py](review/test_schedule.py) checks both Lake package layouts and simulates the complete dependency graph with five worker configurations, including the isolated weight certificates used in CI.
 - [small.py](review/small.py) 直接展开周期方程和插入作用，用整数行消元计算小权重下的有理秩和原像。它同时检验左核包含、像的独立性与维数。
 - [quickcheck.py](quickcheck.py) 检查权重 18 的算例、61 个余弦区间、2,460 个核函数区间对和 216,000 组相对角度。
 - [crown.py](scripts/crown.py) 复算 $`k=0,\ldots,24`$ 共 25 个偶次数的 141 个证书矩阵。
@@ -163,4 +163,6 @@ python.exe -B review/reproduce.py --out (Join-Path $work 'witnesses')
 
 [工作流](.github/workflows/verify.yml)默认检查文件、声明索引、算术及 149 个核心模块。手动触发时 `full` 选择完整构建，`replay` 增加内核重放。每次提交的远端结果见 [GitHub Actions](https://github.com/Souldssr/tasaka-depth-four-lean/actions/workflows/verify.yml)，本地复验记录见 [verification.txt](verification.txt)。
 
-Ordinary pushes and pull requests check the 149-module build. For long jobs prefer the isolated local run if runner time or memory is insufficient. The optional Nanoda core replay runs locally. The repository does not bundle toolchains, precompiled objects, or the large export streams.
+GitHub 全库检查使用 `--jobs 3 --isolate-weights`。普通模块最多并行三个，41 个权重证书逐个独占运行。工作流根据临时虚拟机的磁盘余量分配最多 32 GiB 交换空间，每分钟记录内存使用情况。本地运行 `verify.py` 时也可选择 `--isolate-weights`，脚本本身不修改系统的交换空间。
+
+Ordinary pushes and pull requests check the 149-module build. The full job uses up to three workers and runs each weight certificate alone. It reserves up to 32 GiB of temporary swap on the hosted runner and reports memory use every minute. The optional Nanoda core replay runs locally. The repository does not bundle toolchains, precompiled objects, or the large export streams.

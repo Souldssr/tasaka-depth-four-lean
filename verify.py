@@ -1353,6 +1353,25 @@ def can_start(name, active, limit):
     return len(weights) < cap
 
 
+def next_batch(ready, active, jobs, limit, isolate_weights=False):
+    """Schedule in priority order, draining workers for an isolated certificate."""
+    active = list(active)
+    if isolate_weights and any(t.startswith("Weights.") for t in active):
+        return
+    for name in ready:
+        if len(active) >= jobs:
+            return
+        if isolate_weights and name.startswith("Weights."):
+            if not active:
+                yield name
+            return
+        if can_start(name, active, limit):
+            yield name
+            active.append(name)
+            if exclusive(name):
+                return
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--lean-bin", required=True, type=Path, help="Lean toolchain bin directory")
@@ -1360,6 +1379,8 @@ def main():
     p.add_argument("--out", required=True, type=Path, help="new build directory")
     p.add_argument("--jobs", type=int, default=4, help="maximum number of concurrent Lean processes")
     p.add_argument("--weight-jobs", type=int, help="cap concurrent small weight certificates (large weights always run one at a time)")
+    p.add_argument("--isolate-weights", action="store_true",
+                   help="run each weight certificate without other Lean processes")
     p.add_argument("--module", choices=["TasakaFour", "FourAudit", "FourDefect", "FourChecked", "FourIsoAudit",
                                      "FourJetEquality",
                                      "FourJetUnit", "FourJetPoints", "FourJetPerturb", "FourJetRealize",
@@ -1458,7 +1479,8 @@ def main():
     else:
         print("mathlib revision not checked. Expected", MATHLIB, flush=True)
     print("Target", a.module, "flags", " ".join(FLAGS), flush=True)
-    print("Workers", a.jobs, "weight limit", a.weight_jobs or "adaptive", "resume", a.resume, flush=True)
+    print("Workers", a.jobs, "weight limit", "isolated" if a.isolate_weights else a.weight_jobs or "adaptive",
+          "resume", a.resume, flush=True)
     files, deps = sources(a.module)
     for rel, data in files.values():
         (src / rel).parent.mkdir(exist_ok=True, parents=True)
@@ -1504,15 +1526,12 @@ def main():
     with ThreadPoolExecutor(max_workers=a.jobs) as pool:
         while waiting or running:
             ready = [n for n in waiting if all(d in hashes for d in deps[n])]
-            for n in sorted(ready, key=priorities.__getitem__):
-                if len(running) >= a.jobs:
-                    break
-                if not can_start(n, tuple(running.values()), a.weight_jobs):
-                    continue
+            ready.sort(key=priorities.__getitem__)
+            for n in next_batch(ready, running.values(), a.jobs, a.weight_jobs, a.isolate_weights):
                 waiting.remove(n)
+                if a.isolate_weights and n.startswith("Weights."):
+                    print(f"Starting {n} in isolation", flush=True)
                 running[pool.submit(compile_one, n)] = n
-                if exclusive(n):
-                    break
             if not running:
                 raise RuntimeError(f"Dependency cycle {waiting}")
             finished, _ = wait(running, return_when=FIRST_COMPLETED)

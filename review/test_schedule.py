@@ -48,6 +48,18 @@ class ScheduleTests(unittest.TestCase):
                 self.assertFalse(verify.can_start(other, [heavy], 4))
             self.assertTrue(verify.can_start(heavy, [], 1))
 
+    def test_isolated_certificates(self):
+        regular = "FourCrownNine"
+        for name in ("Weights.W028", "Weights.W080", "Weights.W108"):
+            def schedule(ready, active):
+                return list(verify.next_batch(ready, active, 3, None, True))
+            self.assertEqual(schedule([name, regular], []), [name])
+            self.assertEqual(schedule([name, regular], ["FourRim"]), [])
+            self.assertEqual(schedule([regular], [name]), [])
+            self.assertEqual(schedule([regular, name], []), [regular])
+        self.assertEqual(list(verify.next_batch(["Weights.W080", regular], [], 3, 1)),
+                         ["Weights.W080", regular])
+
     def test_complete_graph(self):
         _, deps = verify.sources("FourIsoAudit")
         # Make each task sortable even when multiple layers are ready at once.
@@ -61,18 +73,18 @@ class ScheduleTests(unittest.TestCase):
         visit("FourIsoAudit", 0)
         self.assertEqual(len(depth), 868)
         order = sorted(deps, key=lambda n: verify.priority(n, depth))
-        for workers, cap in ((1, None), (4, 1), (5, 2), (8, None)):
+        for workers, cap, isolate in ((1, None, False), (4, 1, False), (5, 2, False),
+                                      (8, None, False), (3, None, True)):
             rng = random.Random(workers)
             waiting, active, done = set(order), [], set()
             while waiting or active:
-                for n in order:
-                    if len(active) >= workers:
-                        break
-                    if n in waiting and done.issuperset(deps[n]) and verify.can_start(n, active, cap):
-                        waiting.remove(n)
-                        active.append(n)
+                ready = [n for n in order if n in waiting and done.issuperset(deps[n])]
+                for n in verify.next_batch(ready, active, workers, cap, isolate):
+                    waiting.remove(n)
+                    active.append(n)
                 self.assertTrue(active, "dependency deadlock")
-                if any(verify.exclusive(n) for n in active):
+                self.assertLessEqual(len(active), workers)
+                if any(verify.exclusive(n) or (isolate and n.startswith("Weights.")) for n in active):
                     self.assertEqual(len(active), 1)
                 weights = [n for n in active if n.startswith("Weights.")]
                 if weights:
