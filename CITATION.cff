@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite this software and identify the commit or release you used."
 type: software
+repository-code: "https://github.com/Souldssr/tasaka-depth-four-lean"
+url: "https://github.com/Souldssr/tasaka-depth-four-lean"
 title: "Tasaka's period-polynomial map in depth four: Lean proofs and certificates"
 authors:
   - name: "Souldssr"

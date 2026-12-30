@@ -72,7 +72,7 @@ lies in $`B\cap D`$. It is therefore zero. Set $`f(x,y;z,w)=b(z,x,y,w)`$. The fi
 
 ```math
 \begin{aligned}
- f(x,y;z,w)&=f(x-y,y;z,w)+f(x,x-y;z,w),\\
+ f(x,y;z,w)&=f(x-y,y;z,w)+f(x,x-y;z,w),\\[0pt]
  L_{xz}L_{yw}f&=0 .
 \end{aligned}
 ```
@@ -89,7 +89,7 @@ Divide directions modulo $`\pi`$ into 60 closed arcs, with arbitrary common orig
  |f(x,y;z,w)|\le M q^{H(j-i,k-i,l-i)} .
 ```
 
-Differences of arc indices are taken modulo 60. To control a short chord $`u`$, freeze the other variables. The resulting polynomial has the form $`g(\zeta)=\zeta^2p(\zeta^2)`$. If its arc bounds are $`M q^{v_m}`$, the logarithmic Poisson inequality applied at $`u^2`$ for $`|u|<1`$ yields
+Differences of arc indices are taken modulo 60. To control a short chord $`u`$, freeze the other variables. The resulting polynomial has the form $`g(\zeta)=\zeta^2p(\zeta^2)`$. If its arc bounds are $`M q^{v_m}`$, the logarithmic Poisson inequality applied at $`u^2`$ for $`|u|\lt 1`$ yields
 
 ```math
  |g(u)|\le |u|^2M q^{\sum_m\mu_m v_m}.
@@ -110,3 +110,9 @@ For $`S_b`$ the sum of absolute coefficients, take $`M_0=(S_b+1)q^{-4096}`$. Ite
 For $`p\in A`$, the slot identities in [FourSlots](FourSlots.lean) and depth-three identities on the first and last triples yield $`pYZ=0`$ in [FourImage](FourImage.lean). Since $`p(Z-I)=-pY`$, the image lies in the left kernel. [FourMatch](FourMatch.lean) and [FourAudit](FourAudit.lean) transport these conclusions to the polynomial specification.
 
 Every $`b\in B\cap(A+D)`$ satisfies the same two unprojected relations, since $`R_{12}`$ and $`R_{34}`$ commute. Thus [this intersection vanishes](FourIntersection.lean) as well. The general image equality needs a further argument. [Open problems](OPEN_PROBLEMS.md) records the exact remaining statements.
+
+## References
+
+- K. Tasaka, [On linear relations among totally odd multiple zeta values related to period polynomials](https://arxiv.org/pdf/1402.3391v7#page=16), §3.3, Theorem 3.6. Read together with the [2019 corrigendum](https://doi.org/10.2206/kyushujm.73.219), *Kyushu Journal of Mathematics* 73, p. 219.
+- J. Li, [The depth structure of motivic multiple zeta values](https://arxiv.org/pdf/1710.06135v4#page=15), Conjecture 5.3 and Proposition 5.4. This proof treats depth four in Conjecture 5.3.
+- C. Dietze, C. Manai, C. Nöbel and F. Wagner, [Totally odd depth-graded multiple zeta values and period polynomials](https://arxiv.org/pdf/1708.07210v2#page=5), Theorem 3.2, equation (3.1), Conjecture 3.3 and Lemma 4.9. We use their row convention.

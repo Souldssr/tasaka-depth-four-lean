@@ -2,6 +2,8 @@
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,6 +25,9 @@ def verify():
         if sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Hash mismatch: {name}")
     essential = {"readme.md", "license", "fouraudit.lean", "research/fourisoaudit.lean",
+                 "scripts/check_github_math.py", "scripts/test_github_math.py",
+                 "scripts/pre-push", "github_math.md",
+                 "citation.cff", "citations.bib",
                  "fourstatement.lean", "review/audit.py", "verify.py", "research/weights/w108.lean",
                  "verification.txt", "verification/build.txt", "verification/fresh.txt",
                  "verification/nanoda-core.txt", "verification/nanoda-core-targets.txt",
@@ -34,3 +39,4 @@ def verify():
 
 if __name__ == "__main__":
     verify()
+    subprocess.run([sys.executable, "-I", "-B", ROOT / "scripts/check_github_math.py"], check=True)

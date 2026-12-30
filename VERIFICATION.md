@@ -29,6 +29,7 @@ python3 -B scripts/crown.py
 ```
 
 - [files.py](review/files.py) 读取 [SHA256SUMS](SHA256SUMS)。在 Linux 上还可使用 `sha256sum --check --quiet SHA256SUMS`。文本采用 LF 换行。核对时请保留检出的原始字节。
+- 直接运行 `review/files.py` 还会离线核对 Markdown 公式。发布前请对实际提交执行[GitHub 公式检查](GITHUB_MATH.md)。Running `review/files.py` also checks math syntax offline. Before publishing, check the exact commit. Online preview is opt-in.
 - [test_audit.py](review/test_audit.py) 在内存中构造缺项、重复、额外公理等情形，检查审计程序会拒绝不合格的报告。
 - [audit.py](review/audit.py) 的 `--inventory-only` 选项核对模块、公理与声明索引，并将 Nanoda 核心清单与源码和归档日志比对。此命令不启动证明项重放。
 - [test_schedule.py](review/test_schedule.py) checks both Lake package layouts and simulates the complete dependency graph with five worker configurations, including the isolated weight certificates used in CI.

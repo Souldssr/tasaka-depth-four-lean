@@ -26,7 +26,7 @@ P(x,y,z,w)=P(y-x,y,z,w)-P(y-x,x,z,w). \tag{1}
 P\longmapsto \pi(P)(E_{N,4}-I).\quad} \tag{2}
 ```
 
-这给出 Dietze、Manai、Nöbel 和 Wagner 文中式 (3.1) 在深度四的单射性。猜想 3.3 还要求满射，本文不作此断言。若 $`N < 12`$ 或 $`N`$ 为奇数，则指标集为空。下文可设 $`N=2n+12`$。
+这给出 Dietze、Manai、Nöbel 和 Wagner 文中式 (3.1) 在深度四的单射性。猜想 3.3 还要求满射，本文不作此断言。若 $`N \lt 12`$ 或 $`N`$ 为奇数，则指标集为空。下文可设 $`N=2n+12`$。
 
 **证明入口**　独立命题见 `FourStatement.lean`，它只导入 mathlib。`TasakaSpec.solved` 用有理多项式环中的代换和系数提取证明定理 1。`TasakaFour.tasakaMap_injective` 给出取值于左核的线性映射版本。
 
@@ -36,13 +36,13 @@ P\longmapsto \pi(P)(E_{N,4}-I).\quad} \tag{2}
 
 ```math
 \begin{aligned}
-I_m(x)={}& x_1^a g(\widehat x_1)\\
+I_m(x)={}& x_1^a g(\widehat x_1)\\[0pt]
  &+\sum_{i=1}^3\left((x_{i+1}-x_i)^a g(\widehat x_{i+1})
  -(x_i-x_{i+1})^a g(\widehat x_i)\right).
 \end{aligned} \tag{3}
 ```
 
-$`E_{N,4}(m,v)`$ 定义为 $`I_m`$ 中 $`\prod_i x_i^{v_i-1}`$ 的系数。目标指数均为正偶数。约定 $`k>h`$ 时 $`\binom hk=0`$，用 $`[S]`$ 表示命题 $`S`$ 的指示数。设
+$`E_{N,4}(m,v)`$ 定义为 $`I_m`$ 中 $`\prod_i x_i^{v_i-1}`$ 的系数。目标指数均为正偶数。约定 $`k\gt h`$ 时 $`\binom hk=0`$，用 $`[S]`$ 表示命题 $`S`$ 的指示数。设
 
 ```math
 b(m;i,j)=\binom{m-1}{j-1}-\binom{m-1}{i-1}.
@@ -52,9 +52,9 @@ b(m;i,j)=\binom{m-1}{j-1}-\binom{m-1}{i-1}.
 
 ```math
 \begin{aligned}
-E_{N,4}(m,v)={}&[m=v]\\
- &+[m_3=v_3,\ m_4=v_4]\,b(m_1;v_1,v_2)\\
- &+[m_2=v_1,\ m_4=v_4]\,b(m_1;v_2,v_3)\\
+E_{N,4}(m,v)={}&[m=v]\\[0pt]
+ &+[m_3=v_3,\ m_4=v_4]\,b(m_1;v_1,v_2)\\[0pt]
+ &+[m_2=v_1,\ m_4=v_4]\,b(m_1;v_2,v_3)\\[0pt]
  &+[m_2=v_1,\ m_3=v_2]\,b(m_1;v_3,v_4).
 \end{aligned} \tag{4}
 ```
@@ -79,7 +79,7 @@ D=V\otimes V\otimes\mathcal P.
 
 ```math
 \begin{aligned}
-(Rh)(s,t)&=h(s,t)+h(s-t,s)-h(s-t,t),\\
+(Rh)(s,t)&=h(s,t)+h(s-t,s)-h(s-t,t),\\[0pt]
 (Lh)(s,t)&=h(s,t)-h(s-t,t)-h(s,s-t).
 \end{aligned} \tag{5}
 ```
@@ -165,7 +165,7 @@ K(t,x,y,z)=b(x,y,z,t)-b(x,t,y,z)-b(t,x,y,z).
 
 ```math
 \begin{aligned}
-f(x,y;z,w)&=-f(y,x;z,w)=f(x,y;w,z),\\
+f(x,y;z,w)&=-f(y,x;z,w)=f(x,y;w,z),\\[0pt]
 f(x,y;z,w)&+f(x,z;y,w)+f(x,w;y,z)=0 .
 \end{aligned} \tag{10}
 ```
@@ -174,7 +174,7 @@ f(x,y;z,w)&+f(x,z;y,w)+f(x,w;y,z)=0 .
 
 ```math
 \begin{aligned}
-f(x,y;z,w)&=f(x-y,y;z,w)+f(x,x-y;z,w),\\
+f(x,y;z,w)&=f(x-y,y;z,w)+f(x,x-y;z,w),\\[0pt]
 L_{xz}L_{yw}f(x,y;z,w)&=0 .
 \end{aligned} \tag{11}
 ```
@@ -187,7 +187,7 @@ L_{xz}L_{yw}f(x,y;z,w)&=0 .
 
 ## 6　统一上界的构造
 
-在单位圆环面 $`\mathbb T^4`$ 上设 $`|f|\le M`$，$`M>0`$。因每个指数至少为二，可从 $`f`$ 提出 $`x^2y^2z^2w^2`$。对余下多项式逐个变量用最大模原理，在四个单位闭圆盘的乘积上得到
+在单位圆环面 $`\mathbb T^4`$ 上设 $`|f|\le M`$，$`M\gt 0`$。因每个指数至少为二，可从 $`f`$ 提出 $`x^2y^2z^2w^2`$。对余下多项式逐个变量用最大模原理，在四个单位闭圆盘的乘积上得到
 
 ```math
 |f(x,y;z,w)|\le M\,|xyzw|^2. \tag{12}
@@ -198,8 +198,8 @@ L_{xz}L_{yw}f(x,y;z,w)&=0 .
 ```math
 \begin{aligned}
 |f(x,y;z,w)|\le{}&
- |f(u,y;z,w)|+|f(x,y;u,w)|\\
- &+|f(x,v;z,w)|+|f(x,y;z,v)|\\
+ |f(u,y;z,w)|+|f(x,y;u,w)|\\[0pt]
+ &+|f(x,v;z,w)|+|f(x,y;z,v)|\\[0pt]
  &+4M|u|^2|v|^2 .
 \end{aligned} \tag{13}
 ```
@@ -224,7 +224,7 @@ L_{xz}L_{yw}f(x,y;z,w)&=0 .
 
 ```math
 |g(\tau(m+s))|\le M q^{v_m}
-\quad(0\le m<60,\ 0\le s\le1),\qquad 0\le v_m\le4096 .
+\quad(0\le m\lt 60,\ 0\le s\le1),\qquad 0\le v_m\le4096 .
 ```
 
 令 $`\delta(j)`$ 是 $`j`$ 模 $`60`$ 在 $`[-30,30)`$ 中的代表元。取 $`a,b\in[0,1]`$，使 $`|\delta(j)|\le20`$ 且 $`|a-\delta(j)-b|\le20`$。令
@@ -234,7 +234,7 @@ u=\tau(a)-\tau(\delta(j)+b),\quad
 r=|u|^2,\quad \phi=a+\delta(j)+b+60 .
 ```
 
-则 $`r=2-2\cos(\pi(a-\delta(j)-b)/60)\le1`$，且 $`u^2=r\tau(\phi)`$。设 $`r < 1`$，$`z=u^2`$。记 $`I_m=[2\pi m/60,2\pi(m+1)/60]`$，令
+则 $`r=2-2\cos(\pi(a-\delta(j)-b)/60)\le1`$，且 $`u^2=r\tau(\phi)`$。设 $`r \lt 1`$，$`z=u^2`$。记 $`I_m=[2\pi m/60,2\pi(m+1)/60]`$，令
 
 ```math
 K_z(\theta)=\frac{1-r^2}{1+r^2-2r\cos(\theta-\pi\phi/60)},
@@ -247,7 +247,7 @@ K_z(\theta)=\frac{1-r^2}{1+r^2-2r\cos(\theta-\pi\phi/60)},
 |g(u)|\le r M q^{\sum_m\mu_m v_m}. \tag{15}
 ```
 
-**零点处理**　若 $`p(z)=0`$ 则直接成立。否则依次剥离闭圆盘内的根。对 $`|\alpha| < 1`$，以 $`1-\bar\alpha z`$ 替代 $`z-\alpha`$，边界模相等，内部模只增不减，因为两者模平方之差为 $`(1-|z|^2)(1-|\alpha|^2)`$。无零点余因子的对数模是调和函数。圆周上的根使用边界对数积分公式。有限个零点不改变积分。Lean 见 `log_poly_bound` 与 `short_hit`。
+**零点处理**　若 $`p(z)=0`$ 则直接成立。否则依次剥离闭圆盘内的根。对 $`|\alpha| \lt 1`$，以 $`1-\bar\alpha z`$ 替代 $`z-\alpha`$，边界模相等，内部模只增不减，因为两者模平方之差为 $`(1-|z|^2)(1-|\alpha|^2)`$。无零点余因子的对数模是调和函数。圆周上的根使用边界对数积分公式。有限个零点不改变积分。Lean 见 `log_poly_bound` 与 `short_hit`。
 
 ## 8　把弧积分变成整数不等式
 
@@ -259,11 +259,11 @@ r\le q^{d_j},\qquad
 S K_z(\theta)\le 60u_{jm}\quad(\theta\in I_m). \tag{16}
 ```
 
-最后一个不等式只在 $`|\delta(j)|\ge18`$ 且弧远离核峰时使用。具体地，设 $`D_{jm}`$ 是 $`2m`$ 与 $`\delta(j)+60`$ 在周长 $`120`$ 的圆上的距离，远离指 $`D_{jm}>2`$。令
+最后一个不等式只在 $`|\delta(j)|\ge18`$ 且弧远离核峰时使用。具体地，设 $`D_{jm}`$ 是 $`2m`$ 与 $`\delta(j)+60`$ 在周长 $`120`$ 的圆上的距离，远离指 $`D_{jm}\gt 2`$。令
 
 ```math
 c=\begin{cases}
-\min_{D_{jm}\le2} v_m,&|\delta(j)|\in\{18,19,20\},\\
+\min_{D_{jm}\le2} v_m,&|\delta(j)|\in\{18,19,20\},\\[0pt]
 0,&\text{其余情形}.
 \end{cases}
 ```
@@ -273,12 +273,12 @@ c=\begin{cases}
 ```math
 \begin{aligned}
 G&=Sc+\sum_m\ell_{jm}(v_m-c)_+,\qquad
-J=\sum_m u_{jm}(c-v_m)_+,\\
+J=\sum_m u_{jm}(c-v_m)_+,\\[0pt]
 H_{\rm hit}(j,v)&=d_j+\left\lfloor (G-J)_+/S\right\rfloor .
 \end{aligned}
 ```
 
-由 (16) 在各弧上积分，$`\sum_m\mu_m v_m\ge (G-J)_+/S`$。因为 $`q < 1`$，式 (15) 给出
+由 (16) 在各弧上积分，$`\sum_m\mu_m v_m\ge (G-J)_+/S`$。因为 $`q \lt 1`$，式 (15) 给出
 
 ```math
 |g(u)|\le M q^{H_{\rm hit}(j,v)}. \tag{17}
@@ -310,7 +310,7 @@ $`C^\pm`$ 来自整数候选值加减 $`10`$，再截到 $`[0,2T]`$。把角度�
 
 ```math
 \begin{aligned}
-4T-2C^+((k-1)_+)&\le x\le \min(T,4T-2C^-(k+1)),\\
+4T-2C^+((k-1)_+)&\le x\le \min(T,4T-2C^-(k+1)),\\[0pt]
 C^-(\min(60,D+2))&\le C\le C^+((D-2)_+).
 \end{aligned}
 ```
@@ -323,7 +323,7 @@ Q_p(x,C)=p(T+x)^2+Sx^2-2pxC-ST^2
 
 的符号。求下界需证 $`Q_p\le0`$，取 $`C`$ 的下端点，检查凸二次式在 $`x`$ 区间两端的值。求上界需证 $`Q_p\ge0`$，取 $`C`$ 的上端点，用端点导数判断最小值位置，或用配方法证明全局非负。
 
-此外，令 $`x_{\max}`$ 为上述半径区间的整数上端点。整数不等式 $`x_{\max}128^{d_j}\le T127^{d_j}`$ 验证了 (16) 的第一项。由 $`r < 1`$，核的分母至少为 $`(1-r)^2>0`$，故清除分母不改变不等号的方向。
+此外，令 $`x_{\max}`$ 为上述半径区间的整数上端点。整数不等式 $`x_{\max}128^{d_j}\le T127^{d_j}`$ 验证了 (16) 的第一项。由 $`r \lt 1`$，核的分母至少为 $`(1-r)^2\gt 0`$，故清除分母不改变不等号的方向。
 
 这些步骤由 `FourKernel`、`FourBounds`、`FourPole` 完成。故 (16) 对每一整段闭弧有效，检验并不依赖选取弧上的样本点。
 
@@ -364,7 +364,7 @@ y=\tau(\gamma+20),\quad z=\tau(\eta+40).
 
 则这四点的六条无向边上都有 $`|f|\le3M/5`$，每个代表元还可以独立变号。
 
-**接近性**　$`|\tau(s)-\tau(t)|\le(\pi/60)|s-t|`$，且 $`(2\pi/60)^2 < 1/90`$。因此 $`p,p'`$ 接近。对 $`\alpha,\gamma,\eta`$ 取中位数 $`m`$，它到三数的距离之和至多 $`2`$。由
+**接近性**　$`|\tau(s)-\tau(t)|\le(\pi/60)|s-t|`$，且 $`(2\pi/60)^2 \lt 1/90`$。因此 $`p,p'`$ 接近。对 $`\alpha,\gamma,\eta`$ 取中位数 $`m`$，它到三数的距离之和至多 $`2`$。由
 
 ```math
 \tau(m+20)-\tau(m)-\tau(m+40)=0
@@ -372,14 +372,14 @@ y=\tau(\gamma+20),\quad z=\tau(\eta+40).
 
 得到 $`y-p`$ 与 $`z`$ 接近。将 $`\alpha`$ 换成 $`\beta`$ 同样成立。
 
-**盘内条件**　若 $`\eta\le\gamma`$，则 $`|y-z|\le1`$，直接使用上节第 3 个基本界。以下设 $`\gamma < \eta`$。
+**盘内条件**　若 $`\eta\le\gamma`$，则 $`|y-z|\le1`$，直接使用上节第 3 个基本界。以下设 $`\gamma \lt \eta`$。
 
-- 当 $`\gamma\le\alpha`$ 时，$`|y-p|\le1`$。若 $`\gamma\le\beta`$，还有 $`|y-p'|\le1`$。否则 $`\beta < \gamma\le\alpha`$，此时 $`|p'+z|\le1`$，且 $`|y-p+p'|\le1`$。
-- 当 $`\alpha < \gamma`$ 时，将 $`(y,z)`$ 换成 $`(-z,-y)`$。有 $`|-z-p|\le1`$。若 $`\beta\le\eta`$，则 $`|-z-p'|\le1`$。否则 $`\beta>\eta`$，这时 $`|p'-y|\le1`$，且 $`|-z-p+p'|\le1`$。
+- 当 $`\gamma\le\alpha`$ 时，$`|y-p|\le1`$。若 $`\gamma\le\beta`$，还有 $`|y-p'|\le1`$。否则 $`\beta \lt \gamma\le\alpha`$，此时 $`|p'+z|\le1`$，且 $`|y-p+p'|\le1`$。
+- 当 $`\alpha \lt \gamma`$ 时，将 $`(y,z)`$ 换成 $`(-z,-y)`$。有 $`|-z-p|\le1`$。若 $`\beta\le\eta`$，则 $`|-z-p'|\le1`$。否则 $`\beta\gt \eta`$，这时 $`|p'-y|\le1`$，且 $`|-z-p+p'|\le1`$。
 
 上面两个三项模的界都用到同一事实。三个单位向量按角度依次排列，相邻角差 $`a,b`$ 均在 $`[0,\pi/2]`$ 时，两端之和减去中间向量的模至多 $`1`$。将模平方展开后，这等价于 $`(1-\cos a)(1-\cos b)\le\sin a\sin b`$，由 $`1-\cos a\le\sin a`$ 即得。
 
-因此有一条从 $`p`$ 到 $`y,z`$ 的边可用 (18) 或更好的界。用 (10) 和 $`F(p,p';y,z)\le2`$，两条边均至多 $`26`$。交换 $`p,p'`$ 同理。剩下的边至多 $`52`$，而 $`52/90 < 3/5`$。见 `Cluster.bound` 与 `turn_cluster`。
+因此有一条从 $`p`$ 到 $`y,z`$ 的边可用 (18) 或更好的界。用 (10) 和 $`F(p,p';y,z)\le2`$，两条边均至多 $`26`$。交换 $`p,p'`$ 同理。剩下的边至多 $`52`$，而 $`52/90 \lt 3/5`$。见 `Cluster.bound` 与 `turn_cluster`。
 
 ## 12　有限证书的检验规则
 
@@ -398,11 +398,11 @@ L_a=\left\lfloor U\,127^a/128^a\right\rfloor,\qquad T_a=L_a+1 .
 - **规则 6、7**　若原边与某第三点占据 $`0,20,40`$ 三个区间，三个实际圆周间隔之和为 $`60`$。至少一对可取角差不超过 $`20`$。对三个可能逐一核验。若短弦属于另一条边，则由 (10) 再加上通向第四点的那条边的上界。
 - **规则 8、9、10**　用 (10) 的交换对称性引用另一种排列。目标必须使用规则 0 至 7，且其高度不小于当前高度。引用不能形成环。
 
-**逐项核验示例**　以规则 3 为例，第一条边两端的区间是 $`0,j`$。令 $`v_m=h(0,m,k,l)`$、$`v'_m=h(j,j+m,k,l)`$。两项对应的高度分别为 $`a=H_{\rm hit}(j,v)`$ 与 $`b=H_{\rm hit}(-j\bmod60,v')`$。只要 $`\min(j,60-j) < 20`$ 且 $`T_a+T_b\le L_{H+1}`$，所需不等式便成立。
+**逐项核验示例**　以规则 3 为例，第一条边两端的区间是 $`0,j`$。令 $`v_m=h(0,m,k,l)`$、$`v'_m=h(j,j+m,k,l)`$。两项对应的高度分别为 $`a=H_{\rm hit}(j,v)`$ 与 $`b=H_{\rm hit}(-j\bmod60,v')`$。只要 $`\min(j,60-j) \lt 20`$ 且 $`T_a+T_b\le L_{H+1}`$，所需不等式便成立。
 
 ## 13　收缩与消失
 
-**引理 5**　对 `FourData.lean` 给出的整数表，若 $`f`$ 来自第 5 节的 $`b`$，则对每个 $`M>0`$ 有
+**引理 5**　对 `FourData.lean` 给出的整数表，若 $`f`$ 来自第 5 节的 $`b`$，则对每个 $`M\gt 0`$ 有
 
 ```math
 \mathcal E(M)\quad\Longrightarrow\quad \mathcal E(Mq). \tag{19}
@@ -410,7 +410,7 @@ L_a=\left\lfloor U\,127^a/128^a\right\rfloor,\qquad T_a=L_a+1 .
 
 **证明**　`FourCheck` 把上一节的规则写成布尔谓词 `check`。表中每个整数用低 12 位记录高度，其余 4 位记录规则号。高度最多 $`4095`$。在每个三元组上，`FourRules` 把一条直接规则的通过转为实数不等式。`FourVanish` 处理交换引用并恢复一般的共同起点。
 
-对 $`0\le j,k,l < 60`$ 的全部 $`216\,000`$ 组三元组，`Finite.all_checked` 给出 `check` 全部为真的证明。证明按第一下标分为 60 个模块，每个模块再按第二下标给出 60 条证明，每条用 `decide +kernel` 检查最后一个下标的 60 种取值。由第 12 节的判据，各组上界都能多取得一个 $`q`$ 因子，正是 (19)。
+对 $`0\le j,k,l \lt 60`$ 的全部 $`216\,000`$ 组三元组，`Finite.all_checked` 给出 `check` 全部为真的证明。证明按第一下标分为 60 个模块，每个模块再按第二下标给出 60 条证明，每条用 `decide +kernel` 检查最后一个下标的 60 种取值。由第 12 节的判据，各组上界都能多取得一个 $`q`$ 因子，正是 (19)。
 
 **迭代**　令 $`S_b`$ 为 $`b`$ 的系数绝对值之和。取
 
@@ -459,7 +459,7 @@ sF=Fs,\qquad tsD'=Hts,\qquad HF=FH . \tag{20}
 ```math
 \begin{aligned}
 \mathsf Z\mathsf Yp
- & = T(I+D')p+Fts(I+D')p+TFtp+FtsFtp\\
+ & = T(I+D')p+Fts(I+D')p+TFtp+FtsFtp\\[0pt]
  & = -Ftp-FHtp+Ftp+HFtp+(D'+Ft)Fb=0 .
 \end{aligned}
 ```
@@ -482,5 +482,7 @@ sF=Fs,\qquad tsD'=Hts,\qquad HF=FH . \tag{20}
 
 **文献定位**
 
+- K. Tasaka，[On linear relations among totally odd multiple zeta values related to period polynomials](https://arxiv.org/pdf/1402.3391v7#page=16)，§3.3、定理 3.6。请与下列勘误合读。
+- J. Li，[The depth structure of motivic multiple zeta values](https://arxiv.org/pdf/1710.06135v4#page=15)，猜想 5.3、命题 5.4。本文处理前者的深度四情形。
 - C. Dietze, C. Manai, C. Nöbel, F. Wagner，[Totally odd depth-graded multiple zeta values and period polynomials](https://arxiv.org/pdf/1708.07210#page=4)，第 2 节、定理 3.2、猜想 3.3、引理 4.9。本文沿用该文的行向量约定。
 - K. Tasaka，[2019 年勘误](https://www.jstage.jst.go.jp/article/kyushujm/73/1/73_219/_pdf)，Kyushu J. Math. 73, 219。修订的定理 3.6 保留良定义性。本文在深度四中另证良定义性及单射性。

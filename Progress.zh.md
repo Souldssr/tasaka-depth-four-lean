@@ -30,7 +30,7 @@
 [FourHighestInner.lean](Research/FourHighestInner.lean) 中的 `highest_estimate` 和 `highest_positive` 分别给出
 
 ```math
- 24\langle EA,EB\rangle \ge \langle A,A\rangle,\qquad H\ne0\Longrightarrow\langle EA,EB\rangle>0 .
+ 24\langle EA,EB\rangle \ge \langle A,A\rangle,\qquad H\ne0\Longrightarrow\langle EA,EB\rangle\gt 0 .
 ```
 
 这涵盖此前试算中的 $`H=xy(x+y)R(x^2+xy+y^2,x^2y^2(x+y)^2)`$，只要 $`H`$ 齐次。$`B`$ 还是 $`A`$ 在三次循环下的和。
@@ -52,8 +52,8 @@
  F_k(i,j)=q(i,j,k,D)-q(j,i,k,D).
 ```
 
-设 $`m`$ 最大且 $`U_m\ne0`$，$`s=n-D-m`$，$`c_i=\binom{2i+2}{2}`$（$`i>0`$），
-$`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
+设 $`m`$ 最大且 $`U_m\ne0`$，$`s=n-D-m`$，$`c_i=\binom{2i+2}{2}`$（$`i\gt 0`$），
+$`L_f(i,j)=\sum_{a \lt i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 
 - [FourFaceCut.lean](Research/FourFaceCut.lean) 用逐层下降证明 $`W_i(j,k)`$ 的支撑在 $`i\le m,j\le m+1,k\le m+2`$ 内。[FourTopSystem.lean](Research/FourTopSystem.lean) 给出 $`w=W_m,f=F_{m+1}`$ 的方程。两者分别在和为 $`s,s-1`$ 的对角线上，$`w`$ 在二元右核中，$`f`$ 反对称，且
 
@@ -67,7 +67,7 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 
 ```math
   D=A+1,\quad 3n+2\le 7D,\quad n=D+m+\ell+2,\quad
-  3\ell\le m<A,\quad m+\ell+2\ge18 .
+  3\ell\le m\lt A,\quad m+\ell+2\ge18 .
 ```
 
   $`U_0(\ell+1,m+1)\ne0`$，$`W_0(\ell,m+2)\ne0`$，且这两个非零项都是各自对角线上的首项。特别地，第一张活跃切片的编号已确定为零。本节 $`\ell=s-2`$，与旧引理 `LastLayer.sharp` 中的最小活跃编号含义不同。
@@ -78,7 +78,7 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 
 ```math
  q(0,\ell,n-D-\ell,D),\qquad
- 0\le\ell<\lfloor(n+3)/7\rfloor,\quad
+ 0\le\ell\lt \lfloor(n+3)/7\rfloor,\quad
  \lceil(3n+2)/7\rceil\le D\le n+1-\lfloor3n/7\rfloor .
 ```
 
@@ -112,20 +112,20 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 定义 $`F(i,j,k)=q(i,j,k,D)`$，$`P(i,j,k)=F(i,j,k)-F(j,i,k)`$，$`G(i,j,k)=F(k,j,i)-F(k,i,j)`$。
 [FourLastTriangular.lean](Research/FourLastTriangular.lean) 和 [FourSortedLast.lean](Research/FourSortedLast.lean) 给出如下两式。
 
-- 若 $`B < D`$，则 $`H=P+G`$ 满足 $`L_{H(\cdot,\cdot,y)}(a,x)=L_{H(\cdot,\cdot,x)}(a,y)`$。
-- 若 $`C < D`$，则 $`L_{P(\cdot,\cdot,y)}(a,x)=L_{G(\cdot,\cdot,x)}(a,y)`$。
+- 若 $`B \lt D`$，则 $`H=P+G`$ 满足 $`L_{H(\cdot,\cdot,y)}(a,x)=L_{H(\cdot,\cdot,x)}(a,y)`$。
+- 若 $`C \lt D`$，则 $`L_{P(\cdot,\cdot,y)}(a,x)=L_{G(\cdot,\cdot,x)}(a,y)`$。
 
-[FourTriangularDescent.lean](Research/FourTriangularDescent.lean) 给出通用下降引理。对有后一种关系的两个反对称张量，若在 $`i < j\le k+1`$ 上二者都为零，则都恒为零。取它们前两位中出现的最大值 $`m`$，令 $`x=m-1`$，等式右边全为零，左边只剩 $`i=a-1`$ 的一项。
+[FourTriangularDescent.lean](Research/FourTriangularDescent.lean) 给出通用下降引理。对有后一种关系的两个反对称张量，若在 $`i \lt j\le k+1`$ 上二者都为零，则都恒为零。取它们前两位中出现的最大值 $`m`$，令 $`x=m-1`$，等式右边全为零，左边只剩 $`i=a-1`$ 的一项。
 
-[FourStrictRead.lean](Research/FourStrictRead.lean) 取每个 $`i\le j\le k < d`$、$`i+j+k+d=n`$ 的三个读数。它们为 $`q(i,j,k,d)`$ 以及在末位 $`d-1`$ 时 $`P,G`$ 在 $`(i,j+1,k)`$ 的值。[FourStrictPrice.lean](Research/FourStrictPrice.lean) 证明 $`n\ge48`$ 时总数至多为 $`K=\mathrm{countOOS}(n)`$。[FourStrictRank.lean](Research/FourStrictRank.lean) 把同构等价地化成测试在右核中留下的维数至多为 $`K`$ 减去测试的实际秩。若有反例，必有一个非零测试核向量满足以下条件之一。
+[FourStrictRead.lean](Research/FourStrictRead.lean) 取每个 $`i\le j\le k \lt d`$、$`i+j+k+d=n`$ 的三个读数。它们为 $`q(i,j,k,d)`$ 以及在末位 $`d-1`$ 时 $`P,G`$ 在 $`(i,j+1,k)`$ 的值。[FourStrictPrice.lean](Research/FourStrictPrice.lean) 证明 $`n\ge48`$ 时总数至多为 $`K=\mathrm{countOOS}(n)`$。[FourStrictRank.lean](Research/FourStrictRank.lean) 把同构等价地化成测试在右核中留下的维数至多为 $`K`$ 减去测试的实际秩。若有反例，必有一个非零测试核向量满足以下条件之一。
 
-1. $`A>D`$。
+1. $`A\gt D`$。
 2. $`A\le D,\ C=D,\ B\ge D`$。
-3. $`A\le D,\ C=D,\ B < D`$，且 $`P+G`$ 恒为零。
+3. $`A\le D,\ C=D,\ B \lt D`$，且 $`P+G`$ 恒为零。
 
 ## 相差至少四的末位已经可以排除
 
-这一节使用同一组读数处理严格末位和并列末位。令 $`H=P+G`$。若 $`B < D`$ 或 $`C < D`$，它满足上一节的三角方程，并且有 Jacobi 恒等式。记 $`m+1`$ 为 $`H`$ 非零项前两个指标的最大值。
+这一节使用同一组读数处理严格末位和并列末位。令 $`H=P+G`$。若 $`B \lt D`$ 或 $`C \lt D`$，它满足上一节的三角方程，并且有 Jacobi 恒等式。记 $`m+1`$ 为 $`H`$ 非零项前两个指标的最大值。
 
 - [FourTriJac.lean](Research/FourTriJac.lean) 证明 $`H(i,j,m+1)=0`$，$`H(i,m+1,j)=H(j,m+1,i)`$。上一片 $`f(i,j)=H(i,j,m)`$ 非零，并满足
 
@@ -134,25 +134,25 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 ```
 
   因而 $`L_f(i+1,j)/c_{i+1}`$ 对称。按 $`(2i+2)!(2j+2)!`$ 归一化后的多项式满足偶周期方程。
-- [FourTriQuarter.lean](Research/FourTriQuarter.lean) 证明任一具有这种对称矩的非零反对称切片，在 $`3i < j`$ 的区域必有非零项。若第一项在 $`i=\ell`$，对称性会给出另一端的 $`\ell`$ 个消失矩。若 $`4\ell\ge i+j`$，Pascal 子式就迫使整片为零。
-- [FourBeforePeriod.lean](Research/FourBeforePeriod.lean) 证明了另一个周期方程。只需 $`B+1 < D`$，对每个 $`t`$ 令
+- [FourTriQuarter.lean](Research/FourTriQuarter.lean) 证明任一具有这种对称矩的非零反对称切片，在 $`3i \lt j`$ 的区域必有非零项。若第一项在 $`i=\ell`$，对称性会给出另一端的 $`\ell`$ 个消失矩。若 $`4\ell\ge i+j`$，Pascal 子式就迫使整片为零。
+- [FourBeforePeriod.lean](Research/FourBeforePeriod.lean) 证明了另一个周期方程。只需 $`B+1 \lt D`$，对每个 $`t`$ 令
 
 ```math
   f_t(i,j)=q(i,j,D-1,t)-q(j,i,D-1,t).
 ```
 
-  就有 $`L_{f_t}(a+1,x)=-c_{a+1}q(x,a,D,t)`$，右侧去掉系数后对 $`x,a`$ 对称。这使得 $`C=D`$ 时，至少一张 $`f_t`$ 在 $`3i < j`$ 处非零。
+  就有 $`L_{f_t}(a+1,x)=-c_{a+1}q(x,a,D,t)`$，右侧去掉系数后对 $`x,a`$ 对称。这使得 $`C=D`$ 时，至少一张 $`f_t`$ 在 $`3i \lt j`$ 处非零。
 
 [FourGapRead.lean](Research/FourGapRead.lean) 取以下读数，四元组的总和均为 $`n`$。
 
 1. $`i\le j\le k,\ k+4\le d`$ 时的 $`q(i,j,k,d)`$。
-2. $`i < j\le k+1,\ k+4\le d`$ 时的 $`P_d(i,j,k)`$，下标 $`d`$ 表示固定第四位。
-3. $`3i < j,\ j+2\le k,\ 1\le d\le k+1`$ 时的 $`P_d(i,j,k)`$。
-4. $`3i < j\le k+1,\ k+2\le d`$ 时的 $`H_d(i,j,k)`$。
+2. $`i \lt j\le k+1,\ k+4\le d`$ 时的 $`P_d(i,j,k)`$，下标 $`d`$ 表示固定第四位。
+3. $`3i \lt j,\ j+2\le k,\ 1\le d\le k+1`$ 时的 $`P_d(i,j,k)`$。
+4. $`3i \lt j\le k+1,\ k+2\le d`$ 时的 $`H_d(i,j,k)`$。
 
 第三组和第四组复用同一组编号，另给 $`k=j-1,j,j+1`$ 的边界留出位置。[FourGapCost.lean](Research/FourGapCost.lean) 给出 $`n\ge48`$ 时的总数上界 $`K`$。[FourGapClose.lean](Research/FourGapClose.lean) 证明读数全零时 $`D\le A+3`$。具体地，若 $`A+4\le D`$，则 $`B+3\le D`$，第三组排除 $`C=D`$，第四组迫使 $`H=0`$，第二组再由下降引理迫使 $`P=G=0`$，第一组与末面非零矛盾。
 
-在上述测试的核中，第一位满足 $`3(a+3)>n`$ 的全部读数已足够重建向量，见 [FourGapRank.lean](Research/FourGapRank.lean)。`TasakaSpec.linear_iff_gap` 把全权重命题化为
+在上述测试的核中，第一位满足 $`3(a+3)\gt n`$ 的全部读数已足够重建向量，见 [FourGapRank.lean](Research/FourGapRank.lean)。`TasakaSpec.linear_iff_gap` 把全权重命题化为
 
 ```math
   \text{对每个 } n\ge48,\qquad
@@ -165,25 +165,25 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 
 这一节换用一次新的线性测试 **record**，不预设上节的四组读数全零。
 
-1. [FourRim.lean](Research/FourRim.lean) 在任意右核向量上证明，若 $`D\le k+2`$，则 $`q(x,y,k,D)=q(x,y,D,k)`$。这是因为总和 $`k+D`$ 的末对角线上至多有一对不等指标可能不对称，末位输入为零的方程就可以强制相等。特别地，若 $`C < D`$，末面 $`F`$ 在 $`k\ge D-2`$ 全为零。
+1. [FourRim.lean](Research/FourRim.lean) 在任意右核向量上证明，若 $`D\le k+2`$，则 $`q(x,y,k,D)=q(x,y,D,k)`$。这是因为总和 $`k+D`$ 的末对角线上至多有一对不等指标可能不对称，末位输入为零的方程就可以强制相等。特别地，若 $`C \lt D`$，末面 $`F`$ 在 $`k\ge D-2`$ 全为零。
 2. 对 $`r\ge1`$，给定一张满足反对称和对称矩条件的切片，先读端点 $`f(r,0)`$，再将内部系数按原阶乘归一化后投影到二元周期空间。[FourPeriodCore.lean](Research/FourPeriodCore.lean) 通过在周期方程中取 $`y=-1`$ 并比较 $`x^{2j+2}`$ 的系数，证明端点为零时内部已经在该空间。[FourPeriodPacket.lean](Research/FourPeriodPacket.lean) 因而只需 $`1+\mathrm{periodDim}(r-2)`$ 个维数。这里使用自然数截断减法。
-3. [FourPeriodRecord.lean](Research/FourPeriodRecord.lean) 对所有 $`r+k+d=n,\ r,d\ge1,\ 3r < 4(k+1)`$ 的 $`H_d(i,j,k)`$ 读取上述分量，$`i+j=r`$。同时读取 $`k+3\le d`$ 区域的有序 $`q(i,j,k,d)`$ 和 $`i < j\le k+1`$ 时的 $`P_d(i,j,k)`$。[FourPacketCost.lean](Research/FourPacketCost.lean) 用 $`\lfloor 7r/4\rfloor+d-1`$ 分组，每两组一起估计取整误差，证明从 $`n=48`$ 起读数总维数至多为 $`K`$。
-4. [FourRecordTie.lean](Research/FourRecordTie.lean) 证明在该测试的核中，若 $`B < D`$ 或 $`C < D`$，则 $`H_D=0`$。由此排除 $`C < D`$，无需假设 $`A\le D`$。当 $`A+3\le D`$ 时，$`B+2\le D`$，且 $`H_t(i,j,D-1)=P_t(i,j,D-1)`$。此时读数也消去了前述周期切片，与 $`C=D`$ 矛盾。
-5. [FourRecordPeak.lean](Research/FourRecordPeak.lean) 进一步证明当 $`B < D`$ 时，令 $`m+1`$ 为非零 $`P_D`$ 的前两个指标的最大值，则
+3. [FourPeriodRecord.lean](Research/FourPeriodRecord.lean) 对所有 $`r+k+d=n,\ r,d\ge1,\ 3r \lt 4(k+1)`$ 的 $`H_d(i,j,k)`$ 读取上述分量，$`i+j=r`$。同时读取 $`k+3\le d`$ 区域的有序 $`q(i,j,k,d)`$ 和 $`i \lt j\le k+1`$ 时的 $`P_d(i,j,k)`$。[FourPacketCost.lean](Research/FourPacketCost.lean) 用 $`\lfloor 7r/4\rfloor+d-1`$ 分组，每两组一起估计取整误差，证明从 $`n=48`$ 起读数总维数至多为 $`K`$。
+4. [FourRecordTie.lean](Research/FourRecordTie.lean) 证明在该测试的核中，若 $`B \lt D`$ 或 $`C \lt D`$，则 $`H_D=0`$。由此排除 $`C \lt D`$，无需假设 $`A\le D`$。当 $`A+3\le D`$ 时，$`B+2\le D`$，且 $`H_t(i,j,D-1)=P_t(i,j,D-1)`$。此时读数也消去了前述周期切片，与 $`C=D`$ 矛盾。
+5. [FourRecordPeak.lean](Research/FourRecordPeak.lean) 进一步证明当 $`B \lt D`$ 时，令 $`m+1`$ 为非零 $`P_D`$ 的前两个指标的最大值，则
 
 ```math
    q(m,k,D,i+1)=\binom{2i+4}{2}P_D(i,m+1,k).
 ```
 
-   至少一处两边都不为零，且 $`k < m,\ i\le m\le\min(A,B)`$。第三位为 $`D`$ 的面上，前两位都不超过 $`m`$。
+   至少一处两边都不为零，且 $`k \lt m,\ i\le m\le\min(A,B)`$。第三位为 $`D`$ 的面上，前两位都不超过 $`m`$。
 
 [FourRecordRank.lean](Research/FourRecordRank.lean) 给出新的反例必要条件。若满射性失败，可取一个满足
 
 ```math
-   C=D,\quad B\le A+1,\quad D\le A+2,\quad n<3(A+2),\quad \mathrm{record}(q)=0
+   C=D,\quad B\le A+1,\quad D\le A+2,\quad n\lt 3(A+2),\quad \mathrm{record}(q)=0
 ```
 
-的非零右核向量。在 $`A < D`$ 的情形，只剩下 $`D=A+1`$ 和 $`(A,B,C,D)=(A,A+1,A+2,A+2)`$。
+的非零右核向量。在 $`A \lt D`$ 的情形，只剩下 $`D=A+1`$ 和 $`(A,B,C,D)=(A,A+1,A+2,A+2)`$。
 
 ## 两种括号同时消失的判据
 
@@ -207,13 +207,13 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 
 则交换这一对不改变系数。证明对 $`S`$ 下降。令 $`r=2D-S`$，当 $`r\ge3`$ 时至多有 $`\lfloor(r-1)/2\rfloor+1`$ 个不对称项，所需的初始矩中其余两对的和都大于 $`S`$，且余下的指标仍满足第二条不等式。
 
-令 $`3d>n,\ s=n-d,\ l=\max(0,n+2-2d)`$。对 $`i+j+k=s`$，用以下三个读数族。
+令 $`3d\gt n,\ s=n-d,\ l=\max(0,n+2-2d)`$。对 $`i+j+k=s`$，用以下三个读数族。
 
-1. $`i < j,\ j\ge l`$，且 $`i\ge l`$ 或 $`i+2j+2\le2d`$ 时的 $`P_d(i,j,k)`$。
+1. $`i \lt j,\ j\ge l`$，且 $`i\ge l`$ 或 $`i+2j+2\le2d`$ 时的 $`P_d(i,j,k)`$。
 2. $`i\le j\le k,\ j\ge l`$ 时的 $`q(i,j,k,d)`$。
-3. 令 $`r=i+j`$，只对 $`\max(0,s-d) < r\le\lfloor(4s+3)/7\rfloor`$ 取 $`H_d`$ 的端点与周期分量。
+3. 令 $`r=i+j`$，只对 $`\max(0,s-d) \lt r\le\lfloor(4s+3)/7\rfloor`$ 取 $`H_d`$ 的端点与周期分量。
 
-[FourOutside.lean](Research/FourOutside.lean) 与 [FourIsolated.lean](Research/FourIsolated.lean) 给出恢复过程。假设 $`A,B\le D`$ 且 $`B < D`$ 或 $`C < D`$。取 $`d=D`$，$`V(i,j,a)=q(i,j,D,a)`$ 对 $`i,j`$ 对称。由中间两位的最高对角线交换律，$`V(i,D-1,a)=0`$。将核方程作用在这一行得到
+[FourOutside.lean](Research/FourOutside.lean) 与 [FourIsolated.lean](Research/FourIsolated.lean) 给出恢复过程。假设 $`A,B\le D`$ 且 $`B \lt D`$ 或 $`C \lt D`$。取 $`d=D`$，$`V(i,j,a)=q(i,j,D,a)`$ 对 $`i,j`$ 对称。由中间两位的最高对角线交换律，$`V(i,D-1,a)=0`$。将核方程作用在这一行得到
 
 ```math
   q(i,j,D,D)=q(i,D,j,D)=0 .
@@ -228,31 +228,31 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 按 $`y`$ 递增。若 $`S=n-D-y\ge D`$，取 $`0\le x\le \min(y,S-D)`$，此时 $`a=S-x\ge D`$，左侧为零，右侧第二项由归纳消去，或在 $`x=y`$ 时与第一项相等。得到了第一项的所有初始矩。由第一组读数和交换律，可能不对称的项只在
 
 ```math
- S-D+1\le i\le S-D+1+\min(y,S-D),\qquad i<j
+ S-D+1\le i\le S-D+1+\min(y,S-D),\qquad i\lt j
 ```
 
-内，故由 Pascal 子式得 $`P_y=0`$。若 $`S < D`$，直接由这些读数和交换律得零。于是 $`V=0`$，末面完全对称，第二组读数与交换律使它为零，矛盾。
+内，故由 Pascal 子式得 $`P_y=0`$。若 $`S \lt D`$，直接由这些读数和交换律得零。于是 $`V=0`$，末面完全对称，第二组读数与交换律使它为零，矛盾。
 
 [FourRimIndex.lean](Research/FourRimIndex.lean)、[FourFaceProbe.lean](Research/FourFaceProbe.lean) 和 [FourRimRead.lean](Research/FourRimRead.lean) 实现了共同线性映射。三个读数族的目标维数逐面为
 
 ```math
 \begin{aligned}
-&Q(s+1-2l)+m^2-Q(2m-l),\qquad m=(d-l)_+,\\
-&\min(\mathrm{countOS}(s+3), Q(s+2-2l)),\\
+&Q(s+1-2l)+m^2-Q(2m-l),\qquad m=(d-l)_+,\\[0pt]
+&\min(\mathrm{countOS}(s+3), Q(s+2-2l)),\\[0pt]
 &R(x)-R(\min(x,(s-d)_+)),\qquad x=\lfloor (4s+3)/7\rfloor ,
 \end{aligned}
 ```
 
-其中 $`Q(t)=\lfloor (t_+)^2/4\rfloor`$，$`R(t)=t+\mathrm{countOS}((t-2)_+)`$。[FourFrontPrice.lean](Research/FourFrontPrice.lean)、[FourSortPrice.lean](Research/FourSortPrice.lean) 用两个等差数列的平方和给出 $`n\ge90`$ 的多项式上界。[FourRimCost.lean](Research/FourRimCost.lean) 对 $`48\le n < 90`$ 在 Lean 内核中计算上式。首个 $`n=48`$ 的目标维数为 3150，$`K=3164`$。
+其中 $`Q(t)=\lfloor (t_+)^2/4\rfloor`$，$`R(t)=t+\mathrm{countOS}((t-2)_+)`$。[FourFrontPrice.lean](Research/FourFrontPrice.lean)、[FourSortPrice.lean](Research/FourSortPrice.lean) 用两个等差数列的平方和给出 $`n\ge90`$ 的多项式上界。[FourRimCost.lean](Research/FourRimCost.lean) 对 $`48\le n \lt 90`$ 在 Lean 内核中计算上式。首个 $`n=48`$ 的目标维数为 3150，$`K=3164`$。
 
 [FourRimRank.lean](Research/FourRimRank.lean) 得到反例的必要条件。若 $`n\ge48`$ 且满射性失败，就存在非零核向量满足
 
 ```math
- \mathrm{rimRead}(q)=0,\quad n<3A,\quad D\le A+1,\quad
+ \mathrm{rimRead}(q)=0,\quad n\lt 3A,\quad D\le A+1,\quad
  (A\le D \text{ 且 }B\le D)\Longrightarrow B=C=D.
 ```
 
-特别地，$`A < D`$ 时仅余 **$`A+1=B=C=D`$**。在这组读数的核中，仅取首位 $`3a>n`$ 的坐标就能唯一恢复向量。
+特别地，$`A \lt D`$ 时仅余 **$`A+1=B=C=D`$**。在这组读数的核中，仅取首位 $`3a\gt n`$ 的坐标就能唯一恢复向量。
 
 ## 三处并列时必须出现的不对称
 
@@ -276,12 +276,12 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 
 [FourRimCost.lean](Research/FourRimCost.lean) 证明联合维数仍不超过 $`K`$。$`n=48`$ 时新增 13 项，总计 3163 项。此处解析上界从 $`n=96`$ 开始，以下用内核计算。[FourCornerDetect.lean](Research/FourCornerDetect.lean) 把交点消失接回原来的下降证明。
 
-[FourCornerPeaks.lean](Research/FourCornerPeaks.lean) 和 [FourCornerRank.lean](Research/FourCornerRank.lean) 说明，若同构失败，可取非零向量满足 **combinedRead** 为零、$`3A>n`$，且有两种可能。
+[FourCornerPeaks.lean](Research/FourCornerPeaks.lean) 和 [FourCornerRank.lean](Research/FourCornerRank.lean) 说明，若同构失败，可取非零向量满足 **combinedRead** 为零、$`3A\gt n`$，且有两种可能。
 
-1. $`m=\max(A,B)>D`$，存在 $`q(m,i,j,k)\ne q(i,m,j,k)`$。
-2. $`A\le D,\ B=C=D`$，存在 $`q(x,y,D,b)\ne q(y,x,D,b)`$。若 $`A < D`$ 则 $`D=A+1`$。
+1. $`m=\max(A,B)\gt D`$，存在 $`q(m,i,j,k)\ne q(i,m,j,k)`$。
+2. $`A\le D,\ B=C=D`$，存在 $`q(x,y,D,b)\ne q(y,x,D,b)`$。若 $`A \lt D`$ 则 $`D=A+1`$。
 
-第二种情形等价地要求至少有一行 $`U_x`$ 不属于二元右核。两种情形合起来，只需读 $`P_d(i,j,k)`$ 在 $`i < j,\ d>0`$ 且 $`n < 3j,\ k,d < j`$ 或 $`n < 3k,\ j,d\le k`$ 的位置，就能在联合测试核中恢复向量。
+第二种情形等价地要求至少有一行 $`U_x`$ 不属于二元右核。两种情形合起来，只需读 $`P_d(i,j,k)`$ 在 $`i \lt j,\ d\gt 0`$ 且 $`n \lt 3j,\ k,d \lt j`$ 或 $`n \lt 3k,\ j,d\le k`$ 的位置，就能在联合测试核中恢复向量。
 
 ## 第三面出现差异时的最后一行
 
@@ -295,11 +295,11 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 在 [FourSideCap.lean](Research/FourSideCap.lean) 和 [FourSideComm.lean](Research/FourSideComm.lean) 中，
 
 ```math
- W_x(a,b)=\sum_{i<a}\binom{2a+2}{2i+2}G(i,a+x-i,b),\qquad
+ W_x(a,b)=\sum_{i\lt a}\binom{2a+2}{2i+2}G(i,a+x-i,b),\qquad
  G(x,y,b)=L_{H_y}(b,x)-L_{H_x}(b,y).
 ```
 
-这里 $`H_y(i,j)=H_D(i,j,y)`$。若 $`A < D`$，有 $`U_x=0`$ 对所有 $`x+2\ge D`$ 成立，$`q(i,D,D,j)=0`$，且 $`q(i,j,D,D)=2q(i,D,j,D)=2q(j,D,i,D)`$。这些交点等式不要求 $`G=0`$。
+这里 $`H_y(i,j)=H_D(i,j,y)`$。若 $`A \lt D`$，有 $`U_x=0`$ 对所有 $`x+2\ge D`$ 成立，$`q(i,D,D,j)=0`$，且 $`q(i,j,D,D)=2q(i,D,j,D)=2q(j,D,i,D)`$。这些交点等式不要求 $`G=0`$。
 
 [FourSidePeak.lean](Research/FourSidePeak.lean) 令 $`m`$ 是使 $`W_m\ne0`$ 的最大行号。这等价于 $`m+1`$ 是 $`G`$ 前两位出现的最大指标。$`H_D`$ 前两位的最大指标只能是 $`m+1`$ 或 $`m+2`$。令 $`f(i,j)=H_{m+1}(i,j)`$，$`g(i,j)=H_j(i,m+2)`$，则 $`f`$ 反对称，$`g`$ 对称，且
 
@@ -307,13 +307,13 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
  W_m(i+1,j+1)=c_{i+1}(L_f(j+1,i)-c_{j+1}g(j,i)).
 ```
 
-[FourSidePanel.lean](Research/FourSidePanel.lean) 证明当 $`m+1 < D`$ 时 $`W_m`$ 对称当且仅当 $`f=0`$，此时 $`g`$ 非零且支撑在 $`i,j\le m`$，故 $`n\le D+3m+2`$。用到的周期读数已包含在联合测试中。
+[FourSidePanel.lean](Research/FourSidePanel.lean) 证明当 $`m+1 \lt D`$ 时 $`W_m`$ 对称当且仅当 $`f=0`$，此时 $`g`$ 非零且支撑在 $`i,j\le m`$，故 $`n\le D+3m+2`$。用到的周期读数已包含在联合测试中。
 
-[FourSideBounds.lean](Research/FourSideBounds.lean) 中的 **CornerLimits.side_bounds** 给出 $`A < D`$ 情形的联合必要条件
+[FourSideBounds.lean](Research/FourSideBounds.lean) 中的 **CornerLimits.side_bounds** 给出 $`A \lt D`$ 情形的联合必要条件
 
 ```math
  A+1=B=C=D,\qquad m+3\le D,\qquad n\le D+3m+5,\qquad
- W_x=0\quad(x>m).
+ W_x=0\quad(x\gt m).
 ```
 
 若 $`2D+m\le n`$，还必须有 $`U_m`$ 不对称。证明先由 $`U_m`$ 对称推出 $`W_m=U_m`$，再把 $`g`$ 的非零项送到交换律的适用区域，在此区域 $`q(m,D,i+1,j+1)=q(D,m,i+1,j+1)=0`$。
@@ -327,9 +327,9 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
  W(i,j,k,d)=R(i,j,k,d)-R(k,d,i,j).
 ```
 
-方括号表示张量代数中的交换子。由雅可比恒等式，$`W=F(i,j,k,d)-F(i,j,d,k)`$。在右核上，只要知道任意两对 $`i < j,\ k < d`$ 且至少一对的较小指标为正时的 $`W`$，就能恢复其余的 $`W`$。[FourCrossMoment.lean](Research/FourCrossMoment.lean) 的证明使用两次二项式矩。若另外去掉 $`R`$ 的交替部分，则得到 [FourCurvature.lean](Research/FourCurvature.lean) 的第一种判据。这一附加条件在下文不用。
+方括号表示张量代数中的交换子。由雅可比恒等式，$`W=F(i,j,k,d)-F(i,j,d,k)`$。在右核上，只要知道任意两对 $`i \lt j,\ k \lt d`$ 且至少一对的较小指标为正时的 $`W`$，就能恢复其余的 $`W`$。[FourCrossMoment.lean](Research/FourCrossMoment.lean) 的证明使用两次二项式矩。若另外去掉 $`R`$ 的交替部分，则得到 [FourCurvature.lean](Research/FourCurvature.lean) 的第一种判据。这一附加条件在下文不用。
 
-对于 $`a+b+c+d=n,\ b < c < d`$ 的 $`K`$ 个槽，给每个无序对组 $`\{(i,j),(k,d)\}`$ 中的独立差分留一个槽，余下两类为 $`a < b < c < d`$ 和 $`a=b=0 < c < d`$。[FourPairFlags.lean](Research/FourPairFlags.lean) 至 [FourGridBudget.lean](Research/FourGridBudget.lean) 给出显式注入，余下槽足够容纳右核中所有四重括号为零的子空间的投影，以及
+对于 $`a+b+c+d=n,\ b \lt c \lt d`$ 的 $`K`$ 个槽，给每个无序对组 $`\{(i,j),(k,d)\}`$ 中的独立差分留一个槽，余下两类为 $`a \lt b \lt c \lt d`$ 和 $`a=b=0 \lt c \lt d`$。[FourPairFlags.lean](Research/FourPairFlags.lean) 至 [FourGridBudget.lean](Research/FourGridBudget.lean) 给出显式注入，余下槽足够容纳右核中所有四重括号为零的子空间的投影，以及
 
 ```math
  \sum_{s+t=n}p(s)b(t),\quad
@@ -339,7 +339,7 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 
 个任意线性读数。这里 $`p(s)`$ 也等于 $`2u+3v+3=s`$ 的非负整数解数。这是 [FourGridProbe.lean](Research/FourGridProbe.lean) 中的 **grid_sufficient**。
 
-选取 $`F(i,j,k,d)`$ 满足 $`i < p(i+j),\ k\le d,\ \lfloor(k+d)/2\rfloor-k < b(k+d)`$ 的值作为这批读数。若同构失败，则存在非零 $`F`$ 在这些点全为零，前两位反对称，前三位满足雅可比恒等式，末两位对称。写 $`L_g(a,x)=\sum_{i < a}\binom{2a+2}{2i+2}g(i,a+x-i)`$，对满足雅可比恒等式的三元张量写
+选取 $`F(i,j,k,d)`$ 满足 $`i \lt p(i+j),\ k\le d,\ \lfloor(k+d)/2\rfloor-k \lt b(k+d)`$ 的值作为这批读数。若同构失败，则存在非零 $`F`$ 在这些点全为零，前两位反对称，前三位满足雅可比恒等式，末两位对称。写 $`L_g(a,x)=\sum_{i \lt a}\binom{2a+2}{2i+2}g(i,a+x-i)`$，对满足雅可比恒等式的三元张量写
 
 ```math
  (TK)(x,y,a)=K(x,y,a)-L_{K(\cdot,\cdot,y)}(a,x)+L_{K(\cdot,\cdot,x)}(a,y).
@@ -376,7 +376,7 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 
 ## 最高位置的三角方程和初始值
 
-1. [FourHeadSplit.lean](Research/FourHeadSplit.lean) 和 [FourHeadExtend.lean](Research/FourHeadExtend.lean) 假设 $`W=0`$ 且 $`m=\max(A,B)>D`$。这时 $`q(m,\cdot,\cdot,\cdot)`$ 属于三元核，每个 $`q(i,m,\cdot,\cdot)`$ 属于二元核，两者之差关于末两位对称。记 $`P(i,j,k)=q(m,i,j,k)-q(m,j,i,k)`$，则
+1. [FourHeadSplit.lean](Research/FourHeadSplit.lean) 和 [FourHeadExtend.lean](Research/FourHeadExtend.lean) 假设 $`W=0`$ 且 $`m=\max(A,B)\gt D`$。这时 $`q(m,\cdot,\cdot,\cdot)`$ 属于三元核，每个 $`q(i,m,\cdot,\cdot)`$ 属于二元核，两者之差关于末两位对称。记 $`P(i,j,k)=q(m,i,j,k)-q(m,j,i,k)`$，则
 
 ```math
    L_{P(\cdot,\cdot,b)}(a,x)=L_{P(\cdot,\cdot,a)}(b,x).
@@ -385,7 +385,7 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
    若 $`P=0`$，这两个面都为零。令 $`p(i,j)=P(i,j,1)/6`$，则
 
 ```math
-   \widetilde P(i,j,k)=\sum_{r<k}\binom{2k+2}{2r+2}\,p(i+r,j+k-1-r)
+   \widetilde P(i,j,k)=\sum_{r\lt k}\binom{2k+2}{2r+2}\,p(i+r,j+k-1-r)
 ```
 
    也满足该方程，且 $`P-\widetilde P`$ 只可能支撑在 $`i,j\ge1,\ k\ge2`$。
@@ -410,11 +410,11 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 4. [FourPrefixTriangle.lean](Research/FourPrefixTriangle.lean) 和 [FourPrefixPeaks.lean](Research/FourPrefixPeaks.lean) 研究首两位对称的非零右核向量。此时对每个 $`d`$，$`q(k[i,j]d)`$ 都是三角 Jacobi 解，必有
 
 ```math
-     A=B,\qquad C=A+1\le D,\qquad 3n<7A+3D+4.
+     A=B,\qquad C=A+1\le D,\qquad 3n\lt 7A+3D+4.
 ```
 
    令 $`f_d(i,j)=q(A,i,j,d)-q(A,j,i,d)`$，则
-   $`L_{f_d}(i+1,j)=c_{i+1}\,q(i,j,A+1,d)`$。若 $`q(\cdot,\cdot,C,d)\ne0`$，则某个 $`3i < j\le A+1`$ 处 $`f_d(i,j)\ne0`$。
+   $`L_{f_d}(i+1,j)=c_{i+1}\,q(i,j,A+1,d)`$。若 $`q(\cdot,\cdot,C,d)\ne0`$，则某个 $`3i \lt j\le A+1`$ 处 $`f_d(i,j)\ne0`$。
 
 5. 对首两位反对称差 $`q([i,j]\cdot\,\cdot)`$ 都属于二元核且 $`W=0`$ 的情形，[FourPrefixResidual.lean](Research/FourPrefixResidual.lean) 抽取唯一的对称二元核张量 $`p`$。从 $`q`$ 中减去它的三种配对之和，所得余项 $`f`$ 仍在右核中，首两位对称，四重括号 $`F`$ 不变。
 
@@ -481,7 +481,7 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
   \left(\binom{2i+6}{2i+2}-\binom{2i+6}{2i+4}\right) W(l,i,j+1)=0 .
 ```
 
-对 $`i>0`$ 该因子非零。第零行由轴值处理。
+对 $`i\gt 0`$ 该因子非零。第零行由轴值处理。
 
 [FourConstantFace.lean](Research/FourConstantFace.lean) 至 [FourAxisBound.lean](Research/FourAxisBound.lean) 给出如下推论。若 $`q`$ 首两位对称且 $`D\ge C+2`$，则末面上同权重的全部系数相等，且
 
@@ -489,7 +489,7 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
    n\le A+D,\qquad D\le 2A+4,\qquad n\le 3A+4.
 ```
 
-更一般地，设 $`b_i=-\sum_{0\le t < i-1}q(t,0,0,n-t)`$，则对 $`x+y+z+d=n,\ d\ge C+2`$，
+更一般地，设 $`b_i=-\sum_{0\le t \lt i-1}q(t,0,0,n-t)`$，则对 $`x+y+z+d=n,\ d\ge C+2`$，
 
 ```math
    q(x,y,z,d)=b_{x+z+1}+b_{y+z+1}-b_z-b_{x+y+z+2}.
@@ -497,7 +497,7 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 
 在 $`d=C+1`$ 的面上，从 $`q`$ 减去右侧后得到前三个位置完全对称的张量。证明先验证由任意一元函数给出的右侧满足高位区域的核方程，再将差按 $`x+y+z`$ 递增，反复使用上面的三重对称矩分类。
 
-[FourSeparatedLast.lean](Research/FourSeparatedLast.lean) 和 [FourGridNear.lean](Research/FourGridNear.lean) 回到网格测试。这里仅假设双括号消失，未预设首两位对称。令 $`m=\max(A,B,C)`$。若 $`d>m`$，双括号条件保证末位为 $`d`$ 时首两位对称，且 $`q([[[i,d],j],k])=q(k,j,i,d)`$。因此当 $`D\ge m+2`$ 时，末面仍为常数。用网格上一个点就可以排除此情形。于是当 $`n\ge48`$ 时，若同构失败，则存在一个网格测试核中的非零向量满足
+[FourSeparatedLast.lean](Research/FourSeparatedLast.lean) 和 [FourGridNear.lean](Research/FourGridNear.lean) 回到网格测试。这里仅假设双括号消失，未预设首两位对称。令 $`m=\max(A,B,C)`$。若 $`d\gt m`$，双括号条件保证末位为 $`d`$ 时首两位对称，且 $`q([[[i,d],j],k])=q(k,j,i,d)`$。因此当 $`D\ge m+2`$ 时，末面仍为常数。用网格上一个点就可以排除此情形。于是当 $`n\ge48`$ 时，若同构失败，则存在一个网格测试核中的非零向量满足
 
 ```math
  D\le \max(A,B,C)+1,\qquad
@@ -508,7 +508,7 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 
 [FourHighThird.lean](Research/FourHighThird.lean) 至 [FourThirdFailure.lean](Research/FourThirdFailure.lean) 证明了另一种选择读数的方式。同构若在 $`n\ge48`$ 失败，则同一个非零右核向量可以同时满足双括号消失、平凡部分的投影消失、下述两组读数和一个轴上系数为零，并满足 $`D\le A+3`$。它未必满足前面的网格坐标为零。
 
-设 $`m\ge3`$ 且 $`A,B < m,\ C\le m,\ D\le m+1`$。以下几式为便于和实际的第三面比较，临时用 $`C`$ 表示这个上界 $`m`$。记 $`R(i,j,k)=q(k,i,j,C)-q(k,j,i,C)`$，$`V(i,j,a)=q(i,j,C,a)`$，$`S(i,j,k)=q(i,j,k,C+1)`$。由第三位置最大值及双括号条件，$`V`$ 对称于首两位，在末位为 $`C`$ 的面上首两位也对称，并且 $`S`$ 完全对称。因此
+设 $`m\ge3`$ 且 $`A,B \lt m,\ C\le m,\ D\le m+1`$。以下几式为便于和实际的第三面比较，临时用 $`C`$ 表示这个上界 $`m`$。记 $`R(i,j,k)=q(k,i,j,C)-q(k,j,i,C)`$，$`V(i,j,a)=q(i,j,C,a)`$，$`S(i,j,k)=q(i,j,k,C+1)`$。由第三位置最大值及双括号条件，$`V`$ 对称于首两位，在末位为 $`C`$ 的面上首两位也对称，并且 $`S`$ 完全对称。因此
 
 ```math
  L_{R(\cdot,\cdot,k)}(a+1,x)
@@ -527,9 +527,9 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 
 非零 $`S`$ 的每个活跃指标 $`k`$ 都伴随一个 $`3i\le j`$ 且 $`S(j,i,k)\ne0`$ 的点。对最大指标 $`k`$ 先用一次，对由此得到的 $`i`$ 再用一次，得 $`9r\le4k+9`$，其中 $`r=n-C-k`$。第二组取 $`r+k+d=n,\ r\ge1,\ k+3\le d,\ 9r\le4k+9`$ 时的 $`q([i,j],d-1,k+1)`$ 的内部周期分量和 $`q(0,r-1,k,d+1)`$。在 $`d=C`$ 时后者给出 $`P_k`$ 的端点，在 $`D\ge C+2`$ 时取 $`d=D-1,\ r=1`$ 还会检出非零常数末面。
 
-两组外加一维的总维数至多为上节的网格维数。在估计的起点 $`n=48`$ 上，两组分别为 365、125 维，加一维共 491 维，网格为 499 维。下界和上界在 $`n\ge116`$ 时由三次多项式比较证明，更小的 $`48\le n < 116`$ 由 Lean 内核比较整数。
+两组外加一维的总维数至多为上节的网格维数。在估计的起点 $`n=48`$ 上，两组分别为 365、125 维，加一维共 491 维，网格为 499 维。下界和上界在 $`n\ge116`$ 时由三次多项式比较证明，更小的 $`48\le n \lt 116`$ 由 Lean 内核比较整数。
 
-回到实际的第三位最大值 $`C`$。[FourThirdTie.lean](Research/FourThirdTie.lean) 至 [FourThirdFaces.lean](Research/FourThirdFaces.lean) 在同一测试下给出更强的结论。若 $`D>A,B`$，则 $`C < D`$。若进一步 $`D\ge A+2,B+2`$，必有
+回到实际的第三位最大值 $`C`$。[FourThirdTie.lean](Research/FourThirdTie.lean) 至 [FourThirdFaces.lean](Research/FourThirdFaces.lean) 在同一测试下给出更强的结论。若 $`D\gt A,B`$，则 $`C \lt D`$。若进一步 $`D\ge A+2,B+2`$，必有
 
 ```math
  B+2=C+1=D,\quad A\in\{B-1,B\}.
@@ -579,7 +579,7 @@ $`L_f(i,j)=\sum_{a < i}\binom{2i+2}{2a+2} f(a,i+j-a)`$。
 及
 
 ```math
- \kappa P(u,v,a)=\sum_{i<u,\,j<v}
+ \kappa P(u,v,a)=\sum_{i\lt u,\,j\lt v}
  \binom{2u+2}{2i+2}\binom{2v+2}{2j+2}
  R_aP(i,j,u+v-i-j-1).
 ```
@@ -632,16 +632,16 @@ $`R_aP`$ 对三位交替。把 $`\kappa P`$ 对 $`u,v`$ 的切片按阶乘归一
  \kappa P=0,\qquad \Lambda ((TP)(\cdot,\cdot,k))=0\quad\text{对每个 }k.
 ```
 
-连同 Jacobi 条件，这是 Lean 中的 `Node`。若 $`A < m=D`$，则 $`C_k(i,j)=q(k[i,j]D)`$。一般不能把这两个周期条件当作自动成立。
+连同 Jacobi 条件，这是 Lean 中的 `Node`。若 $`A \lt m=D`$，则 $`C_k(i,j)=q(k[i,j]D)`$。一般不能把这两个周期条件当作自动成立。
 
-在 $`m=\max(A,B)>D`$ 的分支，两个条件自动成立。此时 $`P=-q(m[[i,j],k])`$。[FourHeadWeight.lean](Research/FourHeadWeight.lean) 和 [FourHeadAlternative.lean](Research/FourHeadAlternative.lean) 证明
+在 $`m=\max(A,B)\gt D`$ 的分支，两个条件自动成立。此时 $`P=-q(m[[i,j],k])`$。[FourHeadWeight.lean](Research/FourHeadWeight.lean) 和 [FourHeadAlternative.lean](Research/FourHeadAlternative.lean) 证明
 
 ```math
- A=B=m,\qquad n<A+2C+D,\qquad
- i>C\Longrightarrow q(m,i,j,k)=q(i,m,j,k)=0.
+ A=B=m,\qquad n\lt A+2C+D,\qquad
+ i\gt C\Longrightarrow q(m,i,j,k)=q(i,m,j,k)=0.
 ```
 
-关键是二元右核行 $`g`$ 若满足 $`c_{i+1}g(i,j+1)=c_{j+1}g(j,i+1)`$，则它为零。在假设前 $`i`$ 行消失时，二元方程给出 $`g(j,i+1)=c_{i+1}g(i,j+1)`$。代入后，$`c_{j+1}>1`$ 迫使第 $`i`$ 行也为零。
+关键是二元右核行 $`g`$ 若满足 $`c_{i+1}g(i,j+1)=c_{j+1}g(j,i+1)`$，则它为零。在假设前 $`i`$ 行消失时，二元方程给出 $`g(j,i+1)=c_{i+1}g(i,j+1)`$。代入后，$`c_{j+1}\gt 1`$ 迫使第 $`i`$ 行也为零。
 
 ## 具有一元差分形式的切片
 
@@ -694,8 +694,8 @@ $`R_aP`$ 对三位交替。把 $`\kappa P`$ 对 $`u,v`$ 的切片按阶乘归一
 
 [FourFaceRecovery.lean](Research/FourFaceRecovery.lean) 至 [FourMarkFailure.lean](Research/FourMarkFailure.lean) 将上面同时控制末位的第一组读数改为在同一区域读取 $`F(i,j,k,d)`$ 的周期分量。第二组、轴上的系数保留，并加上 $`-q((n-3)[[0,3],0])`$ 一个数。总数在 $`n=48`$ 时为 492，网格为 499。对所有 $`n\ge48`$，若同构失败，`mark_failure` 给出一个满足这些读数消失的非零右核向量，仍有双括号消失且四重括号不恒为零。
 
-- 若 $`D < \max(A,B)`$，则 $`A=B`$ 且存在非零的 $`\mathrm{Hollow}(n-A)`$。新增系数排除了局部总和为 3 的例外。
-- 若 $`A < D`$，则 $`B=D`$ 当且仅当 $`C=D`$。若 $`D`$ 同时比 $`A,B`$ 大至少 2，仍有 $`D=C+1=B+2`$。
+- 若 $`D \lt \max(A,B)`$，则 $`A=B`$ 且存在非零的 $`\mathrm{Hollow}(n-A)`$。新增系数排除了局部总和为 3 的例外。
+- 若 $`A \lt D`$，则 $`B=D`$ 当且仅当 $`C=D`$。若 $`D`$ 同时比 $`A,B`$ 大至少 2，仍有 $`D=C+1=B+2`$。
 - 在四个位置共同的上界 $`m\ge3`$ 处，令 $`T(x,y,a)=q(m,x,y,a),\ d_x(y,a)=q(x,m,y,a)-T(x,y,a),\ O(x,y,a)=F(m,x,y,a)`$。如果 $`P=F(\cdot,\cdot,\cdot,m)`$ 为零，则 $`T`$ 在三元右核中，每个 $`d_x`$ 在二元右核中，且
 
 ```math
@@ -730,7 +730,7 @@ $`g(i,j)=F(i,j,a+1,m)-F(i,j,a,m+1)`$，则
 
 这对网格测试和标记面测试都成立。这里的 $`h`$ 是括号 $`F`$ 的指标上界，可能小于 $`q`$ 的四个上界中的最大者。
 
-假设 $`n\ge7h+1`$。令 $`G(x,i,j,k)`$ 在 $`x>h`$ 时等于 $`F(x,i,j,k)`$，其余取零。Jacobi 和末位上界保证 $`G`$ 末三位对称，且 $`\delta G=F`$。对 $`i+j+k\le n`$ 写
+假设 $`n\ge7h+1`$。令 $`G(x,i,j,k)`$ 在 $`x\gt h`$ 时等于 $`F(x,i,j,k)`$，其余取零。Jacobi 和末位上界保证 $`G`$ 末三位对称，且 $`\delta G=F`$。对 $`i+j+k\le n`$ 写
 $`S(i,j,k)=G(n-i-j-k,i,j,k)`$。若四个输入均至少为 $`h`$，则
 
 ```math
@@ -741,13 +741,13 @@ $`S(i,j,k)=G(n-i-j-k,i,j,k)`$。若四个输入均至少为 $`h`$，则
 
 四重括号条件化为 $`A(a,b,c)=A(a,b,d)`$ 对 $`a+b+c+d=n-4h`$ 成立。
 
-在 $`0\le a,b\le h`$ 上按 $`a+b`$ 递增证明 $`A(a,b,\cdot)`$ 的每个二项式系数都为零。若 $`a+b\le h`$，则反射区间长度至少为 $`2h+1`$。对最大可能的列 $`r`$ 取 $`2r+1`$ 次步长为 2 的差分。其余列全部消失，最高列的差分严格为正，反射却令两端的差分互为相反数。因此该列系数为零。若 $`a+b>h`$，则由对称性和归纳假设，左端前 $`a`$ 个、右端末 $`b`$ 个点均为零，能选出至少 $`h+1`$ 个不同的零点。用 Pascal 列独立性可得同一结论。对剩余两位再各用一次列独立性，得到 $`S=0`$。
+在 $`0\le a,b\le h`$ 上按 $`a+b`$ 递增证明 $`A(a,b,\cdot)`$ 的每个二项式系数都为零。若 $`a+b\le h`$，则反射区间长度至少为 $`2h+1`$。对最大可能的列 $`r`$ 取 $`2r+1`$ 次步长为 2 的差分。其余列全部消失，最高列的差分严格为正，反射却令两端的差分互为相反数。因此该列系数为零。若 $`a+b\gt h`$，则由对称性和归纳假设，左端前 $`a`$ 个、右端末 $`b`$ 个点均为零，能选出至少 $`h+1`$ 个不同的零点。用 Pascal 列独立性可得同一结论。对剩余两位再各用一次列独立性，得到 $`S=0`$。
 
 ## 稀疏周期与末位的联合估计
 
-[FourThreePowers.lean](Research/FourThreePowers.lean) 至 [FourWedgeGap.lean](Research/FourWedgeGap.lean) 给出二元引理。设 $`f(i,j)`$ 反对称，在 $`i+j=r`$ 上满足 $`\Lambda f=0`$，且两指标都超过 $`h`$ 时为零。若 $`r\ge3h+2`$，则整个对角线为零。证明把三项关系写成多项式 $`A+B`$ 被 $`(X+1)^p`$ 整除，其中 $`A`$ 次数小于 $`k`$，$`X^p`$ 整除 $`B`$，且 $`\deg B+k < 2p,\ k < p`$。取 $`k`$ 阶导后，可同时利用 0 和 $`-1`$ 处的重数。
+[FourThreePowers.lean](Research/FourThreePowers.lean) 至 [FourWedgeGap.lean](Research/FourWedgeGap.lean) 给出二元引理。设 $`f(i,j)`$ 反对称，在 $`i+j=r`$ 上满足 $`\Lambda f=0`$，且两指标都超过 $`h`$ 时为零。若 $`r\ge3h+2`$，则整个对角线为零。证明把三项关系写成多项式 $`A+B`$ 被 $`(X+1)^p`$ 整除，其中 $`A`$ 次数小于 $`k`$，$`X^p`$ 整除 $`B`$，且 $`\deg B+k \lt 2p,\ k \lt p`$。取 $`k`$ 阶导后，可同时利用 0 和 $`-1`$ 处的重数。
 
-[FourAboveLast.lean](Research/FourAboveLast.lean) 至 [FourEndPeak.lean](Research/FourEndPeak.lean) 将这一引理用于四重括号。若 $`4h < n`$，在上节的记号下，
+[FourAboveLast.lean](Research/FourAboveLast.lean) 至 [FourEndPeak.lean](Research/FourEndPeak.lean) 将这一引理用于四重括号。若 $`4h \lt n`$，在上节的记号下，
 
 ```math
  5h+2+a+b\le n
@@ -763,7 +763,7 @@ $`S(i,j,k)=G(n-i-j-k,i,j,k)`$。若四个输入均至少为 $`h`$，则
  n\le3h+2t+1.
 ```
 
-若还有网格读数为零且 $`n\ge48`$，则 $`\mathbf{7n\le44h+11}`$。反设不等式失败，令 $`p=7h+2-n,\ \ell=\lfloor h/2\rfloor+1`$。网格条件令 $`S(i,j,h)`$ 在 $`i < p,\ j>\ell`$ 的矩形上为零。对每个 $`j>\ell`$ 用列区间 $`[p,h]`$ 和前 $`h-p+1`$ 行做反演，然后对余下的 $`[0,\ell]^2`$ 再做两次反演，最高切片就会完全消失。
+若还有网格读数为零且 $`n\ge48`$，则 $`\mathbf{7n\le44h+11}`$。反设不等式失败，令 $`p=7h+2-n,\ \ell=\lfloor h/2\rfloor+1`$。网格条件令 $`S(i,j,h)`$ 在 $`i \lt p,\ j\gt \ell`$ 的矩形上为零。对每个 $`j\gt \ell`$ 用列区间 $`[p,h]`$ 和前 $`h-p+1`$ 行做反演，然后对余下的 $`[0,\ell]^2`$ 再做两次反演，最高切片就会完全消失。
 
 ## 从每一层的误差重建深度三右核
 
@@ -783,7 +783,7 @@ $`S(i,j,k)=G(n-i-j-k,i,j,k)`$。若四个输入均至少为 $`h`$，则
  D(P_b)(x,y,a)=S_{xy}(b,a)-S'_{xy}(b,a)+\mathrm{jump}(a,b,S_{xy}).
 ```
 
-右边只由 $`F_d,\ d>b`$ 决定。这是严格的高层依赖性，见 `Above.error`。特别地，若 $`F`$ 的末位上界为 $`h`$，则每个 $`b\ge h`$ 皆对应一个深度三右核 $`W_b`$，其支撑满足 $`x+y+k+b=n`$，且 $`W_b([[x,y],k])=0`$ 对 $`k>h`$ 成立。这里包括 $`b=h`$。仍需控制不同 $`b`$ 所给的自由度。
+右边只由 $`F_d,\ d\gt b`$ 决定。这是严格的高层依赖性，见 `Above.error`。特别地，若 $`F`$ 的末位上界为 $`h`$，则每个 $`b\ge h`$ 皆对应一个深度三右核 $`W_b`$，其支撑满足 $`x+y+k+b=n`$，且 $`W_b([[x,y],k])=0`$ 对 $`k\gt h`$ 成立。这里包括 $`b=h`$。仍需控制不同 $`b`$ 所给的自由度。
 
 ## 首部严格大于末位时的支撑界
 
@@ -795,19 +795,19 @@ $`S(i,j,k)=G(n-i-j-k,i,j,k)`$。若四个输入均至少为 $`h`$，则
 
 若这个表能由第一列唯一确定，则每个 Hollow 形式都满足 TriJac，且 Node 形式能由 $`TP-P`$ 在第三位为 1 的一行确定。表的唯一性仍待证明。这里用到一个无条件的分离引理，即同时满足普通周期条件和缩放周期条件的反对称二元形式必为零。
 
-[FourSplitGaps.lean](Research/FourSplitGaps.lean) 至 [FourHeadThreeEighths.lean](Research/FourHeadThreeEighths.lean) 给出无条件估计。设非零 Split 形式 $`P`$ 的各指标上界为 $`C,C,D`$，其中 $`C\le D`$。设最小活跃第三位为 $`d+1`$，记 $`g(i,j)=P(i,j,d+1)`$，该行总和为 $`r`$。则 $`i < d`$ 时 $`P(i,j,k)=0`$，且
+[FourSplitGaps.lean](Research/FourSplitGaps.lean) 至 [FourHeadThreeEighths.lean](Research/FourHeadThreeEighths.lean) 给出无条件估计。设非零 Split 形式 $`P`$ 的各指标上界为 $`C,C,D`$，其中 $`C\le D`$。设最小活跃第三位为 $`d+1`$，记 $`g(i,j)=P(i,j,d+1)`$，该行总和为 $`r`$。则 $`i \lt d`$ 时 $`P(i,j,k)=0`$，且
 
 ```math
  L_g(i,j)=c_{d+1}P(d,j+1,i).
 ```
 
-于是 $`g(i,j)`$ 在 $`i < \max(d,r-C)`$ 时为零，$`g(i,j),L_g(i,j)`$ 在 $`j < \max(d,r-D)`$ 时均为零。下降阶乘矩的可逆性给出
+于是 $`g(i,j)`$ 在 $`i \lt \max(d,r-C)`$ 时为零，$`g(i,j),L_g(i,j)`$ 在 $`j \lt \max(d,r-D)`$ 时均为零。下降阶乘矩的可逆性给出
 
 ```math
- 2\max(d,r-C)+2\max(d,r-D)<r.
+ 2\max(d,r-C)+2\max(d,r-D)\lt r.
 ```
 
-应用到满足 PairZero 的非零右核向量，若 $`\max(A,B)>D`$，则
+应用到满足 PairZero 的非零右核向量，若 $`\max(A,B)\gt D`$，则
 
 ```math
  A=B,\quad n\le A+2C,\quad 3n\le3A+4C+D+1,\quad 3n+4\le8A.
@@ -817,9 +817,9 @@ $`S(i,j,k)=G(n-i-j-k,i,j,k)`$。若四个输入均至少为 $`h`$，则
 
 [FourShortRows.lean](Research/FourShortRows.lean) 至 [FourJointRead.lean](Research/FourJointRead.lean) 使用双括号条件、平凡部分投影和一个轴上系数，另在每个 $`m=0,\ldots,n`$ 合并两组读数。记 $`s=n-m`$。
 
-- 首部记 $`P(i,j,k)=q(m,i,j,k)-q(m,j,i,k)`$，读 $`i+j+d+1=s,\ 2\max(d,s-m-d)\le i < j`$ 的 $`P(i,j,d+1)`$。在首部严格超过末位时，最早活跃行的两个空段均至少为 $`L=\max(d,s-m-d)`$。读数全零会将半行压到 $`[L,2L-1]`$，而最初 $`L`$ 个反射矩全零，故整行消失。由此得到矛盾。
-- 末位一组是在 $`d=m`$ 取 $`q([[i,j],k]d)`$ 的端点和周期分量，另一组是在 $`d=m+1`$ 取上面的第二组。若 $`A < m`$，第一组恰为标记面读数。若 $`D < m`$，两组全为零。
-- 每层选一个维数等于两边维数最大值的有理向量空间，将两组读数分别单射进去再取差。故只要其中一边全零，另一边就全零。在假设 $`D < \max(A,B)`$ 时，已知 $`A=B`$，取 $`m=A`$ 即可排除。
+- 首部记 $`P(i,j,k)=q(m,i,j,k)-q(m,j,i,k)`$，读 $`i+j+d+1=s,\ 2\max(d,s-m-d)\le i \lt j`$ 的 $`P(i,j,d+1)`$。在首部严格超过末位时，最早活跃行的两个空段均至少为 $`L=\max(d,s-m-d)`$。读数全零会将半行压到 $`[L,2L-1]`$，而最初 $`L`$ 个反射矩全零，故整行消失。由此得到矛盾。
+- 末位一组是在 $`d=m`$ 取 $`q([[i,j],k]d)`$ 的端点和周期分量，另一组是在 $`d=m+1`$ 取上面的第二组。若 $`A \lt m`$，第一组恰为标记面读数。若 $`D \lt m`$，两组全为零。
+- 每层选一个维数等于两边维数最大值的有理向量空间，将两组读数分别单射进去再取差。故只要其中一边全零，另一边就全零。在假设 $`D \lt \max(A,B)`$ 时，已知 $`A=B`$，取 $`m=A`$ 即可排除。
 
 [FourGridQuadratic.lean](Research/FourGridQuadratic.lean) 至 [FourJointBudget.lean](Research/FourJointBudget.lean) 证明所有 $`n\ge48`$ 的读数总数都在网格预算内。$`n=48`$ 时是 $`492+1\le499`$。至 $`n=143`$ 用内核直接归约整数，$`n\ge144`$ 用
 
@@ -832,26 +832,26 @@ $`S(i,j,k)=G(n-i-j-k,i,j,k)`$。若四个输入均至少为 $`h`$，则
 [FourJointTies.lean](Research/FourJointTies.lean) 和 [FourJointNear.lean](Research/FourJointNear.lean) 的 **joint_near** 给出了适用全部剩余权重的归约。若同构失败，则存在一个双括号消失、四重括号不全为零的右核向量，满足上述合并读数为零，并且
 
 ```math
- A,B,C\le D\le A+3,\qquad A<D\Rightarrow(B=D\iff C=D),\qquad
+ A,B,C\le D\le A+3,\qquad A\lt D\Rightarrow(B=D\iff C=D),\qquad
  A+3=D\Rightarrow B+2=C+1=D.
 ```
 
-对这个向量可以在 $`m>A`$ 使用标记面测试，在 $`d>A+1`$ 使用第二组。不能在 $`m=A`$ 将两边读数各自视为零。
+对这个向量可以在 $`m\gt A`$ 使用标记面测试，在 $`d\gt A+1`$ 使用第二组。不能在 $`m=A`$ 将两边读数各自视为零。
 
 ## 首位和第二位分别配对
 
-[FourSecondData.lean](Research/FourSecondData.lean) 至 [FourSeparateFailure.lean](Research/FourSeparateFailure.lean) 改进了合并读数。在首部严格更大且 $`m=A=B`$ 时，$`T(i,j,k)=q(m,i,j,k)`$ 属于三元右核。令 $`U(i,j,k)=q(i,m,j,k)`$，则 $`T-U`$ 对末两位对称。三元右核中末两位对称的向量只能是零，故有线性映射只用 $`U`$ 即能恢复 $`T`$。将上节末位两组读数分别与由 $`T,U`$ 得到的首部读数配对。这样一来，在 $`A < m`$ 时可用第一组，在 $`B < m`$ 时可用第二组。两种首部读数只在严格首部的假设下要求相同。
+[FourSecondData.lean](Research/FourSecondData.lean) 至 [FourSeparateFailure.lean](Research/FourSeparateFailure.lean) 改进了合并读数。在首部严格更大且 $`m=A=B`$ 时，$`T(i,j,k)=q(m,i,j,k)`$ 属于三元右核。令 $`U(i,j,k)=q(i,m,j,k)`$，则 $`T-U`$ 对末两位对称。三元右核中末两位对称的向量只能是零，故有线性映射只用 $`U`$ 即能恢复 $`T`$。将上节末位两组读数分别与由 $`T,U`$ 得到的首部读数配对。这样一来，在 $`A \lt m`$ 时可用第一组，在 $`B \lt m`$ 时可用第二组。两种首部读数只在严格首部的假设下要求相同。
 
 第二组中 $`r=1`$ 的端点改在上一层读取，并补上 $`q(0,0,0,n)`$。仍有 $`\mathrm{jointPrice}(n)+7\le\#\mathrm{Grid}(n)`$ 对每个 $`n\ge48`$ 成立，目前额外只用两维。
 
 [FourSeparateLimits.lean](Research/FourSeparateLimits.lean) 和 [FourSeparateEnd.lean](Research/FourSeparateEnd.lean) 结合 **separate_failure** 证明，若同构失败，则存在满足双括号条件、四重括号非零的同一个向量，仍有 $`A,B,C\le D\le A+3`$，且
 
 ```math
- A<D\Rightarrow(B=D\iff C=D),\qquad
+ A\lt D\Rightarrow(B=D\iff C=D),\qquad
  D\ge\max(A,B)+2\Rightarrow B+2=C+1=D .
 ```
 
-在 $`A,B < D`$ 时，最高末面完全对称。在后一种相隔至少 2 的情形，末两面均完全对称，
+在 $`A,B \lt D`$ 时，最高末面完全对称。在后一种相隔至少 2 的情形，末两面均完全对称，
 $`q(x,y,C,k+1)=c_{k+1}q(x,y,k,D)`$。非零的 $`q(x,y,k,D)`$ 满足每一项至多为 $`D-4`$，任意两项不同时为零，且 $`k+\min(x,y)+2\le D`$。
 
 ## 在四元和为零的超平面上用一个三元多项式表示
@@ -874,7 +874,7 @@ $`E(i+1,j+1,k+1,l+1)=F(i,j,k,l+b+1)`$，前三位中有 $`0`$ 则取零。构造
 这里需要完整保留边界项。固定 $`u^{2a+2}`$ 后，三个坐标面恰好给出 $`-\mathrm{wheel}(\mathrm{output}\,F)`$，内部项给出 $`\mathrm{two}(\mathrm{spread}\,F)`$。这正是前面的三元平面方程。
 
 令 $`D(p,q,r,s)=(R_b(p,r,q,s)+R_b(p,s,q,r))/3`$，则
-$`D(p,q,r,s)-D(p,s,r,q)=R_b(p,r,q,s)`$。四边形函数 $`Q(x,y,z)=D(x,y-z,x-y,z)`$ 满足深度三分解定理的对称性及 $`\mathrm{defect}\,Q=0`$。应用 $`\mathrm{BrownThree.Quad.decompose}`$，再对两种配对取差，边多项式完全消去。因此 **symmetric_plane** 给出，当 $`d=n+3-b>0`$ 时存在 $`2d`$ 次齐次有理多项式 $`U_b`$，分别偶并且完全对称，使
+$`D(p,q,r,s)-D(p,s,r,q)=R_b(p,r,q,s)`$。四边形函数 $`Q(x,y,z)=D(x,y-z,x-y,z)`$ 满足深度三分解定理的对称性及 $`\mathrm{defect}\,Q=0`$。应用 $`\mathrm{BrownThree.Quad.decompose}`$，再对两种配对取差，边多项式完全消去。因此 **symmetric_plane** 给出，当 $`d=n+3-b\gt 0`$ 时存在 $`2d`$ 次齐次有理多项式 $`U_b`$，分别偶并且完全对称，使
 
 ```math
  p+q+r+s=0\quad\Longrightarrow\quad
@@ -885,7 +885,7 @@ $`D(p,q,r,s)-D(p,s,r,q)=R_b(p,r,q,s)`$。四边形函数 $`Q(x,y,z)=D(x,y-z,x-y,
 
 ## 四元平面表示的唯一性与重数
 
-[FourSquareUnique.lean](Research/FourSquareUnique.lean) 证明 $`d>0`$ 时上节的 $`U_b`$ 唯一。两个表示的差给出的顶点多项式 $`Q`$ 完全对称，还满足 $`Q(x,y,z)=Q(y-x,y,z)`$。与交换 $`y,z`$ 后的反射合成，得到周期 $`y-z`$，故第一位独立。由对称性和正次数得零。
+[FourSquareUnique.lean](Research/FourSquareUnique.lean) 证明 $`d\gt 0`$ 时上节的 $`U_b`$ 唯一。两个表示的差给出的顶点多项式 $`Q`$ 完全对称，还满足 $`Q(x,y,z)=Q(y-x,y,z)`$。与交换 $`y,z`$ 后的反射合成，得到周期 $`y-z`$，故第一位独立。由对称性和正次数得零。
 
 [FourSquareAxis.lean](Research/FourSquareAxis.lean) 令 $`v(x,y)=U_b(x+y,x-y,x-y)`$，则
 
@@ -918,7 +918,7 @@ $`D(p,q,r,s)-D(p,s,r,q)=R_b(p,r,q,s)`$。四边形函数 $`Q(x,y,z)=D(x,y-z,x-y,
     \big(B_b(x,y,0)-B_b(y,x,0)\big)
 ```
 
-其中 $`B_b`$ 用 $`V_b`$ 且 $`k=2m`$。左侧与 $`b`$ 无关。若 $`n+3-b < 6m`$，则 $`U_b=0`$，这是 `excessive_order` 的推论。这里消去的是这一层的平面表示，尚未消去原张量。
+其中 $`B_b`$ 用 $`V_b`$ 且 $`k=2m`$。左侧与 $`b`$ 无关。若 $`n+3-b \lt 6m`$，则 $`U_b=0`$，这是 `excessive_order` 的推论。这里消去的是这一层的平面表示，尚未消去原张量。
 
 ## 首位与末位相差三时的精确校正
 
@@ -966,7 +966,7 @@ $`D(p,q,r,s)-D(p,s,r,q)=R_b(p,r,q,s)`$。四边形函数 $`Q(x,y,z)=D(x,y-z,x-y,
 则同构失败时的同一个 $`\mathrm{SeparateWitness}`$ 可选成
 
 ```math
- n+r<3D,\qquad D+t<n.
+ n+r\lt 3D,\qquad D+t\lt n.
 ```
 
 低端使用 [FourEdgeRecord.lean](Research/FourEdgeRecord.lean) 对四个指标都不超过 $`\lfloor(n+r)/3\rfloor`$ 的子空间的维数界。高端按 $`i+j+k+l=t`$ 取 $`q(i,j,k,n-t+l)`$，其中包括已用的终点。
@@ -1031,22 +1031,22 @@ $`f(i,j)-f(j,i)=\mathrm{two}(g)(i,j)-\mathrm{two}(g)(j,i)`$，将两种顺序的
 设 $`W`$ 为非零三元右核向量，且完全交替和为零，令三处最大指标分别为 $`r,t,l`$。[FourThreeAlternation.lean](Research/FourThreeAlternation.lean) 与 [FourThreeAltPeaks.lean](Research/FourThreeAltPeaks.lean) 证明
 
 ```math
- r<l,\qquad t\le r+1,\qquad t\le l\le t+1.
+ r\lt l,\qquad t\le r+1,\qquad t\le l\le t+1.
 ```
 
-证明中取 $`m=\max(r,l)`$。$`f(i,j)=W(m,i,j)`$ 属于二元右核，而 $`g(i,j)=W(i,j,m)`$ 给出上述反对称部分的等式，故第一位不能达到 $`m`$。若 $`t < l-1`$，则 $`W(i,j,l)`$ 对称，$`W(l-1,i,j+1)=c_{j+1}W(i,j,l)`$，与二元右核的缩放消失定理矛盾。另有 $`W(i,l,j)`$ 作为二元函数属于右核。
+证明中取 $`m=\max(r,l)`$。$`f(i,j)=W(m,i,j)`$ 属于二元右核，而 $`g(i,j)=W(i,j,m)`$ 给出上述反对称部分的等式，故第一位不能达到 $`m`$。若 $`t \lt l-1`$，则 $`W(i,j,l)`$ 对称，$`W(l-1,i,j+1)=c_{j+1}W(i,j,l)`$，与二元右核的缩放消失定理矛盾。另有 $`W(i,l,j)`$ 作为二元函数属于右核。
 
 [FourAltFirstRow.lean](Research/FourAltFirstRow.lean) 把这个限制用于深度四。若 $`q`$ 通过交替测试且 $`B\le A`$，则 $`W(i,j,k)=q(A,i,j,k)`$ 正好满足上述条件，并且 $`r\le B,\ t\le C,\ l\le D,\ n\le A+r+t+l`$。因此这一分支有 $`n+1\le A+3D`$。这里未排除 $`B=A+1`$，也未证明所有这样的 $`W`$ 均消失。
 
 ## 三元内部项的双侧限制
 
-这里继续第 20、21 节的首部问题。设 $`P`$ 是非零的 $`\mathrm{Hollow}(s)`$ 张量，即反对称、有 Jacobi 关系、支撑在 $`i+j+k=s`$、任一指标为零时消失且 $`\kappa P=0`$。设 $`i < m`$ 时 $`P(i,j,k)=0`$。[FourInteriorMoments.lean](Research/FourInteriorMoments.lean) 给出对每个 $`k>0`$ 都成立的额外矩
+这里继续第 20、21 节的首部问题。设 $`P`$ 是非零的 $`\mathrm{Hollow}(s)`$ 张量，即反对称、有 Jacobi 关系、支撑在 $`i+j+k=s`$、任一指标为零时消失且 $`\kappa P=0`$。设 $`i \lt m`$ 时 $`P(i,j,k)=0`$。[FourInteriorMoments.lean](Research/FourInteriorMoments.lean) 给出对每个 $`k\gt 0`$ 都成立的额外矩
 
 ```math
- L_{P_k}(y,x)=0\quad(x<m).
+ L_{P_k}(y,x)=0\quad(x\lt m).
 ```
 
-证明在 $`\kappa P(x+1,y,k-1)`$ 中只保留不含小首指标的一项，再对 $`x`$ 归纳。于是每个非零项有 $`4m < i+j`$，若首位上界是 $`A`$ 则还有 $`i+j+2m < 2A`$。[FourInteriorWidth.lean](Research/FourInteriorWidth.lean) 用相同的矩证明每个非零行都有 $`2m\le i < j`$ 的非零项，Jacobi 关系随即给出某个非零项的末位至少为 $`2m`$。
+证明在 $`\kappa P(x+1,y,k-1)`$ 中只保留不含小首指标的一项，再对 $`x`$ 归纳。于是每个非零项有 $`4m \lt i+j`$，若首位上界是 $`A`$ 则还有 $`i+j+2m \lt 2A`$。[FourInteriorWidth.lean](Research/FourInteriorWidth.lean) 用相同的矩证明每个非零行都有 $`2m\le i \lt j`$ 的非零项，Jacobi 关系随即给出某个非零项的末位至少为 $`2m`$。
 
 令 $`h`$ 为最大的非零末位。[FourCurvePeak.lean](Research/FourCurvePeak.lean) 在 $`\kappa P(x+1,y+1,h-1)`$ 中只留下两条边，推出
 
@@ -1056,11 +1056,11 @@ $`f(i,j)-f(j,i)=\mathrm{two}(g)(i,j)-\mathrm{two}(g)(j,i)`$，将两种顺序的
 
 这个缩放周期条件对任何首对反对称且满足 Jacobi 和曲率方程的张量都成立。由第 26 节的分离引理，最高行不可能同时满足普通周期条件 $`\Lambda P_h=0`$。特别地，若 $`P`$ 是 Node，且 $`TP-P`$ 的末位至多为 $`d`$，则 $`P`$ 的末位也至多为 $`d`$。
 
-[FourInteriorPeak.lean](Research/FourInteriorPeak.lean) 对去掉两轴并按阶乘重新缩放的最高行应用第 24 节的稀疏周期引理。若 $`i,j>h`$，由 Jacobi 关系有 $`P(i,j,h)=0`$。结合 [FourInteriorLimits.lean](Research/FourInteriorLimits.lean) 的 **Hollow.extreme** 得
+[FourInteriorPeak.lean](Research/FourInteriorPeak.lean) 对去掉两轴并按阶乘重新缩放的最高行应用第 24 节的稀疏周期引理。若 $`i,j\gt h`$，由 Jacobi 关系有 $`P(i,j,h)=0`$。结合 [FourInteriorLimits.lean](Research/FourInteriorLimits.lean) 的 **Hollow.extreme** 得
 
 ```math
- 2m\le h,\qquad h+4m<s\le4h,\qquad
- \exists i,j\quad i+j+h=s,\quad 3i<j,\quad P(i,j,h)\ne0.
+ 2m\le h,\qquad h+4m\lt s\le4h,\qquad
+ \exists i,j\quad i+j+h=s,\quad 3i\lt j,\quad P(i,j,h)\ne0.
 ```
 
 因此 $`s\ge6m+1`$。取 $`m=1`$，非零 Node 现在只剩 $`s=3`$ 的端点情形和 $`s\ge7`$ 的非零内部项。尚未证明这样的内部项必为零。
@@ -1238,7 +1238,7 @@ $`\dim\mathcal C_n\ge g_n`$。
 
 用 $`B(a,x,y,z)=A(x-a,y-a;x,z)`$，对 $`a,y,z`$ 独立改号求和。由 [FourEdgeMean.lean](Research/FourEdgeMean.lean)，结果是 $`8\,\Omega_{K^+}(a,x,y;0,x,z)`$。在五点等式中将这一项移到左边，右边四项都含一条从 0 到 $`a`$ 的边。[FourEdgeLoop.lean](Research/FourEdgeLoop.lean) 允许另一三角形也随 $`a`$ 变化，因而右边可被 $`a^k`$ 整除。
 
-[FourEdgeMultiplicity.lean](Research/FourEdgeMultiplicity.lean) 的 **Correspondence.odd_order** 证明，对相应的反射、奇偶及交换关系，投影前后可被 $`a^k`$ 整除等价。若 $`B=a^i G`$，最低的偶数阶 $`i`$ 可用两个反射分别恢复。奇数阶 $`i < k`$ 则使用 $`i+1 < k`$ 及
+[FourEdgeMultiplicity.lean](Research/FourEdgeMultiplicity.lean) 的 **Correspondence.odd_order** 证明，对相应的反射、奇偶及交换关系，投影前后可被 $`a^k`$ 整除等价。若 $`B=a^i G`$，最低的偶数阶 $`i`$ 可用两个反射分别恢复。奇数阶 $`i \lt k`$ 则使用 $`i+1 \lt k`$ 及
 
 ```math
  G(a,x+a,y+a,z+a)=G(-a,x,z,y).
@@ -1325,8 +1325,7 @@ $`\dim\mathcal C_n\ge g_n`$。
 2026-12-26 更新。[FourIsoAudit.lean](Research/FourIsoAudit.lean) 的 **linear_iff_split** 已在 Lean 中证明
 
 ```math
- \mathrm{LinearClaim}\ \Longleftrightarrow\
- \forall n\ge49,\quad \mathrm{TailTest}(n)\land\mathrm{DoubleTest}(n).
+ \mathrm{LinearClaim}\ \Longleftrightarrow\ \forall n\ge49,\quad \mathrm{TailTest}(n)\land\mathrm{DoubleTest}(n).
 ```
 
 这两个条件见 [FourDoubleCriterion.lean](Research/FourDoubleCriterion.lean)。记 $`S=1+(34)`$ 为末两位对称化，$`D(r)`$ 为由双括号 $`[[a,b],[c,d]]`$ 给出的行。
@@ -1357,7 +1356,7 @@ $`\dim\mathcal C_n\ge g_n`$。
 
 ## 证书覆盖范围
 
-[FourCrownProbe.lean](Research/FourCrownProbe.lean) 将六项方程乘以 8，消去两重平均的分母。用整数三元组取样，矩阵的列由 $`FQ^mT^iU^jV^\ell`$ 给出。模素数 $`p`$ 的右逆说明方阵的整数行列式非零，因而对任意复系数单射。对 $`m>0`$ 用 $`1+((m-1)\bmod (p-1))`$ 代表指数，另查 $`m=0`$ 以覆盖 $`Q=0`$ 处。[FourCrownMod.lean](Research/FourCrownMod.lean) 只在矩阵条目中约化指数，未假定在有限域上处处为零的任意多项式恒等于零。
+[FourCrownProbe.lean](Research/FourCrownProbe.lean) 将六项方程乘以 8，消去两重平均的分母。用整数三元组取样，矩阵的列由 $`FQ^mT^iU^jV^\ell`$ 给出。模素数 $`p`$ 的右逆说明方阵的整数行列式非零，因而对任意复系数单射。对 $`m\gt 0`$ 用 $`1+((m-1)\bmod (p-1))`$ 代表指数，另查 $`m=0`$ 以覆盖 $`Q=0`$ 处。[FourCrownMod.lean](Research/FourCrownMod.lean) 只在矩阵条目中约化指数，未假定在有限域上处处为零的任意多项式恒等于零。
 
 | $`k`$ | $`2k`$ | 列数 | 模数 | 额外因子 $`Q^m`$ |
 |---|---|---|---|---|
@@ -1383,10 +1382,10 @@ $`\dim\mathcal C_n\ge g_n`$。
 ```math
  \lvert g(2,4,-1)\rvert\le
  \frac{16(39/46)^k+5(30/46)^k}{27}\lvert g(P)\rvert
- <\tfrac1{10}\lvert g(P)\rvert .
+ \lt \tfrac1{10}\lvert g(P)\rvert .
 ```
 
-因此 $`\lvert g(P)-g(2,4,-1)\rvert>\tfrac9{10}\lvert g(P)\rvert`$。这是同一候选解在两个方向上取值之差的下界，不能据此推出整个椭球上的最大值为零。
+因此 $`\lvert g(P)-g(2,4,-1)\rvert\gt \tfrac9{10}\lvert g(P)\rvert`$。这是同一候选解在两个方向上取值之差的下界，不能据此推出整个椭球上的最大值为零。
 
 [FourCrownThreshold.lean](Research/FourCrownThreshold.lean) 和总入口的 **linear_failure_sphere** 把这条必要条件接回原猜想。若全权重同构失败，则某个 $`n\ge49`$ 的 **TailTest** 失败，或存在满足上述限制的次数至少为 22 的齐次商多项式。这里的次数与权重 $`N`$ 是不同的参数。
 
@@ -1402,7 +1401,7 @@ $`\dim\mathcal C_n\ge g_n`$。
 
 ## 多方向联合收缩与 42 次下界
 
-2026-12-26 续。[FourJointCriterion.lean](Research/FourJointCriterion.lean) 的 **order_forty_two** 已证明，对于任意满足 **Residue** 的 $`g`$，在 $`g(ut,ux,uy)`$ 中取 $`u^d`$ 的系数，只要 $`d < 42`$ 就恒为零。奇次由对称性消去，偶次由以下证书和前一轮证书共同排除。这里 $`d=2k`$ 是商多项式的次数。
+2026-12-26 续。[FourJointCriterion.lean](Research/FourJointCriterion.lean) 的 **order_forty_two** 已证明，对于任意满足 **Residue** 的 $`g`$，在 $`g(ut,ux,uy)`$ 中取 $`u^d`$ 的系数，只要 $`d \lt 42`$ 就恒为零。奇次由对称性消去，偶次由以下证书和前一轮证书共同排除。这里 $`d=2k`$ 是商多项式的次数。
 
 | 新排除的 $`d`$ | 矩阵列数 | 模数 |
 |---|---|---|
@@ -1418,8 +1417,8 @@ $`\dim\mathcal C_n\ge g_n`$。
 
 ```math
 \begin{aligned}
- 3g_{341}+g_{132}&=0,\\
- 21g_{432}&=5g_{231}-24g_{132},\\
+ 3g_{341}+g_{132}&=0,\\[0pt]
+ 21g_{432}&=5g_{231}-24g_{132},\\[0pt]
  308g_{251}&=250g_{142}+20g_{231}-64g_{132}-90g_{342}.
 \end{aligned}
 ```
@@ -1440,29 +1439,28 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 
 ```math
  \max\left\{
- |g(1/2,1,-1/4)|,\ |g(3/4,1,-1/4)|,\
- |g(1,3/4,-1/2)|,\ |g(2/5,1,-1/5)|
- \right\}< M/1000.
+ |g(1/2,1,-1/4)|,\ |g(3/4,1,-1/4)|,\ |g(1,3/4,-1/2)|,\ |g(2/5,1,-1/5)|
+ \right\}\lt M/1000.
 ```
 
 在 $`1/4\le s\le1/2`$ 上，还有
 
 ```math
- |g(1,1-2s,-s)|=|g(1-2s,1-s,-s)| < M/10000.
+ |g(1,1-2s,-s)|=|g(1-2s,1-s,-s)| \lt M/10000.
 ```
 
 这些界来自消元后的右边全部落在较小的立方体中，缩放时带出 $`2k`$ 次幂。
 
 ### 原多项式上的连续差分与最大值排除
 
-取 $`f=Fg`$，$`D=2k+13`$，$`B=\max_{[-1,1]^3}|f|`$。两个最大值 $`M,B`$ 分别针对不同多项式。设 $`0\le b\le c`$、$`0 < H\le1`$、$`b+c\le H`$、$`1-b\le H`$。在六项方程中令 $`d=1-b`$，先保留同一直线上的两项。反射变换将其余各项的三个坐标的绝对值限制在 $`H`$ 以内。[FourJointStep.lean](Research/FourJointStep.lean) 和 [FourJointTransport.lean](Research/FourJointTransport.lean) 给出
+取 $`f=Fg`$，$`D=2k+13`$，$`B=\max_{[-1,1]^3}|f|`$。两个最大值 $`M,B`$ 分别针对不同多项式。设 $`0\le b\le c`$、$`0 \lt H\le1`$、$`b+c\le H`$、$`1-b\le H`$。在六项方程中令 $`d=1-b`$，先保留同一直线上的两项。反射变换将其余各项的三个坐标的绝对值限制在 $`H`$ 以内。[FourJointStep.lean](Research/FourJointStep.lean) 和 [FourJointTransport.lean](Research/FourJointTransport.lean) 给出
 
 ```math
  \left|c f(c,c-b,-1)- b f(b,c-b,-1)\right|
  \le (7b+15c)H^D B.
 ```
 
-因此只要 $`(7b+15c)H^D < c-b`$，就有 $`|f(c,c-b,-1)| < B`$。[FourJointSector.lean](Research/FourJointSector.lean) 证明当 $`D\ge47`$ 时，整个区域
+因此只要 $`(7b+15c)H^D \lt c-b`$，就有 $`|f(c,c-b,-1)| \lt B`$。[FourJointSector.lean](Research/FourJointSector.lean) 证明当 $`D\ge47`$ 时，整个区域
 
 ```math
  b\ge1/10,\qquad c-b\ge1/10,\qquad b+c\le9/10
@@ -1470,7 +1468,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 
 都不可能承载非零最大值。
 
-固定 $`r>0`$，逐步取 $`b=(j-1)r,c=jr`$。起点 $`f(r,r,-1)=0`$。[FourJointLadder.lean](Research/FourJointLadder.lean) 证明对任意整数 $`n\ge1`$，若 $`\max(1-r,(2n-1)r)\le H\le1`$ 且 $`H>0`$，则
+固定 $`r\gt 0`$，逐步取 $`b=(j-1)r,c=jr`$。起点 $`f(r,r,-1)=0`$。[FourJointLadder.lean](Research/FourJointLadder.lean) 证明对任意整数 $`n\ge1`$，若 $`\max(1-r,(2n-1)r)\le H\le1`$ 且 $`H\gt 0`$，则
 
 ```math
  |f(nr,r,-1)|\le (11n+4)H^D B.
@@ -1488,7 +1486,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 
 2026-12-26 续。以下 $`2k`$ 表示齐次商 $`g`$ 的次数，$`D=2k+13`$ 表示 $`f=Fg`$ 的次数，$`F`$ 是强制因子 **shell**。原矩阵的权重仍写作 $`N=2n+12`$。
 
-[FourWallCriterion.lean](Research/FourWallCriterion.lean) 中的 **order_fifty** 已证明，对任意满足 **Residue** 的商多项式 $`g`$，所有 $`d < 50`$ 的 **part d g** 均为零。奇次的消去只用对称性。新加入的四个偶次证书在模 127 下检验整个相应齐次空间，均取 $`m=0`$。
+[FourWallCriterion.lean](Research/FourWallCriterion.lean) 中的 **order_fifty** 已证明，对任意满足 **Residue** 的商多项式 $`g`$，所有 $`d \lt 50`$ 的 **part d g** 均为零。奇次的消去只用对称性。新加入的四个偶次证书在模 127 下检验整个相应齐次空间，均取 $`m=0`$。
 
 | $`2k`$ | 矩阵列数 | Lean 证书 |
 |---|---|---|
@@ -1521,7 +1519,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
  (c-b)|f(b+c,c,-d)|\le(9b+15c)R^D P .
 ```
 
-当 $`0 < b < c,\ d>0`$ 时，$`R < b+2c+d=H_0(b+c,c,-d)`$。因此每个这样的固定方向在次数足够高后不能达到这个归一化下的最大值。
+当 $`0 \lt b \lt c,\ d\gt 0`$ 时，$`R \lt b+2c+d=H_0(b+c,c,-d)`$。因此每个这样的固定方向在次数足够高后不能达到这个归一化下的最大值。
 
 ### 边界两侧共用一个最大值
 
@@ -1532,9 +1530,9 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
  \qquad M_H=\max_{H\le1}|f|.
 ```
 
-本节的 $`M_H`$、上面的 $`P`$ 和前一节的立方体最大值 $`B`$ 分别定义。以下排除某方向的含义是 $`|f(t,r,-1)| < H(t,r,-1)^D M_H`$，假设 $`f\ne0`$。
+本节的 $`M_H`$、上面的 $`P`$ 和前一节的立方体最大值 $`B`$ 分别定义。以下排除某方向的含义是 $`|f(t,r,-1)| \lt H(t,r,-1)^D M_H`$，假设 $`f\ne0`$。
 
-令 $`b=\min(r,1-t)`$，$`c=\max(r,1-t)`$，则 $`t=b+c`$。在 $`0 < r < 1,\ r\ne1/3`$ 时 $`0 < b < c`$。令 $`L=H(t,r,-1)`$，左侧 $`L=14+6r`$，右侧 $`L=12+12r`$。[几何估计](Research/FourWallGeometry.lean) 与 [差分估计](Research/FourWallContraction.lean) 将同伴项、反射项和其余项的高度分别限制到 $`L-(c-b),L-3b,L-10b`$，得到
+令 $`b=\min(r,1-t)`$，$`c=\max(r,1-t)`$，则 $`t=b+c`$。在 $`0 \lt r \lt 1,\ r\ne1/3`$ 时 $`0 \lt b \lt c`$。令 $`L=H(t,r,-1)`$，左侧 $`L=14+6r`$，右侧 $`L=12+12r`$。[几何估计](Research/FourWallGeometry.lean) 与 [差分估计](Research/FourWallContraction.lean) 将同伴项、反射项和其余项的高度分别限制到 $`L-(c-b),L-3b,L-10b`$，得到
 
 ```math
  \frac{|f(t,r,-1)|}{L^D M_H}
@@ -1560,7 +1558,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 对剩余的 $`k\ge25`$，可取 $`j=1`$，即 $`[7/57,3/10]\cup[85/231,2/3]`$。两个端点 $`r=0,1`$ 处 $`f`$ 本身为零。取 $`j=\lfloor D/63\rfloor`$，若边界上的方向仍能达到最大值，则 **locate** 证明至少有一条成立
 
 ```math
- 0<r<2/(15j),\qquad |3r-1|<12/(79j),\qquad 0<1-r<2/(5j).
+ 0\lt r\lt 2/(15j),\qquad |3r-1|\lt 12/(79j),\qquad 0\lt 1-r\lt 2/(5j).
 ```
 
 该结论没有假设最大值必在这条边界上。
@@ -1585,7 +1583,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 [FourWallWindow.lean](Research/FourWallWindow.lean) 的 **center_bound** 还给出，在 $`0\le u\le1/16,\ 3\le d\le49/16,\ D\ge63`$ 时
 
 ```math
- |R_f(d,u)|<48^D M_H/2000.
+ |R_f(d,u)|\lt 48^D M_H/2000.
 ```
 
 这里 $`48=H(2,1,-3)`$。若 $`R_f`$ 在任意一个开矩形上恒为零，**recover_open** 可推出 $`f=0`$。
@@ -1596,19 +1594,19 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
  K_f(u,v)=v\big(R_f(1+v,u)-R_f(1-v,u)\big).
 ```
 
-[FourWallCross.lean](Research/FourWallCross.lean) 的 **cross_skew** 从 $`A(x,d)=-A(d,x)`$ 推出 $`K_f(u,v)=-K_f(v,u)`$。因此两组只含较小首坐标的读数之间存在精确等式。**recover_cross** 证明，对任意 $`\varepsilon>0`$，只要 $`K_f`$ 在 $`0 < u < v < \varepsilon`$ 上恒为零，就有 $`f=0`$。证明先沿 $`v`$ 方向恢复 $`R_f`$，再使用上一段的判零定理。
+[FourWallCross.lean](Research/FourWallCross.lean) 的 **cross_skew** 从 $`A(x,d)=-A(d,x)`$ 推出 $`K_f(u,v)=-K_f(v,u)`$。因此两组只含较小首坐标的读数之间存在精确等式。**recover_cross** 证明，对任意 $`\varepsilon\gt 0`$，只要 $`K_f`$ 在 $`0 \lt u \lt v \lt \varepsilon`$ 上恒为零，就有 $`f=0`$。证明先沿 $`v`$ 方向恢复 $`R_f`$，再使用上一段的判零定理。
 
-[FourWallTriangle.lean](Research/FourWallTriangle.lean) 的 **triangle_bound** 先交换 $`u,v`$，使估计含有较小的因子 $`u`$。对 $`0 < u < v\le1/16`$ 有
+[FourWallTriangle.lean](Research/FourWallTriangle.lean) 的 **triangle_bound** 先交换 $`u,v`$，使估计含有较小的因子 $`u`$。对 $`0 \lt u \lt v\le1/16`$ 有
 
 ```math
  |K_f(u,v)|\le 96u\,32^D M_H .
 ```
 
-当 $`D\ge63`$ 时，右边小于 $`42^D M_H/4\,000\,000`$，其中 $`42=H(2,1,1)`$。所以对任何非零候选解和每个 $`0 < \varepsilon\le1/16`$，**triangle_signal** 都给出三角区内至少一个非零且满足上述小量界的读数。此处的 42 是高度，与商多项式次数无关。
+当 $`D\ge63`$ 时，右边小于 $`42^D M_H/4\,000\,000`$，其中 $`42=H(2,1,1)`$。所以对任何非零候选解和每个 $`0 \lt \varepsilon\le1/16`$，**triangle_signal** 都给出三角区内至少一个非零且满足上述小量界的读数。此处的 42 是高度，与商多项式次数无关。
 
 ### 传回原矩阵
 
-[FourWallReduction.lean](Research/FourWallReduction.lean) 的 **noResidue_iff_triangle** 证明对每个 $`k`$，**NoResidue k** 等价于 **TriangleTest k**。后者要求对每个满足齐次性、对称性及六项关系的候选解，存在某个 $`\varepsilon>0`$ 使 $`K_f`$ 在上述小三角区恒为零。实数或复数的非零读数可以任意小，指数上界没有提供这一恒零结论。
+[FourWallReduction.lean](Research/FourWallReduction.lean) 的 **noResidue_iff_triangle** 证明对每个 $`k`$，**NoResidue k** 等价于 **TriangleTest k**。后者要求对每个满足齐次性、对称性及六项关系的候选解，存在某个 $`\varepsilon\gt 0`$ 使 $`K_f`$ 在上述小三角区恒为零。实数或复数的非零读数可以任意小，指数上界没有提供这一恒零结论。
 
 [FourIsoAudit.lean](Research/FourIsoAudit.lean) 的 **linear_failure_triangle** 已证明，若全权重同构失败，则某个 $`n\ge49`$ 的 **TailTest** 失败，或有满足 **TriangleFailure** 的齐次商多项式。在后一种情况下，必须有 $`k\ge25`$，前面的椭球、立方体、边界和两次反射的限制同时作用于同一候选解。
 
@@ -1633,12 +1631,12 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
  A(u)=(1+u)^{q+1}B(u)+(1-u)^{q+1}C(u)+u^q E(u)
 ```
 
-其中 $`A`$ 为偶多项式，$`\deg A\le r+1`$，$`\deg B,\deg C\le r`$，$`E`$ 为任意多项式。若 $`q>3r+3`$，则 $`A=0`$。对偶数 $`i < q`$，右边第 $`i`$ 个系数为 $`\binom{q+1+r}{i}P(i)`$，同一个 $`P`$ 的次数至多为 $`r`$。在 $`r+1 < i < q`$ 内有至少 $`r+1`$ 个可用的偶数，强迫 $`P=0`$。
+其中 $`A`$ 为偶多项式，$`\deg A\le r+1`$，$`\deg B,\deg C\le r`$，$`E`$ 为任意多项式。若 $`q\gt 3r+3`$，则 $`A=0`$。对偶数 $`i \lt q`$，右边第 $`i`$ 个系数为 $`\binom{q+1+r}{i}P(i)`$，同一个 $`P`$ 的次数至多为 $`r`$。在 $`r+1 \lt i \lt q`$ 内有至少 $`r+1`$ 个可用的偶数，强迫 $`P=0`$。
 
 若 $`f=t^q h`$，其中 $`h`$ 为 $`r`$ 次齐次多项式，将中心差分按 $`d`$ 提取系数，应用插值引理和关于 0、1 的两次反射。由 [FourReflectTransfer.lean](Research/FourReflectTransfer.lean) 的 **width_all**，只要 $`[y^j]h(t,x,y)`$ 不恒为零，就有 $`q+3j\le 3r+6`$。取最大的 $`t`$ 公因子后，$`h(0,1,y)`$ 非零。它的反演、反射和三个额外的根给出 $`3\deg_y h(0,1,y)\ge2r+3`$，故 $`q\le r+3`$。把 $`F`$ 中的 $`t`$ 算入 $`q`$，[FourReflectQuotient.lean](Research/FourReflectQuotient.lean) 的 **vanishing** 得出
 
 ```math
- T^a\mid g,\quad 2a>k+7\quad\Longrightarrow\quad g=0.
+ T^a\mid g,\quad 2a\gt k+7\quad\Longrightarrow\quad g=0.
 ```
 
 ### 最高次系数的交换与对角线重数
@@ -1652,7 +1650,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 [FourReflectLeading.lean](Research/FourReflectLeading.lean) 的 **leading_eq** 和 **transpose_eq** 证明，从六项关系提取 $`d^{p-1}`$ 后所得的二元方程对 $`H(t,x)`$ 和 $`H(x,t)`$ 都成立。因此 [FourReflectTransverse.lean](Research/FourReflectTransverse.lean) 中的插值和反射也可作用于 $`x`$ 方向。若 $`g=V^b h`$ 非零，则 $`f`$ 含 $`x^{2b+1}`$，且 $`p\ge4b+9`$。[FourReflectDelta.lean](Research/FourReflectDelta.lean) 的 **vanishingV** 由此得到
 
 ```math
- V^b\mid g,\quad 10b>3k+7\quad\Longrightarrow\quad g=0.
+ V^b\mid g,\quad 10b\gt 3k+7\quad\Longrightarrow\quad g=0.
 ```
 
 还可对任意非零解考察 $`S(t,x)=H(t,x)+H(x,t)`$。[FourReflectPair.lean](Research/FourReflectPair.lean) 将二元方程化为
@@ -1668,11 +1666,11 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
  S=0\quad\text{或}\quad 4q+6\le D-p .
 ```
 
-总能取 $`q=1`$，故对角线上至少四重消失。若 $`D-p < 10`$，则 $`H`$ 必须反对称。这仍允许 $`H\ne0`$。
+总能取 $`q=1`$，故对角线上至少四重消失。若 $`D-p \lt 10`$，则 $`H`$ 必须反对称。这仍允许 $`H\ne0`$。
 
 ### 两个方向同时消元
 
-[FourReflectSeparate.lean](Research/FourReflectSeparate.lean) 的 **separate** 证明更强的结论。若 $`2a>k+7,\ 10b>3k+7`$，并且存在分解
+[FourReflectSeparate.lean](Research/FourReflectSeparate.lean) 的 **separate** 证明更强的结论。若 $`2a\gt k+7,\ 10b\gt 3k+7`$，并且存在分解
 
 ```math
  g=g_T+g_V,\qquad T^a\mid g_T,\qquad V^b\mid g_V,
@@ -1681,7 +1679,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 其中两项都是同次数的不变多项式，则 $`g=0`$。只要求总和满足六项关系。证明利用
 
 ```math
- \deg_y(Fg_T)\le 2(k-a)+12 < 4b+9 \le \deg_y(Fg_V)
+ \deg_y(Fg_T)\le 2(k-a)+12 \lt 4b+9 \le \deg_y(Fg_V)
 ```
 
 排除 $`g_V\ne0`$ 的情况。这里第一项可能为零，此时直接使用第二项的最高次系数。否则由于严格的次数间隔，$`Fg`$ 与 $`Fg_V`$ 的最高次系数完全相同，故能将总和的二元方程与第二项的 $`x`$ 因子结合。剩下的 $`g_T`$ 再由首变量的消元定理排除。
@@ -1705,7 +1703,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
  =-2tx(t^2-x^2)\sum_{i+j=m} t^{2i}x^{2j}c_{ij}.
 ```
 
-更高的 $`y`$ 次幂全消失。同层中 $`i+3j>k`$ 的项也为零。[FourLayerLaws.lean](Research/FourLayerLaws.lean) 把上一节的二元方程和反射约束同时传到 $`H_m`$。[FourLayerMoment.lean](Research/FourLayerMoment.lean) 提取对角线法向的二次项，得到
+更高的 $`y`$ 次幂全消失。同层中 $`i+3j\gt k`$ 的项也为零。[FourLayerLaws.lean](Research/FourLayerLaws.lean) 把上一节的二元方程和反射约束同时传到 $`H_m`$。[FourLayerMoment.lean](Research/FourLayerMoment.lean) 提取对角线法向的二次项，得到
 
 ```math
  \sum_{i+j=m}(j-i)c_{ij}=0.
@@ -1747,9 +1745,9 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 
 | 所在层 | 保留位置的条件 |
 | --- | --- |
-| $`k+5 < 2m`$ | $`i\le3j+7`$ |
-| $`3k+7 < 10m`$ 且 $`5m+7 < 2k`$ | $`j\le3i+7`$ |
-| 其余 | $`i\le j`$ 或 $`3j+4 < i`$ |
+| $`k+5 \lt 2m`$ | $`i\le3j+7`$ |
+| $`3k+7 \lt 10m`$ 且 $`5m+7 \lt 2k`$ | $`j\le3i+7`$ |
+| 其余 | $`i\le j`$ 或 $`3j+4 \lt i`$ |
 
 这些位置构成 **Site k**，全部落在旧集合 $`B_k`$ 内。由 **sparse_detect** 和 **sparse_unique**，这些系数若全为零，解就为零。两个解在这些位置相等也必然相同。$`k=25`$ 时按定义计数，原有 108 个位置，当前保留 62 个，其中前四层占 6 个。尚未证明这 62 个读数自动消失。
 
@@ -1769,7 +1767,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
  D_{ij}=c_{ij}-c_{i0}[y^{2j}](1-y+y^2)^{k-i}.
 ```
 
-对 $`k\ge4`$，若 $`j>0,\ i+j < 4`$ 的六个 $`D_{ij}`$ 都为零，[FourLayerBridge.lean](Research/FourLayerBridge.lean) 的 **four_zero** 证明 $`i+j < 4,\ i+3j\le k`$ 的原始读数都为零。对于 $`k\ge25`$，这给出十个系数同时消失。更高层可以有任意项。
+对 $`k\ge4`$，若 $`j\gt 0,\ i+j \lt 4`$ 的六个 $`D_{ij}`$ 都为零，[FourLayerBridge.lean](Research/FourLayerBridge.lean) 的 **four_zero** 证明 $`i+j \lt 4,\ i+3j\le k`$ 的原始读数都为零。对于 $`k\ge25`$，这给出十个系数同时消失。更高层可以有任意项。
 
 证明从 $`g`$ 中减去 $`\sum_{i=0}^3 c_{i0}T^i U^{k-i}`$。[FourLayerProject.lean](Research/FourLayerProject.lean) 证明，余项不会影响下面四个读数。在 $`(1,2)`$ 取 $`d^{2k+6},d^{2k+4},d^{2k+2}`$ 的系数，在 $`(1,3)`$ 取 $`d^{2k+2}`$ 的系数。四个读数都乘以 5。[FourLayerDiff.lean](Research/FourLayerDiff.lean) 和 [FourLayerColumn.lean](Research/FourLayerColumn.lean) 证明，把参数写成 $`n=k-3`$ 后，四个基函数对应的每个矩阵元的八阶差分恒为零。[FourLayerCode.lean](Research/FourLayerCode.lean) 通过精确整数插值核对八个初值，继而得到对全部 $`n`$ 成立的恒等式。[FourLayerInvert.lean](Research/FourLayerInvert.lean) 在消去后三个未知量时，首个未知量的系数为
 
@@ -1785,23 +1783,23 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 [FourLayerMixed.lean](Research/FourLayerMixed.lean) 的 **mixed_detect** 对所有 $`k\ge9`$ 证明
 
 ```math
- \left(\forall\, i,j\in\mathbb N,\quad j>0,\quad i+3j\le k,\quad 3(i+j)\le 2k+7,\quad i\le3j+7
+ \left(\forall\, i,j\in\mathbb N,\quad j\gt 0,\quad i+3j\le k,\quad 3(i+j)\le 2k+7,\quad i\le3j+7
        \ \Longrightarrow\ D_{ij}=0\right)\ \Longrightarrow\ g=0.
 ```
 
-这里 $`i,j`$ 均取非负整数。前四层用上述消元。若首个非零层满足 $`m\ge4`$，对该层的 $`j>0`$ 有 $`D_{ij}=c_{ij}`$，因为相同行的 $`c_{i0}`$ 已在前层消失。沿 $`t`$ 的反射界与一阶矩等式排除剩余的可能性。
+这里 $`i,j`$ 均取非负整数。前四层用上述消元。若首个非零层满足 $`m\ge4`$，对该层的 $`j\gt 0`$ 有 $`D_{ij}=c_{ij}`$，因为相同行的 $`c_{i0}`$ 已在前层消失。沿 $`t`$ 的反射界与一阶矩等式排除剩余的可能性。
 
 特别地，所有形如 $`\sum_{i=0}^k a_i T^iU^{k-i}`$ 的解都为零。[FourLayerCriterion.lean](Research/FourLayerCriterion.lean) 的 **no_TU_all** 把 $`k\ge9`$ 的统一推导与已有的低次判零合并，覆盖所有 $`k`$。非零解必须真正依赖 $`V`$。
 
-[FourLayerLevel.lean](Research/FourLayerLevel.lean) 和 [FourLayerJoint.lean](Research/FourLayerJoint.lean) 还给出这种依赖在收缩弧端点附近的表现。令 $`M`$ 是 $`|t|,|x|,|y|\le1`$ 实立方体上 $`|g|`$ 的最大值。由脊线关系 $`g(2,1,0)=g(0,1,-1)`$，有 $`|g(2,1,0)|\le M`$。若 $`g\ne0`$ 且 $`k\ge9`$，对每个 $`L>M,\ \varepsilon>0`$，均存在 $`2 < t < 2+\varepsilon,\ 0 < y < \min(1,\varepsilon)`$，使
+[FourLayerLevel.lean](Research/FourLayerLevel.lean) 和 [FourLayerJoint.lean](Research/FourLayerJoint.lean) 还给出这种依赖在收缩弧端点附近的表现。令 $`M`$ 是 $`|t|,|x|,|y|\le1`$ 实立方体上 $`|g|`$ 的最大值。由脊线关系 $`g(2,1,0)=g(0,1,-1)`$，有 $`|g(2,1,0)|\le M`$。若 $`g\ne0`$ 且 $`k\ge9`$，对每个 $`L\gt M,\ \varepsilon\gt 0`$，均存在 $`2 \lt t \lt 2+\varepsilon,\ 0 \lt y \lt \min(1,\varepsilon)`$，使
 
 ```math
  P=(1,1/t,y/t),\qquad Q=(1,\sqrt{1-y+y^2}/t,0),\qquad
  g(P)\ne g(Q),\qquad
- \max(|g(P)|,|g(Q)|)<L/t^{2k}<L/4^k.
+ \max(|g(P)|,|g(Q)|)\lt L/t^{2k}\lt L/4^k.
 ```
 
-两点的 $`T,U`$ 相同，$`V(P)>0,\ V(Q)=0`$。若某个开矩形中两点的值总相等，按 $`t,y`$ 依次应用一元多项式恒等原理，就会得到全部所需的 $`D_{ij}=0`$。这里的严格上界尚不能推出相等，邻域半径也没有与 $`k`$ 无关的下界。
+两点的 $`T,U`$ 相同，$`V(P)\gt 0,\ V(Q)=0`$。若某个开矩形中两点的值总相等，按 $`t,y`$ 依次应用一元多项式恒等原理，就会得到全部所需的 $`D_{ij}=0`$。这里的严格上界尚不能推出相等，邻域半径也没有与 $`k`$ 无关的下界。
 
 ### 连接原矩阵命题
 
@@ -1847,7 +1845,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
  D(r)A_{00}+\mathcal L_r(A)=0,\qquad D(r)\ne0.
 ```
 
-这里 $`D`$ 是第一个主元，$`\mathcal L_r`$ 是先去掉选出的 16 列，再按 [FourJetPivotA.lean](Research/FourJetPivotA.lean) 的 **comb0** 合并读数得到的线性泛函。它只涉及 $`i+j < 8,\ j\ge2,\ (i,j)\ne(0,2)`$ 内的至多 20 个系数。
+这里 $`D`$ 是第一个主元，$`\mathcal L_r`$ 是先去掉选出的 16 列，再按 [FourJetPivotA.lean](Research/FourJetPivotA.lean) 的 **comb0** 合并读数得到的线性泛函。它只涉及 $`i+j \lt 8,\ j\ge2,\ (i,j)\ne(0,2)`$ 内的至多 20 个系数。
 
 当 $`k\ge21`$ 时，第七层全部在支撑内。[FourJetTop.lean](Research/FourJetTop.lean) 的 **swap** 证明在这一层交换 $`i,j`$ 后，两列互为相反数。令 $`\widetilde A`$ 仅在第七层扣去 $`A_{\min(i,j),\max(i,j)}`$。[FourJetTrim.lean](Research/FourJetTrim.lean) 的 **origin16**、**iff16** 给出
 
@@ -1859,11 +1857,11 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 右侧只用下列 16 个量，不含 $`c_{00},c_{01},c_{10}`$
 
 ```math
- \{A_{ij}:i+j<7,\ j\ge2,\ (i,j)\ne(0,2)\},\qquad
+ \{A_{ij}:i+j\lt 7,\ j\ge2,\ (i,j)\ne(0,2)\},\qquad
  A_{52}-A_{25},\quad A_{43}-A_{34}.
 ```
 
-前一组有 14 个量。若这 16 个量分别为零，**seven_layers** 还推出所有 $`i+j < 7`$ 的读数均为零，且第七层交换对称。只要求线性组合为零是更弱的条件。
+前一组有 14 个量。若这 16 个量分别为零，**seven_layers** 还推出所有 $`i+j \lt 7`$ 的读数均为零，且第七层交换对称。只要求线性组合为零是更弱的条件。
 
 [FourJetFreeColumn.lean](Research/FourJetFreeColumn.lean) 的 **factor_ne** 证明 $`A_{12}`$ 在这条等式中的系数 $`E(r)`$ 对所有 $`r\ge0`$ 都非零。令 $`C`$ 为在 $`\widetilde A`$ 中将 $`A_{12}`$ 置零所得的数组。[FourJetEquality.lean](Research/FourJetEquality.lean) 的 **mixed12**、**iff_mixed12** 得出
 
@@ -1886,7 +1884,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 
 更精确地，$`k\ge9`$ 时只需证明以下两组 $`A_{ij}`$ 为零。
 
-* $`i+j < 8,\ i+3j\le k,\ j\ge2,\ (i,j)\ne(0,2)`$。
+* $`i+j \lt 8,\ i+3j\le k,\ j\ge2,\ (i,j)\ne(0,2)`$。
 * $`i+j\ge8,\ i+3j\le k,\ j\ge2,\ 3(i+j)\le2k+7,\ i\le3j+7`$。
 
 第一组消失时，**eight_layers** 通过 16 列消元使前八层全部消失。假如首个非零层在 $`8\le m\le11`$，[FourJetLate.lean](Research/FourJetLate.lean) 把一阶矩和二元方程在 $`(1,2)`$ 的取值联立，解出仅剩的两项。对于 $`m\ge12`$，沿 $`t`$ 的反射界直接覆盖这两项。这就证明了 **detect**。
@@ -1895,7 +1893,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 
 ### 同一条收缩弧上的三点限制
 
-在 $`U=1`$ 上取 $`X(y)=1/\sqrt{1-y+y^2}`$、$`Y(y)=yX(y)`$，令 $`w(y)=V(X(y),Y(y))`$。[FourJetCurve.lean](Research/FourJetCurve.lean) 的 **local_zero** 证明，若在 $`2 < t < 2+\delta,\ 0 < y < \delta`$ 上有
+在 $`U=1`$ 上取 $`X(y)=1/\sqrt{1-y+y^2}`$、$`Y(y)=yX(y)`$，令 $`w(y)=V(X(y),Y(y))`$。[FourJetCurve.lean](Research/FourJetCurve.lean) 的 **local_zero** 证明，若在 $`2 \lt t \lt 2+\delta,\ 0 \lt y \lt \delta`$ 上有
 
 ```math
  g(t,X(y),Y(y))=a(t)+b(t)w(y)+c\,w(y)^2
@@ -1903,10 +1901,10 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 
 且 $`c`$ 为常数，则解为零。证明先用介值定理在 $`w`$ 方向得到开区间，再两次使用多项式恒等原理。
 
-由 **local_bend**，对任何非零解、任何 $`L>M,\ \varepsilon>0`$，存在 $`0 < \delta\le\varepsilon`$，使同一个邻域满足以下两项条件。其一，对每个常数 $`c`$ 都存在同一个 $`t`$ 下的三个样本，参数为 $`0,x,y`$，使扣除 $`c\,w^2`$ 后的值不满足关于 $`w`$ 的同一条仿射关系。其二，对邻域内所有 $`2 < t < 2+\delta,\ 0\le y < \delta`$ 有
+由 **local_bend**，对任何非零解、任何 $`L\gt M,\ \varepsilon\gt 0`$，存在 $`0 \lt \delta\le\varepsilon`$，使同一个邻域满足以下两项条件。其一，对每个常数 $`c`$ 都存在同一个 $`t`$ 下的三个样本，参数为 $`0,x,y`$，使扣除 $`c\,w^2`$ 后的值不满足关于 $`w`$ 的同一条仿射关系。其二，对邻域内所有 $`2 \lt t \lt 2+\delta,\ 0\le y \lt \delta`$ 有
 
 ```math
- |g(1,X(y)/t,Y(y)/t)|<L/t^{2k}<L/4^k .
+ |g(1,X(y)/t,Y(y)/t)|\lt L/t^{2k}\lt L/4^k .
 ```
 
 这里 $`M`$ 为商多项式在实立方体上的最大模。这个局部条件记作 **ArcTest**。
@@ -1921,7 +1919,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
  4U^3=27V+9TU^2-6T^2U+T^3 .
 ```
 
-[FourJetRidge.lean](Research/FourJetRidge.lean) 的 **ridge_extension** 证明，只要 $`k\ge3m`$，就能保持 $`i+j < m`$ 的所有 $`A_{ij}`$ 不变，同时令 $`g(x+y,x,y)=0`$ 对所有 $`x,y`$ 成立。每次用上式换掉一个 $`U^3`$，右边每项的层号都至少增加一。再用 [FourJetInterpolate.lean](Research/FourJetInterpolate.lean) 的 **adjust** 控制配对面以外的若干点。校正项含 $`T^m`$ 和因子 $`(T-U)^2(4U-T)-27V`$，因而不改变低层和配对面。
+[FourJetRidge.lean](Research/FourJetRidge.lean) 的 **ridge_extension** 证明，只要 $`k\ge3m`$，就能保持 $`i+j \lt m`$ 的所有 $`A_{ij}`$ 不变，同时令 $`g(x+y,x,y)=0`$ 对所有 $`x,y`$ 成立。每次用上式换掉一个 $`U^3`$，右边每项的层号都至少增加一。再用 [FourJetInterpolate.lean](Research/FourJetInterpolate.lean) 的 **adjust** 控制配对面以外的若干点。校正项含 $`T^m`$ 和因子 $`(T-U)^2(4U-T)-27V`$，因而不改变低层和配对面。
 
 [FourJetLimit.lean](Research/FourJetLimit.lean) 的 **PartialTests** 精确列出所保留的条件，包括齐次不变性、16 个系数方程、完整配对等式、符号关系 $`3g_{341}+g_{132}=0`$、不属于上述已排除的形式，以及同一个最大值下的 **JointSmall**、**ArcSmall**、**ArcTest**。**solution_tests** 证明任何 $`k\ge24`$ 的非零真解均满足这些条件。**insufficient** 证明对每个 $`k\ge24`$ 都有通过这些检验的多项式，满足 $`c_{00}=1,\ c_{01}\ne c_{10}`$，且违反完整六项方程。具体而言，记 $`g_{abc}=g(a,b,-c)`$，[FourJetRays.lean](Research/FourJetRays.lean) 中的例子使
 
@@ -1933,7 +1931,7 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 
 ### 任意有限个额外取样的必要下界
 
-[FourJetRealize.lean](Research/FourJetRealize.lean) 的 **any_samples** 允许任意指定 $`s`$ 个复三元组 $`(b,c,d)`$，并任意指定所有 $`i+j < m`$ 的原始读数。只要
+[FourJetRealize.lean](Research/FourJetRealize.lean) 的 **any_samples** 允许任意指定 $`s`$ 个复三元组 $`(b,c,d)`$，并任意指定所有 $`i+j \lt m`$ 的原始读数。只要
 
 ```math
  k\ge 3m+48s,\qquad k\ge14+96s ,
@@ -1945,12 +1943,12 @@ $`g=\sum a_{ij\ell}Q^m T^i U^j V^\ell`$ 中，系数满足
 
 1. [FourJetPoints.lean](Research/FourJetPoints.lean) 将每个六项方程点值展开为 48 项。令 $`P`$ 为配对面因子乘上每个非轴取值点 $`p`$ 对应的 $`U(p)T-T(p)U`$。当 $`T(p)=0`$ 时，$`F`$ 已经为零。得到 $`P(0,1,0)\ne0`$，且 $`FP`$ 在全部这些取值点为零。
 2. [FourJetUnit.lean](Research/FourJetUnit.lean) 的 **unit_lift** 按 $`i+j`$ 及 $`i`$ 依次消元。乘以 $`P`$ 后，每个校正项在所需位置的系数都乘以同一个非零数 $`P(0,1,0)`$，并保持之前的读数不变。
-3. 令 $`\deg P=2d,\ a=k-d`$。[FourJetPerturb.lean](Research/FourJetPerturb.lean) 使用原有的双重反射定理。当 $`a>d+7`$ 时，$`PT^a`$ 若为真解，就会迫使 $`P(0,1,0)=0`$。所以从构造的多项式中减去 $`PT^a`$ 之前和之后至少有一个不是真解。两者保持相同的低层和指定的零点。
+3. 令 $`\deg P=2d,\ a=k-d`$。[FourJetPerturb.lean](Research/FourJetPerturb.lean) 使用原有的双重反射定理。当 $`a\gt d+7`$ 时，$`PT^a`$ 若为真解，就会迫使 $`P(0,1,0)=0`$。所以从构造的多项式中减去 $`PT^a`$ 之前和之后至少有一个不是真解。两者保持相同的低层和指定的零点。
 
 [FourJetFinite.lean](Research/FourJetFinite.lean) 的 **finite_obstruction** 再加入三个取值方向，利用配对面控制第四个方向，并采用已构造的前八层数据。于是对任意 $`s`$ 个取样点，若 $`k\ge27+96s`$，则仍有多项式同时满足 **PartialTests**、这 $`s`$ 个点上的六项方程、$`c_{00}=1`$ 和 $`c_{01}\ne c_{10}`$，并且不满足 **Residue**。因此 **necessary_samples** 给出必要条件
 
 ```math
- \boxed{\quad k<27+96s\quad}
+ \boxed{\quad k\lt 27+96s\quad}
 ```
 
 适用范围是只从 **PartialTests** 和额外 $`s`$ 个六项和的点值推出首项等式的论证。常数来自未去重的 48 项展开，未主张最优。这个界没有排除更高层的整组系数恒等式、其他全局反射约束或来自矩阵行的额外限制。

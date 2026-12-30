@@ -73,8 +73,18 @@ Two substitutions and Poisson estimates on short chords reduce a family of bound
 - [Open problems](OPEN_PROBLEMS.md) · [Research summary in Chinese](Status.zh.md) · [Detailed notes in Chinese](Progress.zh.md)
 - [Verification report](review/README.md) · [Module index](verification/modules.tsv) · [Axiom sets](verification/axioms.tsv) · [Audit declarations](verification/declarations.tsv) · [Checksums](SHA256SUMS)
 
-[Deps](Deps) contains 57 files from [Brown in depth three](https://github.com/Souldssr/brown-depth-three-lean) and the [depth-three Tasaka isomorphism](Deps/TasakaThree.lean). No separate Brown checkout is needed.
+## Sources and citation
 
-By [Souldssr](https://github.com/Souldssr). Use [CITATION.cff](CITATION.cff) and identify the commit or release used. Code and documentation are distributed under the [Apache License 2.0](LICENSE) (`Apache-2.0`).
+| Source | Relation to this proof |
+|---|---|
+| K. Tasaka, [§3.3, Theorem 3.6](https://arxiv.org/pdf/1402.3391v7#page=16) and [2019 corrigendum, p. 219](https://doi.org/10.2206/kyushujm.73.219) | The correction identifies an error in the injectivity proof. The revised theorem retains well-definedness. This project proves both properties independently in depth four. |
+| J. Li, [Conjecture 5.3 and Proposition 5.4, p. 15](https://arxiv.org/pdf/1710.06135v4#page=15) | Proposition 5.4 establishes depth-three injectivity. The [main theorem](FourAudit.lean) proves the depth-four instance of Conjecture 5.3. |
+| C. Dietze, C. Manai, C. Nöbel and F. Wagner, [equation (3.1) and Conjecture 3.3, p. 5](https://arxiv.org/pdf/1708.07210v2#page=5) | We follow their row convention. Conjecture 3.3 asks for an isomorphism. Surjectivity in depth four for all weights [remains open](OPEN_PROBLEMS.md). |
+
+**Code provenance.** [Deps](Deps) contains 57 files from [Brown in depth three at 8b25e30](https://github.com/Souldssr/brown-depth-three-lean/tree/8b25e30492a972ffb4e55a508ea86581831b00d2) and the project's [depth-three Tasaka isomorphism](Deps/TasakaThree.lean). No separate Brown checkout is needed. See [contributions](CONTRIBUTIONS.md) for further references and AI assistance.
+
+**How to cite.** For the [Chinese proof](Proof.zh.md) or [English outline](Proof.en.md), use the manuscript entry in [BibTeX](CITATIONS.bib) and identify the result. For Lean proofs and certificates, use [CITATION.cff](CITATION.cff) or the software entry and name the declaration. Always give the commit or release used.
+
+By [Souldssr](https://github.com/Souldssr). Code and documentation are distributed under the [Apache License 2.0](LICENSE) (`Apache-2.0`). [GitHub math and pre-push checks](GITHUB_MATH.md)
 
 Copyright 2026 Souldssr

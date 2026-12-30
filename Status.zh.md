@@ -30,8 +30,7 @@
 3. [FourIsoAudit.lean](Research/FourIsoAudit.lean) 的 `linear_iff_split` 给出精确等价式
 
 ```math
- \mathrm{LinearClaim}\ \Longleftrightarrow\
- \forall n\ge49,\quad \mathrm{TailTest}(n)\land\mathrm{DoubleTest}(n).
+ \mathrm{LinearClaim}\ \Longleftrightarrow\ \forall n\ge49,\quad \mathrm{TailTest}(n)\land\mathrm{DoubleTest}(n).
 ```
 
 [FourDoubleCriterion.lean](Research/FourDoubleCriterion.lean) 定义这两个条件。`TailTest` 检验末两位对称化后的匹配，`DoubleTest` 检验核内双括号行是否属于相邻周期关系生成的空间。两项都尚无全范围证明。
@@ -51,7 +50,7 @@
 | 结论 | 证明入口 |
 |---|---|
 | 所有低于 50 次的齐次分量均为零 | [order_fifty](Research/FourWallCriterion.lean) |
-| $`T^a\mid g`$ 且 $`2a>k+7`$，或 $`V^b\mid g`$ 且 $`10b>3k+7`$，均推出 $`g=0`$ | [vanishing](Research/FourReflectQuotient.lean) 和 [vanishingV](Research/FourReflectDelta.lean) |
+| $`T^a\mid g`$ 且 $`2a\gt k+7`$，或 $`V^b\mid g`$ 且 $`10b\gt 3k+7`$，均推出 $`g=0`$ | [vanishing](Research/FourReflectQuotient.lean) 和 [vanishingV](Research/FourReflectDelta.lean) |
 | 首个非零层受交换对称与一阶矩约束。二元对称部分若非零，其次数下界提高到 $`4q+10`$，其中 $`q`$ 为坐标轴的奇数消失阶下界 | [strict_four](Research/FourLayerStrict.lean) 和 [层间约束](Research/FourLayerCriterion.lean) |
 | 对任意 $`k`$，形如 $`A(T,U)+VB(T,U)+aV^2U^{k-6}`$ 的齐次解必为零。次数不够的项省略 | [no_thin](Research/FourJetDetect.lean) |
 | 联合收缩控制多个方向和一段连续弧。非零真解在弧端点的任意小邻域内，扣除任意固定的 $`cV^2`$ 后仍存在不符合仿射关系的三个样本 | [restrict_all](Research/FourJointRegion.lean) 和 [local_bend](Research/FourJetCurve.lean) |
@@ -74,14 +73,14 @@
  A_{12}=-\mathcal L_{k-9}(C)/E(k-9),\qquad E(k-9)\ne0.
 ```
 
-右边使用另外 13 个低层系数和 2 个差值，具体为 $`i+j < 7,\ j\ge2`$ 内除 $`(0,2),(1,2)`$ 外的 $`A_{ij}`$，以及 $`A_{52}-A_{25}, A_{43}-A_{34}`$。`rhs12` 定义了该表达式。**等价式已经证明，右边的系数关系尚未独立证明。** 即使得到首项相等，还需处理更高层。
+右边使用另外 13 个低层系数和 2 个差值，具体为 $`i+j \lt 7,\ j\ge2`$ 内除 $`(0,2),(1,2)`$ 外的 $`A_{ij}`$，以及 $`A_{52}-A_{25}, A_{43}-A_{34}`$。`rhs12` 定义了该表达式。**等价式已经证明，右边的系数关系尚未独立证明。** 即使得到首项相等，还需处理更高层。
 
 ### 有限取样不能补足哪些信息
 
 [PartialTests](Research/FourJetLimit.lean) 只保留 16 个系数方程、配对、符号关系、部分联合收缩条件和对多项式形式的限制。它与 [JetTests](Research/FourJetCriterion.lean) 不同，后者保留完整方程。
 
 * 对每个 $`k\ge24`$，[insufficient](Research/FourJetLimit.lean) 构造通过 `PartialTests` 而 $`c_{00}=1,\ c_{01}\ne c_{10}`$ 的多项式。
-* [finite_obstruction](Research/FourJetFinite.lean) 和 `necessary_samples` 进一步证明，任意增加 $`s`$ 个六项方程点值，若 $`k\ge27+96s`$，仍有上述例子。因此，只靠这些条件推出首项相等，必须有 $`k < 27+96s`$。这个必要界没有最优性声明。
+* [finite_obstruction](Research/FourJetFinite.lean) 和 `necessary_samples` 进一步证明，任意增加 $`s`$ 个六项方程点值，若 $`k\ge27+96s`$，仍有上述例子。因此，只靠这些条件推出首项相等，必须有 $`k \lt 27+96s`$。这个必要界没有最优性声明。
 * 这些例子都违反完整六项方程，**不构成矩阵猜想的反例**。结论仅限制上述固定取样方法，未排除其他全局约束。
 
 ## 后续问题

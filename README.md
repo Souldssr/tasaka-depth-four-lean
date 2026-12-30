@@ -75,8 +75,16 @@ example : TasakaSpec.Claim := TasakaSpec.solved
 
 ## 来源与引用
 
-[Deps](Deps) 保留 [Brown 深度三仓库](https://github.com/Souldssr/brown-depth-three-lean) 的 57 个源文件和本项目的 [Tasaka 深度三同构](Deps/TasakaThree.lean)。无需另行克隆 Brown 仓库。版本、依赖和证明范围见[贡献说明](CONTRIBUTIONS.md)。
+| 文献位置 | 与本项目的关系 |
+|---|---|
+| K. Tasaka，[原文 §3.3、定理 3.6](https://arxiv.org/pdf/1402.3391v7#page=16)与 [2019 年勘误，期刊第 219 页](https://doi.org/10.2206/kyushujm.73.219) | 勘误指出原单射证明有误，修订后的定理保留映射的良定义性。这里独立证明深度四的良定义性和单射性。 |
+| J. Li，[猜想 5.3、命题 5.4，第 15 页](https://arxiv.org/pdf/1710.06135v4#page=15) | 命题 5.4 给出深度三单射性。[主定理](FourAudit.lean)解决猜想 5.3 的深度四情形。 |
+| C. Dietze、C. Manai、C. Nöbel、F. Wagner，[式 (3.1) 与猜想 3.3，第 5 页](https://arxiv.org/pdf/1708.07210v2#page=5) | 这里采用该文的行向量约定。猜想 3.3 要求同构，深度四的全权重满射性[仍然开放](OPEN_PROBLEMS.md)。 |
 
-作者为 [Souldssr](https://github.com/Souldssr)。请按 [CITATION.cff](CITATION.cff) 引用并注明实际使用的提交或发布版本。代码和文档采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。
+**代码来源。** [Deps](Deps) 收录 [Brown 深度三仓库的提交 8b25e30](https://github.com/Souldssr/brown-depth-three-lean/tree/8b25e30492a972ffb4e55a508ea86581831b00d2) 中的 57 个源文件，以及本项目的 [Tasaka 深度三同构](Deps/TasakaThree.lean)。复验时无需另行克隆。其他文献、贡献与 AI 辅助范围见[贡献说明](CONTRIBUTIONS.md)。
+
+**如何引用。** 引用[中文证明](Proof.zh.md)或[英文提纲](Proof.en.md)，请用 [BibTeX](CITATIONS.bib) 中的手稿条目并注明定理号。引用 Lean 代码与证书，请用 [CITATION.cff](CITATION.cff) 或软件条目，并附声明名。两种情况都请注明实际使用的提交或版本号。
+
+作者为 [Souldssr](https://github.com/Souldssr)。代码和文档采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。[GitHub 公式规范与推送前检查](GITHUB_MATH.md)
 
 Copyright 2026 Souldssr

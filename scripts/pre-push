@@ -1,0 +1,13 @@
+#!/bin/sh
+# Verify the objects being sent, even when the checkout contains other edits.
+set -eu
+if command -v python >/dev/null 2>&1; then
+    py=python
+else
+    py=python3
+fi
+while read -r local_ref local_oid remote_ref remote_oid; do
+    case "$local_oid" in
+        *[!0]*) "$py" -I -B scripts/check_github_math.py --revision "$local_oid" ;;
+    esac
+done
